@@ -1,0 +1,26 @@
+{
+  "Aseed1": {
+    "target_index": 3,
+    "final_speech_token_count": 1024,
+    "audio_seconds": 40.96,
+    "request_id_by_unique_duration": "speech-9cd662294bf7c61a-903eb4cd",
+    "last_token_counts_completed_wave": [
+      606,
+      739,
+      1024,
+      1229
+    ]
+  },
+  "Bseed1": {
+    "target_index": 3,
+    "final_speech_token_count": 713,
+    "audio_seconds": 28.52,
+    "request_id_by_unique_duration": "speech-8d2a57563153115f-a0aff27e",
+    "last_token_counts_completed_wave": [
+      636,
+      713,
+      739,
+      1187
+    ]
+  }
+}

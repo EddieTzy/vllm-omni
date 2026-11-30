@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "index": 0,
+      "samples": 484800,
+      "seconds": 20.2,
+      "chunks": 10,
+      "final_samples": 35520,
+      "full_snr_db": 48.321,
+      "final_snr_db": 39.202,
+      "last_second_snr_db": 48.906
+    },
+    {
+      "index": 1,
+      "samples": 1277760,
+      "seconds": 53.24,
+      "chunks": 24,
+      "final_samples": 22080,
+      "full_snr_db": 38.469,
+      "final_snr_db": 53.181,
+      "last_second_snr_db": 53.171
+    },
+    {
+      "index": 2,
+      "samples": 1079040,
+      "seconds": 44.96,
+      "chunks": 20,
+      "final_samples": 53760,
+      "full_snr_db": "identical",
+      "final_snr_db": "identical",
+      "last_second_snr_db": "identical"
+    },
+    {
+      "index": 3,
+      "samples": 912000,
+      "seconds": 38.0,
+      "chunks": 17,
+      "final_samples": 59520,
+      "full_snr_db": 44.387,
+      "final_snr_db": 48.182,
+      "last_second_snr_db": 48.874
+    }
+  ],
+  "batched_windows": 41
+}
