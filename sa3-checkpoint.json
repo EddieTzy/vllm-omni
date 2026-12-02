@@ -1,0 +1,170 @@
+[
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 0,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 1.8029,
+    "peak": 7160431104,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 0,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 1.6044,
+    "peak": 7161479680,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 1,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 1.5552,
+    "peak": 7160431104,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 1,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 1.76,
+    "peak": 7161479680,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 2,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 1.742,
+    "peak": 7160431104,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 2,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 1.5201,
+    "peak": 7161479680,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 3,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 1.5016,
+    "peak": 7160431104,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "seconds": 6,
+    "steps": 50,
+    "pair": 3,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 1.7547,
+    "peak": 7161479680,
+    "sha256": "797d0e22b9fd779dfe3a1fdda3b2523283a82932f3e62ff2a99792bb0e5f96e7"
+  },
+  {
+    "num_choices": 4,
+    "num_triton_choices": 4,
+    "best_kernel": "triton_flex_attention_5",
+    "best_kernel_desc": "BLOCKS_ARE_CONTIGUOUS=False, BLOCK_M=64, BLOCK_N=64, FLOAT32_PRECISION=\"'ieee'\", GQA_SHARED_HEADS=1, HAS_FULL_BLOCKS=True, IS_DIVISIBLE=True, OUTPUT_LOGSUMEXP=False, OUTPUT_MAX=False, PRESCALE_QK=False, QK_HEAD_DIM=64, QK_HEAD_DIM_ROUNDED=64, ROWS_GUARANTEED_SAFE=False, SAFE_HEAD_DIM=True, SM_SCALE=0.125, SPARSE_KV_BLOCK_SIZE=128, SPARSE_Q_BLOCK_SIZE=128, USE_TMA=False, V_HEAD_DIM=64, V_HEAD_DIM_ROUNDED=64, WRITE_DQ=True, num_stages=3, num_warps=4",
+    "best_time": 3.8799359798431396,
+    "best_triton_pos": 0
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 0,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 3.5341,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 0,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 3.1107,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 1,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 3.1638,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 1,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 3.5388,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 2,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 3.5317,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 2,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 3.0904,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 3,
+    "comparison": "checkpoint",
+    "candidate": true,
+    "elapsed": 3.0289,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  },
+  {
+    "seconds": 30,
+    "steps": 100,
+    "pair": 3,
+    "comparison": "checkpoint",
+    "candidate": false,
+    "elapsed": 3.5687,
+    "peak": 7305952768,
+    "sha256": "deb80cf75abe0a1a6dc06ac47a4b3a131f0d82274054f02955f05e87b1feaea1"
+  }
+]

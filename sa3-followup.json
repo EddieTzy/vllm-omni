@@ -1,0 +1,650 @@
+[
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 0,
+    "arm": "baseline",
+    "wall": 0.35248767400116776,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11357.184178373,
+        "end": 11357.536666047,
+        "latency": 0.35248767400116776,
+        "sha256": "bcdb54a817037078e5ca010f97c771bd981231187a047701923964f6528f842e"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 0,
+    "arm": "candidate",
+    "wall": 0.33760532700034673,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11357.538463006,
+        "end": 11357.876068333,
+        "latency": 0.33760532700034673,
+        "sha256": "bcdb54a817037078e5ca010f97c771bd981231187a047701923964f6528f842e"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 1,
+    "arm": "candidate",
+    "wall": 0.3298798159994476,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11357.877700522,
+        "end": 11358.207580338,
+        "latency": 0.3298798159994476,
+        "sha256": "73d8b6cbb51c7f815f98d5bcc52762038c3b3ee9b128bca8b82081cf43875741"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 1,
+    "arm": "baseline",
+    "wall": 0.3558333080000011,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11358.209443464,
+        "end": 11358.565276772,
+        "latency": 0.3558333080000011,
+        "sha256": "73d8b6cbb51c7f815f98d5bcc52762038c3b3ee9b128bca8b82081cf43875741"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 2,
+    "arm": "baseline",
+    "wall": 0.37154354999984207,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11358.567261008,
+        "end": 11358.938804558,
+        "latency": 0.37154354999984207,
+        "sha256": "ddef602bea5e0d699d6f5a6380f5d23889e14ef2c6ef7039aef5cbafe1593fa4"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 2,
+    "arm": "candidate",
+    "wall": 0.33547744899988174,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11358.940974392,
+        "end": 11359.276451841,
+        "latency": 0.33547744899988174,
+        "sha256": "ddef602bea5e0d699d6f5a6380f5d23889e14ef2c6ef7039aef5cbafe1593fa4"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 3,
+    "arm": "candidate",
+    "wall": 0.33621246199982124,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11359.278272825,
+        "end": 11359.614485287,
+        "latency": 0.33621246199982124,
+        "sha256": "6b03ca92370fa9174061715c29b97a5224420514af3f90fe25b36a6caf4302b0"
+      }
+    ]
+  },
+  {
+    "case": "short_steps",
+    "seconds": 6,
+    "steps": 8,
+    "concurrency": 1,
+    "pair": 3,
+    "arm": "baseline",
+    "wall": 0.3546242880001955,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11359.616246631,
+        "end": 11359.970870919,
+        "latency": 0.3546242880001955,
+        "sha256": "6b03ca92370fa9174061715c29b97a5224420514af3f90fe25b36a6caf4302b0"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 0,
+    "arm": "baseline",
+    "wall": 2.216778753001563,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11360.585085517,
+        "end": 11362.80186427,
+        "latency": 2.216778753001563,
+        "sha256": "7721039fad492ebe85b8066d956edb12d7c3d2065da1a80049dec2c896c3d0b6"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 0,
+    "arm": "candidate",
+    "wall": 1.8662076330001582,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11362.809379392,
+        "end": 11364.675587025,
+        "latency": 1.8662076330001582,
+        "sha256": "7721039fad492ebe85b8066d956edb12d7c3d2065da1a80049dec2c896c3d0b6"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 1,
+    "arm": "candidate",
+    "wall": 1.8724719670008199,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11364.683731995,
+        "end": 11366.556203962,
+        "latency": 1.8724719670008199,
+        "sha256": "9917710a5eec2f81dd920c7bd1c699a18b8fec1b2b86da38a4b7ef3f66b3c684"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 1,
+    "arm": "baseline",
+    "wall": 2.2153452419988753,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11366.563702977,
+        "end": 11368.779048219,
+        "latency": 2.2153452419988753,
+        "sha256": "9917710a5eec2f81dd920c7bd1c699a18b8fec1b2b86da38a4b7ef3f66b3c684"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 2,
+    "arm": "baseline",
+    "wall": 2.258196226999644,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11368.78688906,
+        "end": 11371.045085287,
+        "latency": 2.258196226999644,
+        "sha256": "627292c401cc38138f2df1170e73035750a1713a338ea1c6fff79fb271aac52e"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 2,
+    "arm": "candidate",
+    "wall": 1.9393418750005367,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11371.053119412,
+        "end": 11372.992461287,
+        "latency": 1.9393418750005367,
+        "sha256": "627292c401cc38138f2df1170e73035750a1713a338ea1c6fff79fb271aac52e"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 3,
+    "arm": "candidate",
+    "wall": 1.8364028299984057,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11373.000402453,
+        "end": 11374.836805283,
+        "latency": 1.8364028299984057,
+        "sha256": "fe98f9ec5921b66cb95203e3ea3b8dfe18f684fab96c8fe290501c5dca85c58a"
+      }
+    ]
+  },
+  {
+    "case": "long_clip",
+    "seconds": 60,
+    "steps": 50,
+    "concurrency": 1,
+    "pair": 3,
+    "arm": "baseline",
+    "wall": 2.04667790700114,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11374.844970498,
+        "end": 11376.891648405,
+        "latency": 2.04667790700114,
+        "sha256": "fe98f9ec5921b66cb95203e3ea3b8dfe18f684fab96c8fe290501c5dca85c58a"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 0,
+    "arm": "baseline",
+    "wall": 8.32931556100084,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11378.136651692,
+        "end": 11386.463098442,
+        "latency": 8.326446749999377,
+        "sha256": "38eb5a57c689901dd4fb3124ab6ef1d011b44e516443e76f025fea29adfdeb9f"
+      },
+      {
+        "index": 1,
+        "seed": 214,
+        "start": 11378.133978136,
+        "end": 11380.172285149,
+        "latency": 2.038307012999212,
+        "sha256": "8a1d37375d69fc8c356f9da6fd678bdf0ee3533bfe8c3877092c1e849439d5b7"
+      },
+      {
+        "index": 2,
+        "seed": 215,
+        "start": 11378.134965052,
+        "end": 11382.441883081,
+        "latency": 4.3069180289985525,
+        "sha256": "cb2a7e9e300883c79f2991d04f79798eb61071e4d2004df0e9a44c75b3d05da0"
+      },
+      {
+        "index": 3,
+        "seed": 216,
+        "start": 11378.133782881,
+        "end": 11384.425323483,
+        "latency": 6.291540602000168,
+        "sha256": "de808228cb1ce0a815b1a42aee6892d4adc495d557b9f3c16a10397dfd65ab88"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 0,
+    "arm": "candidate",
+    "wall": 7.102940261000185,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 213,
+        "start": 11386.468426777,
+        "end": 11393.570364762,
+        "latency": 7.101937984998585,
+        "sha256": "38eb5a57c689901dd4fb3124ab6ef1d011b44e516443e76f025fea29adfdeb9f"
+      },
+      {
+        "index": 1,
+        "seed": 214,
+        "start": 11386.469701359,
+        "end": 11390.098984106,
+        "latency": 3.629282747000616,
+        "sha256": "8a1d37375d69fc8c356f9da6fd678bdf0ee3533bfe8c3877092c1e849439d5b7"
+      },
+      {
+        "index": 2,
+        "seed": 215,
+        "start": 11386.470449867,
+        "end": 11391.831275887,
+        "latency": 5.360826019999877,
+        "sha256": "cb2a7e9e300883c79f2991d04f79798eb61071e4d2004df0e9a44c75b3d05da0"
+      },
+      {
+        "index": 3,
+        "seed": 216,
+        "start": 11386.467424501,
+        "end": 11388.388380828,
+        "latency": 1.920956327001477,
+        "sha256": "de808228cb1ce0a815b1a42aee6892d4adc495d557b9f3c16a10397dfd65ab88"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 1,
+    "arm": "candidate",
+    "wall": 6.878088100000241,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11393.577615769,
+        "end": 11398.753936318,
+        "latency": 5.176320549000593,
+        "sha256": "46d75ff5f013be6a7faf19851678dfb208b32ab8a7dfd52b4701280ad10c6abe"
+      },
+      {
+        "index": 1,
+        "seed": 218,
+        "start": 11393.574499727,
+        "end": 11400.451778149,
+        "latency": 6.877278422000018,
+        "sha256": "83fce2f8f60b196685e2932e6dffaf8d2f3357f30e1b9be89f21d8ee69f84a65"
+      },
+      {
+        "index": 2,
+        "seed": 219,
+        "start": 11393.576626693,
+        "end": 11396.998162419,
+        "latency": 3.421535726000002,
+        "sha256": "f439a9a67e889a1737cb02c677f9990ca24276d9eb740465c96ef2efe0f5973e"
+      },
+      {
+        "index": 3,
+        "seed": 220,
+        "start": 11393.573690049,
+        "end": 11395.299865422,
+        "latency": 1.7261753729999327,
+        "sha256": "698907731ab788df349104e015261af364f2bf74da6943c250a9400166f23536"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 1,
+    "arm": "baseline",
+    "wall": 8.144301845000882,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 217,
+        "start": 11400.455942262,
+        "end": 11402.512651094,
+        "latency": 2.0567088320003677,
+        "sha256": "46d75ff5f013be6a7faf19851678dfb208b32ab8a7dfd52b4701280ad10c6abe"
+      },
+      {
+        "index": 1,
+        "seed": 218,
+        "start": 11400.456537193,
+        "end": 11404.539985009,
+        "latency": 4.083447815999534,
+        "sha256": "83fce2f8f60b196685e2932e6dffaf8d2f3357f30e1b9be89f21d8ee69f84a65"
+      },
+      {
+        "index": 2,
+        "seed": 219,
+        "start": 11400.45732035,
+        "end": 11408.59951424,
+        "latency": 8.142193890000271,
+        "sha256": "f439a9a67e889a1737cb02c677f9990ca24276d9eb740465c96ef2efe0f5973e"
+      },
+      {
+        "index": 3,
+        "seed": 220,
+        "start": 11400.455212395,
+        "end": 11406.565967893,
+        "latency": 6.110755498000799,
+        "sha256": "698907731ab788df349104e015261af364f2bf74da6943c250a9400166f23536"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 2,
+    "arm": "baseline",
+    "wall": 8.150395960999958,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11408.606690782,
+        "end": 11416.754440025,
+        "latency": 8.147749243000362,
+        "sha256": "6e0f5a53f496ed9614a62de7d345132ec73eaef581e2e764bbb477a650f0bc70"
+      },
+      {
+        "index": 1,
+        "seed": 222,
+        "start": 11408.605802929,
+        "end": 11410.633052354,
+        "latency": 2.0272494250002637,
+        "sha256": "ec5b227d5a6a697f6f93b4368adb251f669d59a12fd297519e742eb3c6f86a1e"
+      },
+      {
+        "index": 2,
+        "seed": 223,
+        "start": 11408.604883554,
+        "end": 11414.732947779,
+        "latency": 6.128064225000344,
+        "sha256": "3cdb4265f2500c77e233e1f2bc505a284abb736a724c9b0cd90f5a561e5f9a33"
+      },
+      {
+        "index": 3,
+        "seed": 224,
+        "start": 11408.604044064,
+        "end": 11412.675577844,
+        "latency": 4.071533779999299,
+        "sha256": "0cc4ac3c044d44a7e4cf3bea5cb8fa2b5137b073df3b6e98fd8bb918b7cc27c2"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 2,
+    "arm": "candidate",
+    "wall": 7.224781695000274,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 221,
+        "start": 11416.760125898,
+        "end": 11423.983190333,
+        "latency": 7.223064435000197,
+        "sha256": "6e0f5a53f496ed9614a62de7d345132ec73eaef581e2e764bbb477a650f0bc70"
+      },
+      {
+        "index": 1,
+        "seed": 222,
+        "start": 11416.759367146,
+        "end": 11422.170681981,
+        "latency": 5.411314835000667,
+        "sha256": "ec5b227d5a6a697f6f93b4368adb251f669d59a12fd297519e742eb3c6f86a1e"
+      },
+      {
+        "index": 2,
+        "seed": 223,
+        "start": 11416.760687288,
+        "end": 11420.413632717,
+        "latency": 3.6529454289993737,
+        "sha256": "3cdb4265f2500c77e233e1f2bc505a284abb736a724c9b0cd90f5a561e5f9a33"
+      },
+      {
+        "index": 3,
+        "seed": 224,
+        "start": 11416.758408638,
+        "end": 11418.558746039,
+        "latency": 1.8003374010004336,
+        "sha256": "0cc4ac3c044d44a7e4cf3bea5cb8fa2b5137b073df3b6e98fd8bb918b7cc27c2"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 3,
+    "arm": "candidate",
+    "wall": 7.280900826001016,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11423.987974944,
+        "end": 11425.832253325,
+        "latency": 1.8442783809987304,
+        "sha256": "059ad20c0ef2d3e51ad6fdf7412ec8832fd020ab16a2324fc0edef9cb4db63ae"
+      },
+      {
+        "index": 1,
+        "seed": 226,
+        "start": 11423.990047231,
+        "end": 11429.508934889,
+        "latency": 5.518887657999585,
+        "sha256": "2598c2d3d47c8bc04ff22ace372c1e6c667164095ded9cf57a889cabd6c12fcc"
+      },
+      {
+        "index": 2,
+        "seed": 227,
+        "start": 11423.989307613,
+        "end": 11427.722468822,
+        "latency": 3.7331612090001727,
+        "sha256": "38b8f520f77ab9c806283350fd68a23d7864940feddb1c262058e3e721dc1425"
+      },
+      {
+        "index": 3,
+        "seed": 228,
+        "start": 11423.987338268,
+        "end": 11431.268239094,
+        "latency": 7.280900826001016,
+        "sha256": "8cbf6757ae56028de1c2cb795f1e94079053f419b0d74de1ce94bc73981d5db0"
+      }
+    ]
+  },
+  {
+    "case": "four_clients",
+    "seconds": 6,
+    "steps": 50,
+    "concurrency": 4,
+    "pair": 3,
+    "arm": "baseline",
+    "wall": 8.534769479998431,
+    "rows": [
+      {
+        "index": 0,
+        "seed": 225,
+        "start": 11431.272460354,
+        "end": 11435.61947169,
+        "latency": 4.347011336001742,
+        "sha256": "059ad20c0ef2d3e51ad6fdf7412ec8832fd020ab16a2324fc0edef9cb4db63ae"
+      },
+      {
+        "index": 1,
+        "seed": 226,
+        "start": 11431.272068705,
+        "end": 11437.764615899,
+        "latency": 6.492547193998689,
+        "sha256": "2598c2d3d47c8bc04ff22ace372c1e6c667164095ded9cf57a889cabd6c12fcc"
+      },
+      {
+        "index": 2,
+        "seed": 227,
+        "start": 11431.27315784,
+        "end": 11433.480057192,
+        "latency": 2.206899352000619,
+        "sha256": "38b8f520f77ab9c806283350fd68a23d7864940feddb1c262058e3e721dc1425"
+      },
+      {
+        "index": 3,
+        "seed": 228,
+        "start": 11431.271921097,
+        "end": 11439.806690577,
+        "latency": 8.534769479998431,
+        "sha256": "8cbf6757ae56028de1c2cb795f1e94079053f419b0d74de1ce94bc73981d5db0"
+      }
+    ]
+  }
+]
