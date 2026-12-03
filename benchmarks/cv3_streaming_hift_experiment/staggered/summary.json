@@ -1,0 +1,175 @@
+{
+  "2": {
+    "by_arm": {
+      "A1": {
+        "measured_start_ns": 314628966062,
+        "measured_end_ns": 353872397899,
+        "requests": 64,
+        "wall_seconds": 39.24312549199999,
+        "audio_seconds_per_second": 11.311025674815028,
+        "mean_request_rtf": 0.15972259271386854,
+        "ttfa_p95_seconds": 0.6536021119499705,
+        "mean_elapsed_seconds": 1.092770031374993,
+        "max_launch_delay_seconds": 0.002288409850990547
+      },
+      "B1": {
+        "measured_start_ns": 463188609549,
+        "measured_end_ns": 502479711971,
+        "requests": 64,
+        "wall_seconds": 39.290877850000015,
+        "audio_seconds_per_second": 11.348181165669725,
+        "mean_request_rtf": 0.16639108241950645,
+        "ttfa_p95_seconds": 0.748223166099984,
+        "mean_elapsed_seconds": 1.1531423119531263,
+        "max_launch_delay_seconds": 0.005200110492793897
+      },
+      "B2": {
+        "measured_start_ns": 607159219851,
+        "measured_end_ns": 646510954083,
+        "requests": 64,
+        "wall_seconds": 39.35147728700008,
+        "audio_seconds_per_second": 11.080651351913733,
+        "mean_request_rtf": 0.16416754081771054,
+        "ttfa_p95_seconds": 0.6730890539499906,
+        "mean_elapsed_seconds": 1.1041971388437535,
+        "max_launch_delay_seconds": 0.0044846794928474765
+      },
+      "A2": {
+        "measured_start_ns": 752845501152,
+        "measured_end_ns": 792254803539,
+        "requests": 64,
+        "wall_seconds": 39.40909427600002,
+        "audio_seconds_per_second": 11.288764894831145,
+        "mean_request_rtf": 0.16701294606406428,
+        "ttfa_p95_seconds": 0.6723644793500171,
+        "mean_elapsed_seconds": 1.1538580267812506,
+        "max_launch_delay_seconds": 0.0037200314927616773
+      },
+      "diag": {
+        "measured_start_ns": 899651435930,
+        "measured_end_ns": 938898846383,
+        "requests": 64,
+        "wall_seconds": 39.247080557000004,
+        "audio_seconds_per_second": 11.175353523760954,
+        "mean_request_rtf": 0.17676808548011164,
+        "ttfa_p95_seconds": 0.7138832386999466,
+        "mean_elapsed_seconds": 1.2032754514062525,
+        "max_launch_delay_seconds": 0.004430048492835681
+      }
+    },
+    "means": {
+      "audio_seconds_per_second": [
+        11.299895284823087,
+        11.21441625879173,
+        -0.7564585677724334
+      ],
+      "mean_request_rtf": [
+        0.1633677693889664,
+        0.16527931161860848,
+        1.1700852847484455
+      ],
+      "ttfa_p95_seconds": [
+        0.6629832956499938,
+        0.7106561100249873,
+        7.190650908972707
+      ],
+      "mean_elapsed_seconds": [
+        1.1233140290781218,
+        1.12866972539844,
+        0.4767764117317608
+      ]
+    },
+    "diag_calls": {
+      "1": 279,
+      "2": 2
+    },
+    "multi_call_pct": 0.7117437722419906
+  },
+  "4": {
+    "by_arm": {
+      "A1": {
+        "measured_start_ns": 356538542400,
+        "measured_end_ns": 378154697591,
+        "requests": 64,
+        "wall_seconds": 21.615544753999984,
+        "audio_seconds_per_second": 20.8516604660909,
+        "mean_request_rtf": 0.552613708693136,
+        "ttfa_p95_seconds": 1.9348818990999916,
+        "mean_elapsed_seconds": 3.7596177969531244,
+        "max_launch_delay_seconds": 0.0023499243997414654
+      },
+      "B1": {
+        "measured_start_ns": 505624646658,
+        "measured_end_ns": 526804682717,
+        "requests": 64,
+        "wall_seconds": 21.179648863999944,
+        "audio_seconds_per_second": 20.98240640596114,
+        "mean_request_rtf": 0.5096788467347768,
+        "ttfa_p95_seconds": 1.743793401399958,
+        "mean_elapsed_seconds": 3.451274192218757,
+        "max_launch_delay_seconds": 0.0021137350057758297
+      },
+      "B2": {
+        "measured_start_ns": 649134834806,
+        "measured_end_ns": 670462563894,
+        "requests": 64,
+        "wall_seconds": 21.327232981000066,
+        "audio_seconds_per_second": 20.533371600063298,
+        "mean_request_rtf": 0.4934955412670405,
+        "ttfa_p95_seconds": 1.6054629358000283,
+        "mean_elapsed_seconds": 3.2948312179531225,
+        "max_launch_delay_seconds": 0.0023850412023378453
+      },
+      "A2": {
+        "measured_start_ns": 795655653995,
+        "measured_end_ns": 817065866277,
+        "requests": 64,
+        "wall_seconds": 21.409755440000026,
+        "audio_seconds_per_second": 20.55511569169047,
+        "mean_request_rtf": 0.530987361699671,
+        "ttfa_p95_seconds": 1.7145909388999825,
+        "mean_elapsed_seconds": 3.529386031593738,
+        "max_launch_delay_seconds": 0.0024516118579942514
+      },
+      "diag": {
+        "measured_start_ns": 941664829592,
+        "measured_end_ns": 962959210318,
+        "requests": 64,
+        "wall_seconds": 21.293749656000045,
+        "audio_seconds_per_second": 20.655826573788243,
+        "mean_request_rtf": 0.4965280137301248,
+        "ttfa_p95_seconds": 1.5619196568000178,
+        "mean_elapsed_seconds": 3.3084978644218648,
+        "max_launch_delay_seconds": 0.002208281653091504
+      }
+    },
+    "means": {
+      "audio_seconds_per_second": [
+        20.703388078890686,
+        20.757889003012217,
+        0.2632464015737579
+      ],
+      "mean_request_rtf": [
+        0.5418005351964035,
+        0.5015871940009087,
+        -7.422167122983259
+      ],
+      "ttfa_p95_seconds": [
+        1.824736418999987,
+        1.6746281685999933,
+        -8.22629771823471
+      ],
+      "mean_elapsed_seconds": [
+        3.644501914273431,
+        3.37305270508594,
+        -7.448184019999548
+      ]
+    },
+    "diag_calls": {
+      "1": 181,
+      "2": 41,
+      "3": 8
+    },
+    "multi_call_pct": 21.304347826086957
+  }
+}
