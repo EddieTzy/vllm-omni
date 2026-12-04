@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-04T06:32:49.895395+00:00",
+  "updated_at_utc": "2026-12-04T06:41:57.467661+00:00",
   "gpu_runs_performed_for_this_update": true,
   "reference_layout": "https://github.com/EddieTzy/sglang-omni/tree/docs/contribution-log",
   "entries": [
@@ -414,6 +414,18 @@
       "head_commit": "a948173f953c055a936380ed0f7020ad40979260",
       "result": "C1 短句平均耗时 621.3 → 654.3 ms，长句 1816.3 → 1698.7 ms。长句六组交替对照中三组快、三组慢，未证实可重复的端到端收益。",
       "details": "https://github.com/EddieTzy/vllm-omni/tree/a948173f953c055a936380ed0f7020ad40979260/benchmarks/indextts2-singleton-decode-position",
+      "pr": null
+    },
+    {
+      "id": "stable-audio-3-self-attention-rope",
+      "project": "vllm-omni",
+      "model": "Stable Audio 3 medium-base",
+      "component": "等长自注意力复用 RoPE 正余弦",
+      "status": "实验已归档",
+      "branch": "perf/stable-audio-3-self-attention-rope",
+      "head_commit": "73eb9262de6ad4e08cf9ae9cce38096fd0ee0d44",
+      "result": "C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 步降低 10.6%，30 秒 / 50 步降低 12.1%。三种条件的 WAV 均逐字节相同。",
+      "details": "https://github.com/EddieTzy/vllm-omni/tree/73eb9262de6ad4e08cf9ae9cce38096fd0ee0d44/benchmarks/stable-audio-3-self-attention-rope",
       "pr": null
     }
   ]

@@ -9,3 +9,5 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 - **IndexTTS2 · 点卷积跳过零宽度填充** 256 帧 CFM 两轮快 0.43% 和 0.47%，768 帧快 1.85% 和 0.78%；所测 mel 逐元素相同。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/974d27fcbd1861ae763c55de11e0678b0997b643/benchmarks/indextts2-wavenet-zero-pad)
 
 - **IndexTTS2 · Stage 0 单行解码位置嵌入** C1 短句平均耗时 621.3 → 654.3 ms，长句 1816.3 → 1698.7 ms。长句六组交替对照中三组快、三组慢，未证实可重复的端到端收益。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/a948173f953c055a936380ed0f7020ad40979260/benchmarks/indextts2-singleton-decode-position)
+
+- **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 步降低 10.6%，30 秒 / 50 步降低 12.1%。三种条件的 WAV 均逐字节相同。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/73eb9262de6ad4e08cf9ae9cce38096fd0ee0d44/benchmarks/stable-audio-3-self-attention-rope)
