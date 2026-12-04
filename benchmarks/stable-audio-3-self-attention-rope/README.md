@@ -24,3 +24,5 @@ CPU 上用同一份非零随机权重分别执行原版和实验版 Attention.fo
 最终实现、独立启动复测、回归测试和完整 DiT trace 见[正式实现复核](final-head/README.md)。
 
 后续同进程交替 A/B 及单独启动的无探针复核见[配对实验](paired-service/README.md)。
+
+[C4/C8 固定版本对照、RTF、端到端延迟与实际 batch](fixed-load/README.md)
