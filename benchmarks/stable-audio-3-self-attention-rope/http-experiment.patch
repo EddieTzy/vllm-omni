@@ -1,0 +1,68 @@
+--- a/vllm_omni/diffusion/models/stable_audio_3/stable_audio_3_transformer.py
++++ b/vllm_omni/diffusion/models/stable_audio_3/stable_audio_3_transformer.py
+@@ -885,23 +885,34 @@
+             k = k.to(torch.float32)
+             freqs = freqs.to(torch.float32)
+ 
+-            q_freqs = freqs
+-
+-            if rotary_pos_emb_k is not None:
+-                k_freqs, _ = rotary_pos_emb_k
+-                k_freqs = k_freqs.to(torch.float32)
++            table = _rope_experiment_cache.get()
++            if table is not None and rotary_pos_emb_k is None and q.shape[-2] == k.shape[-2] and freqs.ndim == 2:
++                if table.get("src") is not freqs or table.get("length") != q.shape[-2]:
++                    f = freqs[-q.shape[-2]:, :]
++                    table.update(src=freqs, length=q.shape[-2], cos=f.cos(), sin=f.sin())
++                def rotate(t):
++                    r = freqs.shape[-1]
++                    rotated = t[..., :r] * table["cos"] + rotate_half(t[..., :r]) * table["sin"]
++                    return torch.cat((rotated, t[..., r:]), dim=-1)
++                q, k = rotate(q), rotate(k)
+             else:
+-                k_freqs = q_freqs
++                q_freqs = freqs
+ 
+-                if q.shape[-2] >= k.shape[-2]:
+-                    ratio = q.shape[-2] / k.shape[-2]
+-                    q_freqs, k_freqs = freqs, ratio * freqs
++                if rotary_pos_emb_k is not None:
++                    k_freqs, _ = rotary_pos_emb_k
++                    k_freqs = k_freqs.to(torch.float32)
+                 else:
+-                    ratio = k.shape[-2] / q.shape[-2]
+-                    q_freqs, k_freqs = ratio * freqs, freqs
++                    k_freqs = q_freqs
++
++                    if q.shape[-2] >= k.shape[-2]:
++                        ratio = q.shape[-2] / k.shape[-2]
++                        q_freqs, k_freqs = freqs, ratio * freqs
++                    else:
++                        ratio = k.shape[-2] / q.shape[-2]
++                        q_freqs, k_freqs = ratio * freqs, freqs
+ 
+-            q = apply_rotary_pos_emb(q, q_freqs)
+-            k = apply_rotary_pos_emb(k, k_freqs)
++                q = apply_rotary_pos_emb(q, q_freqs)
++                k = apply_rotary_pos_emb(k, k_freqs)
+             q = q.to(v.dtype)
+             k = k.to(v.dtype)
+ 
+@@ -2195,3 +2206,17 @@
+ 
+ # Alias used by older scaffold imports
+ StableAudio3DiTModel = DiffusionTransformer
++
++# Experiment control for switching arms in one resident service.
++import contextvars
++import os
++_rope_experiment_cache = contextvars.ContextVar("rope_experiment_cache", default=None)
++_original_diffusion_forward = DiffusionTransformer.forward
++def _ab_diffusion_forward(self, *args, **kwargs):
++    active = os.path.exists("/work/sa3-dec4-rope/active")
++    token = _rope_experiment_cache.set({} if active else None)
++    try:
++        return _original_diffusion_forward(self, *args, **kwargs)
++    finally:
++        _rope_experiment_cache.reset(token)
++DiffusionTransformer.forward = _ab_diffusion_forward

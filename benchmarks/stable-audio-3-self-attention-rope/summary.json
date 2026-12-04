@@ -1,0 +1,62 @@
+[
+  {
+    "audio_seconds": 6,
+    "steps": 8,
+    "n_per_arm": 6,
+    "median_seconds": [
+      0.38442398300003333,
+      0.3032442065000396
+    ],
+    "elapsed_change_percent": -21.11725076736086,
+    "rtf": [
+      0.06407066383333888,
+      0.05054070108333993
+    ],
+    "all_wav_equal": true,
+    "paired_block_ms": [
+      -25.8,
+      -83.49,
+      -62.32
+    ]
+  },
+  {
+    "audio_seconds": 6,
+    "steps": 50,
+    "n_per_arm": 6,
+    "median_seconds": [
+      1.8786620859998493,
+      1.6793670324998402
+    ],
+    "elapsed_change_percent": -10.608350218232122,
+    "rtf": [
+      0.31311034766664153,
+      0.27989450541664
+    ],
+    "all_wav_equal": true,
+    "paired_block_ms": [
+      -205.93,
+      310.66,
+      -188.09
+    ]
+  },
+  {
+    "audio_seconds": 30,
+    "steps": 50,
+    "n_per_arm": 6,
+    "median_seconds": [
+      1.9136908054997548,
+      1.681729789000201
+    ],
+    "elapsed_change_percent": -12.121133457553391,
+    "rtf": [
+      0.06378969351665849,
+      0.056057659633340036
+    ],
+    "all_wav_equal": true,
+    "paired_block_ms": [
+      -524.93,
+      -120.68,
+      -237.73
+    ]
+  }
+]

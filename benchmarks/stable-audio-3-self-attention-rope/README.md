@@ -1,0 +1,7 @@
+# Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦
+
+C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 步降低 10.6%，30 秒 / 50 步降低 12.1%。三种条件的 WAV 均逐字节相同。
+
+基线含 #11544 的推理 checkpoint 改动，源文件 SHA256 为 a5020b26197f7e6adb601a7cc36c33883b28383bb711c4f0eac9906a6785e1d1，对应提交 31539e63593dce33b2e88d58a64a07b1b20cd107。等长 self-attention 的 Q/K 使用同一频率表，复用 FP32 cos/sin，并去掉比例为 1 的乘法。在同一次 DiT forward 的层间复用，带独立 K 频率或异长的路径回到原来逻辑。直接 pipeline 和另起服务的 HTTP 都使用官方 medium-base 权重、单 GPU、CFG 7、固定种子 42；直接 pipeline 还提供负面提示词。每条件每实现预热后计时 6 次，按 ABBA 交替，HTTP 计到完整 WAV。单次服务启动和单一音乐提示限制了泛化。6 秒 / 50 步 HTTP 的三组配对中一组反向，另两种条件的三组均更快。直接 pipeline 三组耗时中位数分别降低 15.1%、8.4%、6.8%，相同条件下的 FP32 输出哈希相等。所附两份 trace 单独截取 6 秒 / 8 步的一次 DiT 注意力层调用，基线与候选分别有 39、32 个 GPU kernel。补丁包含同进程切换 A/B 的实验控制。未测高并发或其他权重。
+
+测量平台为单张 RTX PRO 6000 Blackwell 96 GB。时间线采用 PyTorch Profiler 的 Chrome JSON 格式，保留 CPU、CUDA 和事件关联，可用 Perfetto 打开。脚本保留实验容器内的挂载约定。
