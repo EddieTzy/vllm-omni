@@ -13,3 +13,5 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 - **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** C1 配对 HTTP 耗时降低 8.7%～9.8%。固定实现补测 384 条并发请求，6s/8、6s/50、30s/50 各按 C4/C8 排列，音频吞吐变化 +9.4%、+5.7%、+11.4%、+12.9%、+13.3%、+13.3%。当前服务每次 pipeline 执行一个提示。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/2b5796b0dac277a374d0d1fcad4733fa567f2ab0/benchmarks/stable-audio-3-self-attention-rope/fixed-load)
 
 - **Stable Audio 3 请求合批** C2 等长请求真实合批。6 秒音频 8/50 步，两条全部交付的中位时间从 0.573/3.129 秒降至 0.293/1.509 秒。seed 隔离通过，B1/B2 波形存在差异，音质仍需评估。 [数据、音频和时间线](https://github.com/EddieTzy/vllm-omni/tree/e6f03b7706de16fc25511c99cff40ddd0e0514a7/benchmarks/stable-audio-3-request-batch)
+
+- **Stable Audio 3 B2 验证** 24/24 同伴隔离通过；C1 等批实测额外延迟 7.5 ms。[音频、逐样本质量和调度记录](https://github.com/EddieTzy/vllm-omni/tree/da132508e9ced98d50d87c95337639650d01a6e1/benchmarks/stable-audio-3-request-batch/validation)
