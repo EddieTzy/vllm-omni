@@ -10,4 +10,4 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 
 - **IndexTTS2 · Stage 0 单行解码位置嵌入** C1 短句平均耗时 621.3 → 654.3 ms，长句 1816.3 → 1698.7 ms。长句六组交替对照中三组快、三组慢，未证实可重复的端到端收益。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/a948173f953c055a936380ed0f7020ad40979260/benchmarks/indextts2-singleton-decode-position)
 
-- **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** 两次独立启动，同进程逐请求交替 A/B，共 168 个有效请求。C1 无探针配对 HTTP 耗时降低 9.8%、9.4%、8.7%，三个场景各 6/6 块更快。分段计时定位到 DiT，固定 seed 的 WAV 逐字节一致。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/92534f14cc2768a3c8392155bcab2c7e01553239/benchmarks/stable-audio-3-self-attention-rope/paired-service)
+- **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** C1 配对 HTTP 耗时降低 8.7%～9.8%。固定实现补测 384 条并发请求，6s/8、6s/50、30s/50 各按 C4/C8 排列，音频吞吐变化 +9.4%、+5.7%、+11.4%、+12.9%、+13.3%、+13.3%。当前服务每次 pipeline 执行一个提示。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/2b5796b0dac277a374d0d1fcad4733fa567f2ab0/benchmarks/stable-audio-3-self-attention-rope/fixed-load)
