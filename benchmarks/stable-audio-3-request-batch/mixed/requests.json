@@ -1,0 +1,2594 @@
+[
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 6,
+  "seed": 1000
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 1,
+  "at": 0.04865444373040039,
+  "duration": 30,
+  "seed": 1001
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 2,
+  "at": 0.41340404203109343,
+  "duration": 15,
+  "seed": 1002
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 3,
+  "at": 1.3348577920423297,
+  "duration": 15,
+  "seed": 1003
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 4,
+  "at": 1.5943984220800296,
+  "duration": 30,
+  "seed": 1004
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 5,
+  "at": 1.7099505599758527,
+  "duration": 6,
+  "seed": 1005
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 6,
+  "at": 1.8489104201753972,
+  "duration": 6,
+  "seed": 1006
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 7,
+  "at": 1.961618575156237,
+  "duration": 15,
+  "seed": 1007
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 8,
+  "at": 2.005352386856836,
+  "duration": 10,
+  "seed": 1008
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 9,
+  "at": 2.1514805737068126,
+  "duration": 30,
+  "seed": 1009
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 10,
+  "at": 2.8743546878637503,
+  "duration": 10,
+  "seed": 1010
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 11,
+  "at": 3.056322057008376,
+  "duration": 15,
+  "seed": 1011
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 12,
+  "at": 3.2047055721915703,
+  "duration": 30,
+  "seed": 1012
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 13,
+  "at": 3.693731523905928,
+  "duration": 10,
+  "seed": 1013
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 14,
+  "at": 4.874303618181846,
+  "duration": 15,
+  "seed": 1014
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 15,
+  "at": 5.029986004681443,
+  "duration": 10,
+  "seed": 1015
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 16,
+  "at": 5.163246222811615,
+  "duration": 6,
+  "seed": 1016
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 17,
+  "at": 6.083193362278113,
+  "duration": 10,
+  "seed": 1017
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 18,
+  "at": 6.50977046634063,
+  "duration": 15,
+  "seed": 1018
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 19,
+  "at": 6.538591633791924,
+  "duration": 30,
+  "seed": 1019
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 20,
+  "at": 7.340987896293861,
+  "duration": 6,
+  "seed": 1020
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 21,
+  "at": 7.821727010392076,
+  "duration": 6,
+  "seed": 1021
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 22,
+  "at": 7.985561226940215,
+  "duration": 10,
+  "seed": 1022
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 2,
+  "i": 23,
+  "at": 8.578922593822728,
+  "duration": 30,
+  "seed": 1023
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 6,
+  "seed": 1000
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 1,
+  "at": 0.019465299346587993,
+  "duration": 6,
+  "seed": 1001
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 2,
+  "at": 0.0499623048202765,
+  "duration": 30,
+  "seed": 1002
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 3,
+  "at": 0.13246987249756875,
+  "duration": 15,
+  "seed": 1003
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 4,
+  "at": 0.3136357379829062,
+  "duration": 15,
+  "seed": 1004
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 5,
+  "at": 0.37515260888168267,
+  "duration": 30,
+  "seed": 1005
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 6,
+  "at": 0.4100582465205567,
+  "duration": 10,
+  "seed": 1006
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 7,
+  "at": 0.5197369407428998,
+  "duration": 30,
+  "seed": 1007
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 8,
+  "at": 0.5235936415297238,
+  "duration": 6,
+  "seed": 1008
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 9,
+  "at": 0.6905515377159812,
+  "duration": 15,
+  "seed": 1009
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 10,
+  "at": 0.923328192378678,
+  "duration": 6,
+  "seed": 1010
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 11,
+  "at": 1.0194988344973441,
+  "duration": 10,
+  "seed": 1011
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 12,
+  "at": 1.108539831258167,
+  "duration": 15,
+  "seed": 1012
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 13,
+  "at": 1.2377789735280862,
+  "duration": 30,
+  "seed": 1013
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 14,
+  "at": 1.3158088531644325,
+  "duration": 6,
+  "seed": 1014
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 15,
+  "at": 1.4497112867140394,
+  "duration": 30,
+  "seed": 1015
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 16,
+  "at": 1.4967509439299105,
+  "duration": 6,
+  "seed": 1016
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 17,
+  "at": 1.5448091032645885,
+  "duration": 10,
+  "seed": 1017
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 18,
+  "at": 1.6819194617781337,
+  "duration": 10,
+  "seed": 1018
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 19,
+  "at": 1.7526262216167645,
+  "duration": 10,
+  "seed": 1019
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 20,
+  "at": 1.9002709548356667,
+  "duration": 15,
+  "seed": 1020
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 21,
+  "at": 1.9075015421703896,
+  "duration": 10,
+  "seed": 1021
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 22,
+  "at": 2.2844457348846525,
+  "duration": 15,
+  "seed": 1022
+ },
+ {
+  "rep": 0,
+  "kind": "presets",
+  "rate": 8,
+  "i": 23,
+  "at": 2.311929376023401,
+  "duration": 30,
+  "seed": 1023
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 15.5,
+  "seed": 1000
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 1,
+  "at": 0.049647790508602296,
+  "duration": 22.5,
+  "seed": 1001
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 2,
+  "at": 0.155216707991299,
+  "duration": 26.7,
+  "seed": 1002
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 3,
+  "at": 0.7463847013836522,
+  "duration": 7.6,
+  "seed": 1003
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 4,
+  "at": 0.9130539720129415,
+  "duration": 22.2,
+  "seed": 1004
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 5,
+  "at": 1.499048544624506,
+  "duration": 28.1,
+  "seed": 1005
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 6,
+  "at": 1.5882229420608074,
+  "duration": 25.1,
+  "seed": 1006
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 7,
+  "at": 1.650832750892362,
+  "duration": 8.8,
+  "seed": 1007
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 8,
+  "at": 1.6626435168673714,
+  "duration": 11.6,
+  "seed": 1008
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 9,
+  "at": 2.274363570557761,
+  "duration": 23.5,
+  "seed": 1009
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 10,
+  "at": 3.2542608625168983,
+  "duration": 19.6,
+  "seed": 1010
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 11,
+  "at": 3.3782772378274295,
+  "duration": 29.4,
+  "seed": 1011
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 12,
+  "at": 3.513899113535907,
+  "duration": 27.5,
+  "seed": 1012
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 13,
+  "at": 3.5204316458205644,
+  "duration": 5.6,
+  "seed": 1013
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 14,
+  "at": 4.038051059676708,
+  "duration": 15.4,
+  "seed": 1014
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 15,
+  "at": 4.216921728623117,
+  "duration": 6.9,
+  "seed": 1015
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 16,
+  "at": 4.290518044379255,
+  "duration": 28.8,
+  "seed": 1016
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 17,
+  "at": 4.810982591975204,
+  "duration": 30.0,
+  "seed": 1017
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 18,
+  "at": 5.268795008480069,
+  "duration": 7.5,
+  "seed": 1018
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 19,
+  "at": 5.56534508301427,
+  "duration": 27.3,
+  "seed": 1019
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 20,
+  "at": 5.648380219630942,
+  "duration": 9.3,
+  "seed": 1020
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 21,
+  "at": 6.157362941908456,
+  "duration": 13.3,
+  "seed": 1021
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 22,
+  "at": 6.562978547844882,
+  "duration": 21.2,
+  "seed": 1022
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 23,
+  "at": 6.846589257847899,
+  "duration": 24.6,
+  "seed": 1023
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 17.8,
+  "seed": 1000
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 1,
+  "at": 0.21156550791299358,
+  "duration": 15.9,
+  "seed": 1001
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 2,
+  "at": 0.449658975859124,
+  "duration": 10.1,
+  "seed": 1002
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 3,
+  "at": 0.518496297030568,
+  "duration": 6.0,
+  "seed": 1003
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 4,
+  "at": 0.7534409268176202,
+  "duration": 23.6,
+  "seed": 1004
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 5,
+  "at": 0.7814482340957604,
+  "duration": 24.8,
+  "seed": 1005
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 6,
+  "at": 1.0474112260531083,
+  "duration": 20.9,
+  "seed": 1006
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 7,
+  "at": 1.083462093652928,
+  "duration": 28.2,
+  "seed": 1007
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 8,
+  "at": 1.4346232998205892,
+  "duration": 6.4,
+  "seed": 1008
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 9,
+  "at": 1.4952494127475986,
+  "duration": 9.3,
+  "seed": 1009
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 10,
+  "at": 1.56509020766715,
+  "duration": 24.5,
+  "seed": 1010
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 11,
+  "at": 1.6563996365296374,
+  "duration": 11.2,
+  "seed": 1011
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 12,
+  "at": 1.663990106390795,
+  "duration": 8.2,
+  "seed": 1012
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 13,
+  "at": 1.6737205523515877,
+  "duration": 21.8,
+  "seed": 1013
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 14,
+  "at": 1.7721356533552504,
+  "duration": 16.0,
+  "seed": 1014
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 15,
+  "at": 1.9286464039717899,
+  "duration": 17.2,
+  "seed": 1015
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 16,
+  "at": 1.9343690169128096,
+  "duration": 22.4,
+  "seed": 1016
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 17,
+  "at": 1.9996366711973028,
+  "duration": 15.4,
+  "seed": 1017
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 18,
+  "at": 2.057384768206465,
+  "duration": 21.2,
+  "seed": 1018
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 19,
+  "at": 2.247308448264545,
+  "duration": 10.2,
+  "seed": 1019
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 20,
+  "at": 2.8285396900094506,
+  "duration": 18.9,
+  "seed": 1020
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 21,
+  "at": 2.840409349272413,
+  "duration": 24.1,
+  "seed": 1021
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 22,
+  "at": 2.938481649101001,
+  "duration": 20.3,
+  "seed": 1022
+ },
+ {
+  "rep": 0,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 23,
+  "at": 2.952234345591471,
+  "duration": 30.0,
+  "seed": 1023
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 10,
+  "seed": 1024
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 1,
+  "at": 0.3871057891541005,
+  "duration": 10,
+  "seed": 1025
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 2,
+  "at": 0.4036733186890313,
+  "duration": 6,
+  "seed": 1026
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 3,
+  "at": 0.9671359552888965,
+  "duration": 6,
+  "seed": 1027
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 4,
+  "at": 2.4034993947097347,
+  "duration": 15,
+  "seed": 1028
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 5,
+  "at": 2.6167983164641595,
+  "duration": 15,
+  "seed": 1029
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 6,
+  "at": 2.794912921886281,
+  "duration": 30,
+  "seed": 1030
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 7,
+  "at": 3.0929634937461565,
+  "duration": 10,
+  "seed": 1031
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 8,
+  "at": 3.881412207949933,
+  "duration": 6,
+  "seed": 1032
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 9,
+  "at": 4.850457957248199,
+  "duration": 15,
+  "seed": 1033
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 10,
+  "at": 5.373494236621911,
+  "duration": 15,
+  "seed": 1034
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 11,
+  "at": 6.0960483387835405,
+  "duration": 30,
+  "seed": 1035
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 12,
+  "at": 6.1110066943821,
+  "duration": 30,
+  "seed": 1036
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 13,
+  "at": 7.6768915756112435,
+  "duration": 15,
+  "seed": 1037
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 14,
+  "at": 7.768841546567431,
+  "duration": 15,
+  "seed": 1038
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 15,
+  "at": 7.775289599119808,
+  "duration": 6,
+  "seed": 1039
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 16,
+  "at": 7.806548093126385,
+  "duration": 6,
+  "seed": 1040
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 17,
+  "at": 7.86270958544874,
+  "duration": 10,
+  "seed": 1041
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 18,
+  "at": 8.640375212153552,
+  "duration": 30,
+  "seed": 1042
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 19,
+  "at": 9.306425372045416,
+  "duration": 30,
+  "seed": 1043
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 20,
+  "at": 10.09385423910702,
+  "duration": 10,
+  "seed": 1044
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 21,
+  "at": 10.150797630943233,
+  "duration": 10,
+  "seed": 1045
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 22,
+  "at": 10.54922337573163,
+  "duration": 6,
+  "seed": 1046
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 2,
+  "i": 23,
+  "at": 12.006133313417738,
+  "duration": 30,
+  "seed": 1047
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 15,
+  "seed": 1024
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 1,
+  "at": 0.20985992223099242,
+  "duration": 30,
+  "seed": 1025
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 2,
+  "at": 0.32958648776588617,
+  "duration": 10,
+  "seed": 1026
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 3,
+  "at": 0.4337154340783722,
+  "duration": 10,
+  "seed": 1027
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 4,
+  "at": 0.452484563290838,
+  "duration": 6,
+  "seed": 1028
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 5,
+  "at": 0.5540637134179341,
+  "duration": 15,
+  "seed": 1029
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 6,
+  "at": 0.5750351473590176,
+  "duration": 30,
+  "seed": 1030
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 7,
+  "at": 0.685357299181104,
+  "duration": 10,
+  "seed": 1031
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 8,
+  "at": 0.7548511283175355,
+  "duration": 6,
+  "seed": 1032
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 9,
+  "at": 0.9345247599429761,
+  "duration": 15,
+  "seed": 1033
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 10,
+  "at": 1.0458140404454794,
+  "duration": 6,
+  "seed": 1034
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 11,
+  "at": 1.1025918111065465,
+  "duration": 10,
+  "seed": 1035
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 12,
+  "at": 1.193853560266324,
+  "duration": 10,
+  "seed": 1036
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 13,
+  "at": 1.2248697168943854,
+  "duration": 15,
+  "seed": 1037
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 14,
+  "at": 1.7245384887001192,
+  "duration": 6,
+  "seed": 1038
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 15,
+  "at": 1.9662475141729918,
+  "duration": 30,
+  "seed": 1039
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 16,
+  "at": 2.0291301105753226,
+  "duration": 15,
+  "seed": 1040
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 17,
+  "at": 2.059810332178255,
+  "duration": 6,
+  "seed": 1041
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 18,
+  "at": 2.1336791103964465,
+  "duration": 30,
+  "seed": 1042
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 19,
+  "at": 2.260798385696814,
+  "duration": 6,
+  "seed": 1043
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 20,
+  "at": 2.334556787707386,
+  "duration": 30,
+  "seed": 1044
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 21,
+  "at": 2.6888167629133317,
+  "duration": 15,
+  "seed": 1045
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 22,
+  "at": 2.695324432125568,
+  "duration": 30,
+  "seed": 1046
+ },
+ {
+  "rep": 1,
+  "kind": "presets",
+  "rate": 8,
+  "i": 23,
+  "at": 2.7475258328269523,
+  "duration": 10,
+  "seed": 1047
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 21.1,
+  "seed": 1024
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 1,
+  "at": 0.31755430208891133,
+  "duration": 28.6,
+  "seed": 1025
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 2,
+  "at": 1.503218729088203,
+  "duration": 15.1,
+  "seed": 1026
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 3,
+  "at": 3.6435470948245428,
+  "duration": 22.8,
+  "seed": 1027
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 4,
+  "at": 4.512801939809329,
+  "duration": 16.8,
+  "seed": 1028
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 5,
+  "at": 5.387383752321321,
+  "duration": 23.7,
+  "seed": 1029
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 6,
+  "at": 6.242117741974052,
+  "duration": 26.0,
+  "seed": 1030
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 7,
+  "at": 6.6905177706692935,
+  "duration": 19.0,
+  "seed": 1031
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 8,
+  "at": 6.786618860497261,
+  "duration": 21.9,
+  "seed": 1032
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 9,
+  "at": 8.928291145845531,
+  "duration": 9.1,
+  "seed": 1033
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 10,
+  "at": 9.240266187711828,
+  "duration": 29.7,
+  "seed": 1034
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 11,
+  "at": 9.24843158536591,
+  "duration": 30.0,
+  "seed": 1035
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 12,
+  "at": 9.533417656305788,
+  "duration": 17.8,
+  "seed": 1036
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 13,
+  "at": 9.801469350207281,
+  "duration": 11.5,
+  "seed": 1037
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 14,
+  "at": 9.913584644760897,
+  "duration": 10.9,
+  "seed": 1038
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 15,
+  "at": 11.52757028800983,
+  "duration": 26.4,
+  "seed": 1039
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 16,
+  "at": 11.586975895770752,
+  "duration": 13.7,
+  "seed": 1040
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 17,
+  "at": 12.759427962482143,
+  "duration": 18.4,
+  "seed": 1041
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 18,
+  "at": 13.158416213125596,
+  "duration": 19.1,
+  "seed": 1042
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 19,
+  "at": 13.256795960160986,
+  "duration": 11.2,
+  "seed": 1043
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 20,
+  "at": 13.47859040272244,
+  "duration": 20.0,
+  "seed": 1044
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 21,
+  "at": 13.777799024100943,
+  "duration": 26.3,
+  "seed": 1045
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 22,
+  "at": 13.840361975140818,
+  "duration": 27.2,
+  "seed": 1046
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 23,
+  "at": 14.560245304607868,
+  "duration": 28.7,
+  "seed": 1047
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 13.2,
+  "seed": 1024
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 1,
+  "at": 0.06288259640233058,
+  "duration": 15.1,
+  "seed": 1025
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 2,
+  "at": 0.0935628180052628,
+  "duration": 6.0,
+  "seed": 1026
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 3,
+  "at": 0.16743159622345433,
+  "duration": 14.4,
+  "seed": 1027
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 4,
+  "at": 0.29455087152382176,
+  "duration": 10.7,
+  "seed": 1028
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 5,
+  "at": 0.3683092735343941,
+  "duration": 28.6,
+  "seed": 1029
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 6,
+  "at": 0.7225692487403397,
+  "duration": 21.2,
+  "seed": 1030
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 7,
+  "at": 0.729076917952576,
+  "duration": 16.1,
+  "seed": 1031
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 8,
+  "at": 0.78127831865396,
+  "duration": 26.3,
+  "seed": 1032
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 9,
+  "at": 0.8721560162860019,
+  "duration": 27.6,
+  "seed": 1033
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 10,
+  "at": 0.8779876749281443,
+  "duration": 14.6,
+  "seed": 1034
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 11,
+  "at": 0.9564750259230527,
+  "duration": 12.4,
+  "seed": 1035
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 12,
+  "at": 1.062667795636052,
+  "duration": 20.0,
+  "seed": 1036
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 13,
+  "at": 1.1079483044681686,
+  "duration": 14.5,
+  "seed": 1037
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 14,
+  "at": 1.7451068654915665,
+  "duration": 18.1,
+  "seed": 1038
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 15,
+  "at": 1.798812341080758,
+  "duration": 27.1,
+  "seed": 1039
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 16,
+  "at": 1.856136220821478,
+  "duration": 18.2,
+  "seed": 1040
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 17,
+  "at": 1.969061590076631,
+  "duration": 5.4,
+  "seed": 1041
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 18,
+  "at": 2.007478639589041,
+  "duration": 17.2,
+  "seed": 1042
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 19,
+  "at": 2.0871127362339585,
+  "duration": 23.8,
+  "seed": 1043
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 20,
+  "at": 2.1083751701076263,
+  "duration": 5.5,
+  "seed": 1044
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 21,
+  "at": 2.1155654161495714,
+  "duration": 9.2,
+  "seed": 1045
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 22,
+  "at": 2.25992024052884,
+  "duration": 29.7,
+  "seed": 1046
+ },
+ {
+  "rep": 1,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 23,
+  "at": 2.3006958162937474,
+  "duration": 20.4,
+  "seed": 1047
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 6,
+  "seed": 1048
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 1,
+  "at": 0.045587908450896615,
+  "duration": 10,
+  "seed": 1049
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 2,
+  "at": 1.791779792395906,
+  "duration": 30,
+  "seed": 1050
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 3,
+  "at": 2.7001300654155678,
+  "duration": 10,
+  "seed": 1051
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 4,
+  "at": 2.8387185334812832,
+  "duration": 15,
+  "seed": 1052
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 5,
+  "at": 3.4492574031050536,
+  "duration": 15,
+  "seed": 1053
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 6,
+  "at": 3.462899107345583,
+  "duration": 6,
+  "seed": 1054
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 7,
+  "at": 3.6930978509564474,
+  "duration": 15,
+  "seed": 1055
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 8,
+  "at": 4.488797324264329,
+  "duration": 10,
+  "seed": 1056
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 9,
+  "at": 5.332734259882387,
+  "duration": 30,
+  "seed": 1057
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 10,
+  "at": 5.601714282679191,
+  "duration": 30,
+  "seed": 1058
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 11,
+  "at": 5.772712325354014,
+  "duration": 15,
+  "seed": 1059
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 12,
+  "at": 6.022348638432291,
+  "duration": 6,
+  "seed": 1060
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 13,
+  "at": 7.715898771580452,
+  "duration": 30,
+  "seed": 1061
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 14,
+  "at": 7.861780697958136,
+  "duration": 15,
+  "seed": 1062
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 15,
+  "at": 8.080118581457487,
+  "duration": 10,
+  "seed": 1063
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 16,
+  "at": 8.139792911278237,
+  "duration": 15,
+  "seed": 1064
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 17,
+  "at": 8.726751511826011,
+  "duration": 6,
+  "seed": 1065
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 18,
+  "at": 8.867280766521837,
+  "duration": 30,
+  "seed": 1066
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 19,
+  "at": 8.89068589096233,
+  "duration": 10,
+  "seed": 1067
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 20,
+  "at": 9.710867878270477,
+  "duration": 10,
+  "seed": 1068
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 21,
+  "at": 9.931040478217291,
+  "duration": 6,
+  "seed": 1069
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 22,
+  "at": 10.500796178426649,
+  "duration": 30,
+  "seed": 1070
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 2,
+  "i": 23,
+  "at": 10.965076331929472,
+  "duration": 6,
+  "seed": 1071
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 6,
+  "seed": 1048
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 1,
+  "at": 0.015960517914985026,
+  "duration": 10,
+  "seed": 1049
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 2,
+  "at": 0.2338260733410541,
+  "duration": 6,
+  "seed": 1050
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 3,
+  "at": 0.28524442222360036,
+  "duration": 30,
+  "seed": 1051
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 4,
+  "at": 0.3059654000039084,
+  "duration": 15,
+  "seed": 1052
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 5,
+  "at": 0.6740737973750814,
+  "duration": 6,
+  "seed": 1053
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 6,
+  "at": 0.7472669716531273,
+  "duration": 10,
+  "seed": 1054
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 7,
+  "at": 0.7749930008971014,
+  "duration": 30,
+  "seed": 1055
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 8,
+  "at": 0.7993023894047074,
+  "duration": 15,
+  "seed": 1056
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 9,
+  "at": 0.8011862512596098,
+  "duration": 10,
+  "seed": 1057
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 10,
+  "at": 0.8347181937974363,
+  "duration": 30,
+  "seed": 1058
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 11,
+  "at": 1.2050613302343114,
+  "duration": 30,
+  "seed": 1059
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 12,
+  "at": 1.2978419915290667,
+  "duration": 10,
+  "seed": 1060
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 13,
+  "at": 1.373402725956482,
+  "duration": 30,
+  "seed": 1061
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 14,
+  "at": 1.4671134862689235,
+  "duration": 15,
+  "seed": 1062
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 15,
+  "at": 1.6782992749538006,
+  "duration": 15,
+  "seed": 1063
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 16,
+  "at": 1.831048631945797,
+  "duration": 10,
+  "seed": 1064
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 17,
+  "at": 1.9206747458173408,
+  "duration": 30,
+  "seed": 1065
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 18,
+  "at": 2.000495353811367,
+  "duration": 6,
+  "seed": 1066
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 19,
+  "at": 2.0092487845122804,
+  "duration": 6,
+  "seed": 1067
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 20,
+  "at": 2.0291095235560603,
+  "duration": 10,
+  "seed": 1068
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 21,
+  "at": 2.030829426634419,
+  "duration": 15,
+  "seed": 1069
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 22,
+  "at": 2.0477002674467504,
+  "duration": 15,
+  "seed": 1070
+ },
+ {
+  "rep": 2,
+  "kind": "presets",
+  "rate": 8,
+  "i": 23,
+  "at": 2.308943450751952,
+  "duration": 6,
+  "seed": 1071
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 0,
+  "at": 0,
+  "duration": 25.2,
+  "seed": 1048
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 1,
+  "at": 0.5197725928674283,
+  "duration": 28.3,
+  "seed": 1049
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 2,
+  "at": 1.7053524669211275,
+  "duration": 24.6,
+  "seed": 1050
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 3,
+  "at": 2.247683411248035,
+  "duration": 25.7,
+  "seed": 1051
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 4,
+  "at": 2.2611700073288605,
+  "duration": 19.9,
+  "seed": 1052
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 5,
+  "at": 2.4387725500558326,
+  "duration": 9.5,
+  "seed": 1053
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 6,
+  "at": 4.097142252837534,
+  "duration": 9.2,
+  "seed": 1054
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 7,
+  "at": 5.754009710808191,
+  "duration": 26.4,
+  "seed": 1055
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 8,
+  "at": 5.931267751945176,
+  "duration": 9.0,
+  "seed": 1056
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 9,
+  "at": 6.050981637378718,
+  "duration": 19.3,
+  "seed": 1057
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 10,
+  "at": 6.053578898702161,
+  "duration": 26.1,
+  "seed": 1058
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 11,
+  "at": 6.119538554440417,
+  "duration": 12.8,
+  "seed": 1059
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 12,
+  "at": 6.156961819439232,
+  "duration": 8.7,
+  "seed": 1060
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 13,
+  "at": 8.172238317883124,
+  "duration": 24.5,
+  "seed": 1061
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 14,
+  "at": 9.636174063668673,
+  "duration": 16.0,
+  "seed": 1062
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 15,
+  "at": 9.841789387093698,
+  "duration": 17.0,
+  "seed": 1063
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 16,
+  "at": 9.855315561393322,
+  "duration": 7.5,
+  "seed": 1064
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 17,
+  "at": 11.093468908580219,
+  "duration": 10.0,
+  "seed": 1065
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 18,
+  "at": 11.578175061307633,
+  "duration": 11.6,
+  "seed": 1066
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 19,
+  "at": 12.749626935433739,
+  "duration": 22.4,
+  "seed": 1067
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 20,
+  "at": 12.928643861309986,
+  "duration": 17.5,
+  "seed": 1068
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 21,
+  "at": 13.913178071475974,
+  "duration": 5.8,
+  "seed": 1069
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 22,
+  "at": 14.728892430404933,
+  "duration": 17.9,
+  "seed": 1070
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 2,
+  "i": 23,
+  "at": 15.28594785777083,
+  "duration": 12.4,
+  "seed": 1071
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 0,
+  "at": 0,
+  "duration": 22.6,
+  "seed": 1048
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 1,
+  "at": 0.19147257683556088,
+  "duration": 18.4,
+  "seed": 1049
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 2,
+  "at": 0.19464186077631193,
+  "duration": 9.4,
+  "seed": 1050
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 3,
+  "at": 0.2807017679500795,
+  "duration": 26.8,
+  "seed": 1051
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 4,
+  "at": 0.3400568170868403,
+  "duration": 5.2,
+  "seed": 1052
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 5,
+  "at": 0.40083628305628655,
+  "duration": 21.0,
+  "seed": 1053
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 6,
+  "at": 0.4877898790940991,
+  "duration": 29.9,
+  "seed": 1054
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 7,
+  "at": 0.5721777004665548,
+  "duration": 8.1,
+  "seed": 1055
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 8,
+  "at": 0.6324181916210263,
+  "duration": 5.3,
+  "seed": 1056
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 9,
+  "at": 0.6510777128143785,
+  "duration": 8.4,
+  "seed": 1057
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 10,
+  "at": 0.7209997932933944,
+  "duration": 9.8,
+  "seed": 1058
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 11,
+  "at": 0.7675856738092136,
+  "duration": 15.1,
+  "seed": 1059
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 12,
+  "at": 1.0068260157130453,
+  "duration": 10.7,
+  "seed": 1060
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 13,
+  "at": 1.0094402912618508,
+  "duration": 16.8,
+  "seed": 1061
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 14,
+  "at": 1.0272606694081925,
+  "duration": 8.5,
+  "seed": 1062
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 15,
+  "at": 1.1282236070481522,
+  "duration": 22.5,
+  "seed": 1063
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 16,
+  "at": 1.1393658978740233,
+  "duration": 13.5,
+  "seed": 1064
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 17,
+  "at": 1.1814415957655378,
+  "duration": 9.7,
+  "seed": 1065
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 18,
+  "at": 1.3350205143929008,
+  "duration": 24.6,
+  "seed": 1066
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 19,
+  "at": 1.799967281834117,
+  "duration": 28.1,
+  "seed": 1067
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 20,
+  "at": 1.8568171583189317,
+  "duration": 16.3,
+  "seed": 1068
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 21,
+  "at": 1.8599370223521732,
+  "duration": 20.4,
+  "seed": 1069
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 22,
+  "at": 1.9380325573857728,
+  "duration": 22.8,
+  "seed": 1070
+ },
+ {
+  "rep": 2,
+  "kind": "fractional",
+  "rate": 8,
+  "i": 23,
+  "at": 1.9935635802963825,
+  "duration": 13.7,
+  "seed": 1071
+ }
+]
