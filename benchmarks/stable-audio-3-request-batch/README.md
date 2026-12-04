@@ -16,3 +16,5 @@ Per-arm outputs were byte-identical under submission-order reversal in both fina
 Raw HTTP records contain per-request IDs within each pair, timestamps, seeds and hashes; batch-sizes.json contains actual prompts observed per pipeline call. Run python analyze.py here to reproduce the numbers and assertions. The client and deployment scripts retain the experiment host's original mount layout. The candidate pipeline is the model file at 2cdefab with a diagnostic SA3_ROWS print after parsing prompts. Baseline is the parent pipeline with the same print. Both mount the tested RoPE transformer. For final startup use the registry at 2cdefab.
 
 [Expanded validation: partner isolation, CLAP, listening samples and sparse C1 latency](validation/README.md)
+
+[HTTP concurrency sweep to C128, true batch sizes, late arrivals, memory and Perfetto](scaling/README.md)

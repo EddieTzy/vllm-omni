@@ -1,0 +1,19 @@
+--- a/model.py
++++ b/model.py
+@@ -467,6 +467,16 @@
+ 
+         # Bind conditioning into a model closure the sampler can call as model(x, t)
+         def model_fn(x: torch.Tensor, t: torch.Tensor, **extra_args) -> torch.Tensor:
++            from pathlib import Path
++            marker = Path('/work/sa3-scale-profile/ARMED')
++            if x.shape[0] >= 8 and marker.exists():
++                marker.unlink()
++                with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA]) as prof:
++                    out = self.diffusion.model(x, t, **cond_inputs, **extra_args)
++                    torch.cuda.synchronize()
++                prof.export_chrome_trace('/work/sa3-scale-profile/dit.json.gz')
++                print('PROFILE REQUEST ROWS', x.shape[0], flush=True)
++                return out
+             return self.diffusion.model(x, t, **cond_inputs, **extra_args)
+ 
+         # --- 7. Sigma schedule -------------------------------------------
