@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-04T06:24:29.599853+00:00",
+  "updated_at_utc": "2026-12-04T06:24:35.166763+00:00",
   "gpu_runs_performed_for_this_update": true,
   "reference_layout": "https://github.com/EddieTzy/sglang-omni/tree/docs/contribution-log",
   "entries": [
@@ -390,6 +390,18 @@
       "head_commit": "0182ff471469a22ba8f7cd883bb27b055976b42a",
       "result": "256 帧 CFM 两轮快 25.9% 和 25.4%；768 帧快 2.0% 和 1.4%。C1 HTTP 短句首轮快 5.1%，复测慢 1.9%，长句持平。",
       "details": "https://github.com/EddieTzy/vllm-omni/tree/0182ff471469a22ba8f7cd883bb27b055976b42a/benchmarks/indextts2-wavenet-conv-layout",
+      "pr": null
+    },
+    {
+      "id": "indextts2-wavenet-zero-pad",
+      "project": "vllm-omni",
+      "model": "IndexTTS2",
+      "component": "点卷积跳过零宽度填充",
+      "status": "实验已归档",
+      "branch": "perf/indextts2-wavenet-zero-pad",
+      "head_commit": "974d27fcbd1861ae763c55de11e0678b0997b643",
+      "result": "256 帧 CFM 两轮快 0.43% 和 0.47%，768 帧快 1.85% 和 0.78%；所测 mel 逐元素相同。",
+      "details": "https://github.com/EddieTzy/vllm-omni/tree/974d27fcbd1861ae763c55de11e0678b0997b643/benchmarks/indextts2-wavenet-zero-pad",
       "pr": null
     }
   ]

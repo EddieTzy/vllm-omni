@@ -3,3 +3,5 @@
 - **IndexTTS2 · 拆分固定条件投影** 默认 CFG 下，256 帧两轮约快 0.3%，768 帧两轮结果方向不同。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/6522d98e9453b5c19ac6e4dfb8b9b9e082efcb8c/benchmarks/indextts2-cfm-condition-projection)
 
 - **IndexTTS2 · WaveNet 五点卷积布局** 256 帧 CFM 两轮快 25.9% 和 25.4%；768 帧快 2.0% 和 1.4%。C1 HTTP 短句首轮快 5.1%，复测慢 1.9%，长句持平。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/0182ff471469a22ba8f7cd883bb27b055976b42a/benchmarks/indextts2-wavenet-conv-layout)
+
+- **IndexTTS2 · 点卷积跳过零宽度填充** 256 帧 CFM 两轮快 0.43% 和 0.47%，768 帧快 1.85% 和 0.78%；所测 mel 逐元素相同。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/974d27fcbd1861ae763c55de11e0678b0997b643/benchmarks/indextts2-wavenet-zero-pad)
