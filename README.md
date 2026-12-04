@@ -1,5 +1,7 @@
 # EddieTzy vLLM-Omni 推理优化与贡献记录
 
+[2026-12-04 实验记录](records/2026-12-04-experiments.md)
+
 按状态查看进展，再按模型和优化位置查看实现、实验与取舍。此 `docs/contribution-log` 分支用于记录；实现保存在各自的 perf 分支，上游 PR 保持独立。[项目原始 README](https://github.com/vllm-project/vllm-omni/blob/main/README.md)。
 
 最后整理：2026-11-25（北京时间）。本次增加 Fish S2-Pro 首次完整 prefill 的 C32 流式克隆对照和六份 Perfetto 时间线。

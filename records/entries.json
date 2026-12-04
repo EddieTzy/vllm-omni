@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-11-25T09:48:48.885559+00:00",
+  "updated_at_utc": "2026-12-04T06:24:24.126935+00:00",
   "gpu_runs_performed_for_this_update": true,
   "reference_layout": "https://github.com/EddieTzy/sglang-omni/tree/docs/contribution-log",
   "entries": [
@@ -367,6 +367,18 @@
       "pr": null,
       "details": "optimizations/fish-s2-mrv2-prefill-embeddings/README.md",
       "archive_url": "https://github.com/EddieTzy/vllm-omni/tree/057079b9654f37dedc90967cee470b76cea31c93/benchmarks/fish_s2_prefill_embeddings"
+    },
+    {
+      "id": "indextts2-cfm-condition-projection",
+      "project": "vllm-omni",
+      "model": "IndexTTS2",
+      "component": "拆分固定条件投影",
+      "status": "实验已归档",
+      "branch": "perf/indextts2-cfm-condition-projection",
+      "head_commit": "6522d98e9453b5c19ac6e4dfb8b9b9e082efcb8c",
+      "result": "默认 CFG 下，256 帧两轮约快 0.3%，768 帧两轮结果方向不同。",
+      "details": "https://github.com/EddieTzy/vllm-omni/tree/6522d98e9453b5c19ac6e4dfb8b9b9e082efcb8c/benchmarks/indextts2-cfm-condition-projection",
+      "pr": null
     }
   ]
 }
