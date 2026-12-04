@@ -11,3 +11,5 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 - **IndexTTS2 · Stage 0 单行解码位置嵌入** C1 短句平均耗时 621.3 → 654.3 ms，长句 1816.3 → 1698.7 ms。长句六组交替对照中三组快、三组慢，未证实可重复的端到端收益。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/a948173f953c055a936380ed0f7020ad40979260/benchmarks/indextts2-singleton-decode-position)
 
 - **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** C1 配对 HTTP 耗时降低 8.7%～9.8%。固定实现补测 384 条并发请求，6s/8、6s/50、30s/50 各按 C4/C8 排列，音频吞吐变化 +9.4%、+5.7%、+11.4%、+12.9%、+13.3%、+13.3%。当前服务每次 pipeline 执行一个提示。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/2b5796b0dac277a374d0d1fcad4733fa567f2ab0/benchmarks/stable-audio-3-self-attention-rope/fixed-load)
+
+- **Stable Audio 3 请求合批** C2 等长请求真实合批。6 秒音频 8/50 步，两条全部交付的中位时间从 0.573/3.129 秒降至 0.293/1.509 秒。seed 隔离通过，B1/B2 波形存在差异，音质仍需评估。 [数据、音频和时间线](https://github.com/EddieTzy/vllm-omni/tree/e6f03b7706de16fc25511c99cff40ddd0e0514a7/benchmarks/stable-audio-3-request-batch)
