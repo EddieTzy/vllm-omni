@@ -14,3 +14,9 @@ C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 �
 patch -o http_transformer.py ../sa3-pr-audio/vllm_omni/diffusion/models/stable_audio_3/stable_audio_3_transformer.py < http-experiment.patch
 bash http.sh
 ```
+
+### 提交前的边界复查
+
+CPU 上用同一份非零随机权重分别执行原版和实验版 Attention.forward，8 种形状与分支 × FP32/BF16 共 16 组，每组连续执行候选两次，输出均逐元素相等。包含单位置、batch=2、Q/K 异长的两个方向、独立 K 频率、三维频率和关闭 RoPE。旋转维度 16，head 维度 32。结果中的 reused 表示本次调用后表已填充；该字段不计数命中次数。[脚本](check_attention_boundaries.py) · [结果](cpu-boundaries.json)
+
+等长 cross-attention 若没有专属 K 频率也会进入实验快路径。正式版本应明确用 self-attention 条件约束入口，并添加测试断言 cross-attention 回退。生产改动还需移除 A/B 文件开关和 ContextVar，验证不同 forward 的表生命周期、differential attention、训练或梯度路径，并在最终提交上复核 GPU 收益。
