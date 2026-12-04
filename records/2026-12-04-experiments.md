@@ -17,3 +17,5 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 - **Stable Audio 3 B2 验证** 24/24 同伴隔离通过；C1 等批实测额外延迟 7.5 ms。[音频、逐样本质量和调度记录](https://github.com/EddieTzy/vllm-omni/tree/da132508e9ced98d50d87c95337639650d01a6e1/benchmarks/stable-audio-3-request-batch/validation)
 
 - **Stable Audio 3 动态组批扩展性** 6 秒音频扩至 C128；8 步吞吐在 C32–64 进入平台，50 步在 C16–32 接近平台。晚到请求等待下一批。 [实际批大小、延迟、吞吐与 trace](https://github.com/EddieTzy/vllm-omni/tree/afb2262083df69a0e08130009c5c16ddc90e87b8/benchmarks/stable-audio-3-request-batch/scaling)
+
+- **Stable Audio 3 混合时长** 错峰混排 6/10/15/30 秒，8 req/s 实际合批 17/72，吞吐 +14.5%；各请求时长唯一时合批 0/144，吞吐下降 2.7%～3.0%。 [逐请求数据和 Perfetto 时间线](https://github.com/EddieTzy/vllm-omni/tree/55276a21bd22cad44013de5c1aed743ae242a34b/benchmarks/stable-audio-3-request-batch/mixed)

@@ -435,9 +435,9 @@
       "component": "跨请求去噪合批",
       "status": "实验已归档",
       "branch": "perf/stable-audio-3-request-batch",
-      "head_commit": "afb2262083df69a0e08130009c5c16ddc90e87b8",
-      "result": "C2 等长请求真实合批。6 秒音频 8/50 步，两条全部交付的中位时间从 0.573/3.129 秒降至 0.293/1.509 秒。seed 隔离通过，B1/B2 波形存在差异，音质仍需评估。 扩展验证 24/24 同伴替换后 WAV 一致，平均 CLAP 0.4932 → 0.4941；单流 25ms 等批策略配对增加 7.5ms。 6 秒音频扩至 C128；8 步吞吐在 C32–64 进入平台，50 步在 C16–32 接近平台。晚到请求等待下一批。",
-      "details": "https://github.com/EddieTzy/vllm-omni/tree/afb2262083df69a0e08130009c5c16ddc90e87b8/benchmarks/stable-audio-3-request-batch",
+      "head_commit": "55276a21bd22cad44013de5c1aed743ae242a34b",
+      "result": "C2 等长请求真实合批。6 秒音频 8/50 步，两条全部交付的中位时间从 0.573/3.129 秒降至 0.293/1.509 秒。seed 隔离通过，B1/B2 波形存在差异，音质仍需评估。 扩展验证 24/24 同伴替换后 WAV 一致，平均 CLAP 0.4932 → 0.4941；单流 25ms 等批策略配对增加 7.5ms。 6 秒音频扩至 C128；8 步吞吐在 C32–64 进入平台，50 步在 C16–32 接近平台。晚到请求等待下一批。 错峰混排 6/10/15/30 秒，8 req/s 实际合批 17/72，吞吐 +14.5%；各请求时长唯一时合批 0/144，吞吐下降 2.7%～3.0%。",
+      "details": "https://github.com/EddieTzy/vllm-omni/tree/55276a21bd22cad44013de5c1aed743ae242a34b/benchmarks/stable-audio-3-request-batch",
       "pr": null
     }
   ]
