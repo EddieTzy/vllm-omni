@@ -1,0 +1,23 @@
+--- a/vllm_omni/model_executor/models/indextts2/indextts2_talker.py
++++ b/vllm_omni/model_executor/models/indextts2/indextts2_talker.py
+@@ -613,6 +613,11 @@
+             else:
+                 updates_by_req.append({"meta": meta_update})
+ 
++        if batch_size == 1 and getattr(self, "_experiment_active", False):
++            if decode_steps[0] == 1:
++                print("IndexTTS singleton decode position view", flush=True)
++            pos = self.mel_pos_embedding.emb.weight.narrow(0, decode_steps[0], 1)
++            return input_ids, self.mel_embedding(ids_flat) + pos, updates_by_req
+         step_tensor = index_to_device(decode_steps, ids_flat.device)
+         embeds = self.mel_embedding(ids_flat) + self.mel_pos_embedding.emb(step_tensor)
+         return input_ids, embeds, updates_by_req
+@@ -634,6 +639,8 @@
+ 
+         device = input_ids.device
+ 
++        self._experiment_active = __import__("os").path.exists("/work/index-ar-position/active")
++
+         def _first(key, default=None):
+             v = info_dict.get(key)
+             return v[0] if isinstance(v, list) and v else default
