@@ -70,8 +70,26 @@ from vllm_omni.diffusion.profiler.diffusion_pipeline_profiler import (
     DiffusionPipelineProfilerMixin,
 )
 from vllm_omni.diffusion.request import OmniDiffusionRequest
+from vllm_omni.diffusion.worker.request_batch import DiffusionRequestBatch, split_diffusion_output_by_request
 
 logger = init_logger(__name__)
+
+
+def get_stable_audio_3_pre_process_func(od_config: OmniDiffusionConfig):
+    def prepare(request: OmniDiffusionRequest) -> OmniDiffusionRequest:
+        sampling = request.sampling_params
+        extra = sampling.extra_args or {}
+        sampler = extra.get("sampler_type", "dpmpp-3m-sde")
+        request.batch_compatibility_key = (
+            extra.get("audio_start_in_s", 0.0),
+            extra.get("audio_end_in_s"),
+            sampler,
+            sampling.guidance_scale if sampling.guidance_scale_provided else 7.0,
+            request.request_id if sampler != "dpmpp-3m-sde" else None,
+        )
+        return request
+
+    return prepare
 
 
 def get_stable_audio_3_post_process_func(od_config: OmniDiffusionConfig):
@@ -124,6 +142,7 @@ class StableAudio3Pipeline(
     """
 
     # Engine routing markers
+    supports_request_batch = True
     support_audio_output: ClassVar[bool] = True
     audio_sample_rate: ClassVar[int] = 44100
     max_audio_seconds: ClassVar[float] = 380.0  # SA3 Medium upper bound per issue #3787
@@ -303,7 +322,7 @@ class StableAudio3Pipeline(
 
     # ------------------------------------------------------------------ inference entry
 
-    def forward(self, req: OmniDiffusionRequest) -> DiffusionOutput:
+    def forward(self, req: OmniDiffusionRequest | DiffusionRequestBatch) -> DiffusionOutput | list[DiffusionOutput]:
         """vLLM-omni engine entry — text → audio.
 
         Mirrors stable-audio-3 model.py StableAudioModel.generate() for the
@@ -323,16 +342,21 @@ class StableAudio3Pipeline(
          10. Truncate to requested duration → DiffusionOutput
         """
         # --- 1. Extract request params -----------------------------------
-        sampling_params = req.sampling_params
+        params = req.sampling_params_list if isinstance(req, DiffusionRequestBatch) else [req.sampling_params]
+        sampling_params = params[0]
         steps: int = sampling_params.num_inference_steps or 100
         # OmniDiffusionRequest rewrites an omitted guidance_scale to 1.0 (CFG off),
         # so fall back to the SA3 default only when the caller did not set one.
         cfg_scale: float = sampling_params.guidance_scale if sampling_params.guidance_scale_provided else 7.0
-        generator = sampling_params.generator
-        if isinstance(generator, list):
-            generator = generator[0]
-        if generator is None and sampling_params.seed is not None:
-            generator = torch.Generator(device=self.device).manual_seed(sampling_params.seed)
+        generators = []
+        for item in params:
+            g = item.generator
+            if isinstance(g, list):
+                g = g[0]
+            if g is None and item.seed is not None:
+                g = torch.Generator(device=self.device).manual_seed(item.seed)
+            generators.append(g)
+        generator = generators[0]
 
         extra = getattr(sampling_params, "extra_args", None) or {}
         audio_start_s: float = extra.get("audio_start_in_s", 0.0)
@@ -405,11 +429,17 @@ class StableAudio3Pipeline(
         latent_sample_size = audio_sample_size // downsampling_ratio
 
         # --- 5. Initial noise -------------------------------------------
-        noise = torch.randn(
-            [batch_size, self.diffusion.io_channels, latent_sample_size],
-            device=device,
-            generator=generator,
-        )
+        if len(params) == 1:
+            noise = torch.randn(
+                [batch_size, self.diffusion.io_channels, latent_sample_size], device=device, generator=generator
+            )
+        else:
+            noise = torch.cat(
+                [
+                    torch.randn((1, self.diffusion.io_channels, latent_sample_size), device=device, generator=g)
+                    for g in generators
+                ]
+            )
 
         # --- 5b. Inject default inpaint conditioning ---------------------
         # SA3 always routes inpaint_mask + inpaint_masked_input through
@@ -466,18 +496,29 @@ class StableAudio3Pipeline(
         # The DiT runs in the engine compute dtype (e.g. bf16) but the SAME
         # autoencoder runs in fp32; cast latents to the VAE dtype before decode.
         vae_dtype = next(self.pretransform.parameters()).dtype
-        with seeded_global_rng(generator, latents.device):
-            audio = self.pretransform.decode(latents.to(vae_dtype))
+        if len(params) == 1:
+            with seeded_global_rng(generator, latents.device):
+                audio = self.pretransform.decode(latents.to(vae_dtype))
+        else:
+            rows = []
+            for latent, g in zip(latents.split(1), generators, strict=True):
+                with seeded_global_rng(g, latents.device):
+                    rows.append(self.pretransform.decode(latent.to(vae_dtype)))
+            audio = torch.cat(rows)
 
         # --- 10. Trim + wrap ---------------------------------------------
         target_samples = int(duration * self.sample_rate)
         if audio.shape[-1] > target_samples:
             audio = audio[..., :target_samples]
 
-        return DiffusionOutput(
+        result = DiffusionOutput(
             output=audio,
             stage_durations=self.stage_durations if hasattr(self, "stage_durations") else None,
         )
+
+        if isinstance(req, DiffusionRequestBatch) and req.num_reqs > 1:
+            return split_diffusion_output_by_request(result, req, num_outputs_per_prompt=1)
+        return result
 
     # ------------------------------------------------------------------ weight loading
 

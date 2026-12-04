@@ -126,3 +126,20 @@ def test_equal_length_cross_attention_ignores_prepared_self_attention_rope(separ
         expected = attention(x, **kwargs)
         actual = attention(x, self_attn_rope=(unused, unused), **kwargs)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+
+def test_request_batch_admission_keeps_audio_windows_and_samplers_compatible():
+    from vllm_omni.diffusion.models.stable_audio_3.pipeline_stable_audio_3 import get_stable_audio_3_pre_process_func
+    from vllm_omni.diffusion.request import OmniDiffusionRequest
+
+    prepare = get_stable_audio_3_pre_process_func(None)
+
+    def key(request_id, seed, end, sampler):
+        sampling = OmniDiffusionSamplingParams(seed=seed, extra_args={"audio_end_in_s": end, "sampler_type": sampler})
+        req = OmniDiffusionRequest(prompt=request_id, sampling_params=sampling, request_id=request_id)
+        return prepare(req).batch_compatibility_key
+
+    sampler = "dpmpp-3m-sde"
+    assert key("a", 42, 6, sampler) == key("b", 817, 6, sampler)
+    assert key("a", 42, 6, sampler) != key("b", 817, 7, sampler)
+    assert key("a", 42, 6, "pingpong") != key("b", 817, 6, "pingpong")
