@@ -423,9 +423,9 @@
       "component": "等长自注意力复用 RoPE 正余弦",
       "status": "实验已归档",
       "branch": "perf/stable-audio-3-self-attention-rope",
-      "head_commit": "9e7b61af2df744f35f451ef34564c1a0bab36a16",
-      "result": "C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 步降低 10.6%，30 秒 / 50 步降低 12.1%。三种条件的 WAV 均逐字节相同。",
-      "details": "https://github.com/EddieTzy/vllm-omni/tree/9e7b61af2df744f35f451ef34564c1a0bab36a16/benchmarks/stable-audio-3-self-attention-rope",
+      "head_commit": "c7c1ba3bdc29fd8048dce5702ae5b98630915b63",
+      "result": "正式实现独立启动 A/B/B/A，C1 三组完整 WAV 耗时中位数降低 8.6%、0.6%、6.6%，每组均有一对启动反向。每次 DiT 前向 cos/sin 各从 48 次减至 1 次，三组固定 seed 音频逐字节一致。暂缓 PR。",
+      "details": "https://github.com/EddieTzy/vllm-omni/tree/c7c1ba3bdc29fd8048dce5702ae5b98630915b63/benchmarks/stable-audio-3-self-attention-rope/final-head",
       "pr": null
     }
   ]

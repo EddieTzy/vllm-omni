@@ -10,4 +10,4 @@ Nemotron VoiceChat 的 Talker 输入合并已有开放的 [#11567](https://githu
 
 - **IndexTTS2 · Stage 0 单行解码位置嵌入** C1 短句平均耗时 621.3 → 654.3 ms，长句 1816.3 → 1698.7 ms。长句六组交替对照中三组快、三组慢，未证实可重复的端到端收益。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/a948173f953c055a936380ed0f7020ad40979260/benchmarks/indextts2-singleton-decode-position)
 
-- **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** C1 HTTP 完整 WAV 中位耗时：6 秒音频 / 8 步降低 21.1%，6 秒 / 50 步降低 10.6%，30 秒 / 50 步降低 12.1%。三种条件的 WAV 均逐字节相同。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/9e7b61af2df744f35f451ef34564c1a0bab36a16/benchmarks/stable-audio-3-self-attention-rope)
+- **Stable Audio 3 medium-base · 等长自注意力复用 RoPE 正余弦** 正式实现独立启动 A/B/B/A，C1 三组完整 WAV 耗时中位数降低 8.6%、0.6%、6.6%，每组均有一对启动反向。每次 DiT 前向 cos/sin 各从 48 次减至 1 次，三组固定 seed 音频逐字节一致。暂缓 PR。 [数据、脚本和时间线](https://github.com/EddieTzy/vllm-omni/tree/c7c1ba3bdc29fd8048dce5702ae5b98630915b63/benchmarks/stable-audio-3-self-attention-rope/final-head)
