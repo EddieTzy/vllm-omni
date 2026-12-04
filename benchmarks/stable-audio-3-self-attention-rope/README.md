@@ -22,3 +22,5 @@ CPU 上用同一份非零随机权重分别执行原版和实验版 Attention.fo
 等长 cross-attention 若没有专属 K 频率也会进入实验快路径。正式版本应明确用 self-attention 条件约束入口，并添加测试断言 cross-attention 回退。生产改动还需移除 A/B 文件开关和 ContextVar，验证不同 forward 的表生命周期、differential attention、训练或梯度路径，并在最终提交上复核 GPU 收益。
 
 最终实现、独立启动复测、回归测试和完整 DiT trace 见[正式实现复核](final-head/README.md)。
+
+后续同进程交替 A/B 及单独启动的无探针复核见[配对实验](paired-service/README.md)。
