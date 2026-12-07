@@ -1,0 +1,12 @@
+HTTP pair 1: 1/10 losses also reproduced at strict C8 ['high_school_biology/16']
+HTTP pair 2: 4/14 losses also reproduced at strict C8 ['abstract_algebra/4', 'abstract_algebra/78', 'high_school_biology/16', 'professional_law/25']
+abstract_algebra/52 A C (0.375, -4.875)
+professional_law/25 B D (0.125, 0.0)
+professional_law/6 B C (0.125, -0.375)
+computer_security/5 B A (1.625, 0.0)
+high_school_biology/16 C A (0.0, -1.75)
+abstract_algebra/43 C D (1.875, -0.25)
+abstract_algebra/13 C B (0.25, -0.125)
+professional_law/66 D A (0.125, -0.125)
+abstract_algebra/4 B C (0.625, -0.5)
+abstract_algebra/78 D B (0.25, -0.125)

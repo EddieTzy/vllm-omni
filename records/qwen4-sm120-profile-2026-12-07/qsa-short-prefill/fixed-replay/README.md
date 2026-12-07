@@ -1,0 +1,17 @@
+# Fixed-input replay of Qwen4 dense QSA answer changes
+
+Same official FP8 weights, BF16 main KV and SM120 GPU as the parent experiment. The 320 prompts and standard answers are exactly those used in ../http-quality. Use the data fetcher and verify its dataset SHA256 there. No task questions were excluded. This is a numerical attribution experiment; its host-side instrumentation is unsuitable for timing.
+
+In one loaded engine we request the original or experimental QSA path before each synchronous generate call. No other client submits requests. Prefix caching, speculative decoding and async scheduling are off. For each group, ABBA or BAAB alternates by group index. We perform two passes with requested batch sizes eight and one. A denotes stock, B paged FlashAttention. Every call requests one greedy token restricted to space-prefixed A/B/C/D. The four individual token log probabilities are explicitly requested; top-k alone can omit one when the model's raw logits are reported. Prompt lengths are checked against the HTTP run. steps.tsv records the actual eligible step shapes at layer 3 so that changes in physical scheduler splits can be identified. Groups with eight requests submitted at once may still be split during admission.
+
+reporting: summary.json scores the first and second repeat for each arm. per-item.jsonl reports the four option logprobs for the first repeat per arm and the gold answer's margin over the best distractor, in natural log probability units. rows.jsonl retains all repeats. The HTTP-loss overlap counts require the same direction of change (stock correct, dense incorrect), not merely any prediction change. Reproduction needs the parent candidate patch applied to the published pinned runtime source before applying the diagnostic overlay.
+
+## Results of the multiprocess control
+
+All 320 C1 schedules matched, and all four scores repeated exactly within each arm on all 320 items. Stock scored 251/320, dense 253/320 (8 gains, 6 losses). Of the earlier HTTP correct-to-wrong cases, 3/10 and 4/14 reproduced in the respective boot pairs at C1. For the nominal batch of eight, 208/320 items shared the same logged step shapes in all four calls. The stock score was 253 in both repeats, and candidate scores were 247 and 244. The strict in-process replay below addresses the remaining admission-order confounder.
+
+## Independent numerical probe
+
+We chose the three most negative correct-to-wrong gold-margin changes at C1, two largest improvements among gains, and a stable correct control. On the stock activation trajectory we sampled three actual query positions in each of ten QSA layers for each of the six items. We read each paged KV row directly, checked selected complete block IDs against the full expected set, and evaluated causal GQA in FP64 with explicit BF16 output rounding, FP32 sigmoid gating and final output rounding. Both paths were compared against the same reference. All 180 block coverage checks passed. Median relative output error was 0.1203% stock and 0.1305% dense; maxima were 0.2106% and 0.2023%. The dense output was closer on 49/180 sampled rows. These samples do not isolate which numerical operation changed a prediction, and should not be treated as validation for all contexts.
+
+The initial top-4-only diagnostic stopped when an option was omitted. All results here come from the corrected, complete replay that explicitly requested the four option IDs. No GPU kernel timing is reported from this instrumented experiment.
