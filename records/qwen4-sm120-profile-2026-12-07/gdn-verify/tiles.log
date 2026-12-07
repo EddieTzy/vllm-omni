@@ -1,0 +1,9 @@
+4 {'native': 24.06, '16x2': 25.65, '32x2': 26.59, '64x4': 27.0, '128x4': 30.92}
+USDT:2026-12-07 16:04:59 1:1 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 16:04:59 1:1 SyncActivityProfilerHandler.cpp:46] profiler_stop
+16 {'native': 96.94, '16x2': 97.46, '32x2': 97.39, '64x4': 97.24, '128x4': 97.15}
+USDT:2026-12-07 16:05:00 1:1 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 16:05:00 1:1 SyncActivityProfilerHandler.cpp:46] profiler_stop
+32 {'native': 192.64, '16x2': 192.63, '32x2': 192.39, '64x4': 192.28, '128x4': 191.68}
+USDT:2026-12-07 16:05:00 1:1 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 16:05:00 1:1 SyncActivityProfilerHandler.cpp:46] profiler_stop
