@@ -1,0 +1,37 @@
+{
+  "C1": {
+    "assignments": 8,
+    "groups": 640,
+    "median_distinct": 8.0,
+    "mean_distinct": 8.0,
+    "excess_pair_fraction": 0.0
+  },
+  "C2": {
+    "assignments": 16,
+    "groups": 640,
+    "median_distinct": 14.0,
+    "mean_distinct": 14.1515625,
+    "excess_pair_fraction": 0.11552734374999996
+  },
+  "C4": {
+    "assignments": 32,
+    "groups": 640,
+    "median_distinct": 24.0,
+    "mean_distinct": 23.6859375,
+    "excess_pair_fraction": 0.25981445312499996
+  },
+  "C8": {
+    "assignments": 64,
+    "groups": 640,
+    "median_distinct": 40.0,
+    "mean_distinct": 39.440625,
+    "excess_pair_fraction": 0.38374023437500004
+  },
+  "triton_trace": {
+    "steps": 18,
+    "projection_calls": 480,
+    "projection_ms": 22.764544,
+    "total_kernel_ms": 68.090902,
+    "alignment_calls": 0
+  }
+}
