@@ -1,0 +1,12 @@
+short aapi1 bapi1
+output_tokens_per_s 260.06 266.92 2.64
+mean_ttft_ms 159.11 153.48 -3.54
+p95_ttft_ms 257.79 248.72 -3.52
+mean_e2e_ms 1201.72 1171.47 -2.52
+mean_concurrency 8.0 8.0 -0.0
+mixed aapi1 bapi1
+output_tokens_per_s 257.53 263.79 2.43
+mean_ttft_ms 184.98 179.12 -3.17
+p95_ttft_ms 338.71 324.8 -4.11
+mean_e2e_ms 1240.85 1209.88 -2.5
+mean_concurrency 8.0 8.0 0.0
