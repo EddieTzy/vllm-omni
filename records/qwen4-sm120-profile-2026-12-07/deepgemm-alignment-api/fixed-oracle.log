@@ -1,0 +1,6 @@
+module vllm.third_party.deep_gemm
+M 1 direct 128 wrapper 128 effective (1024, 128)
+M 8 direct 128 wrapper 128 effective (8192, 128)
+M 32 direct 128 wrapper 128 effective (32768, 128)
+M 1024 direct 128 wrapper 128 effective (40704, 128)
+cpu_helper_median_us 1.150186

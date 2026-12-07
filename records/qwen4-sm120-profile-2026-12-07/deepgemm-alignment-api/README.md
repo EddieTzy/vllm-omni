@@ -1,0 +1,9 @@
+# Handle the legacy torch.library schema of DeepGEMM's alignment query
+
+The vendored wheel in f247de72b exposes a one-argument torch.ops packet. The public vLLM helper calls it with two arguments when num_groups is supplied. PyTorch raises RuntimeError for this arity mismatch. The wrapper only catches TypeError, which works for a legacy Python binding. The MoE layout caller catches Exception and falls back to its incoming alignment. Direct callers observe the exception. This mismatch is reproducible with the actual native extension on SM120.
+
+compatibility.patch checks the dispatcher schema and adapts the arguments for a single-argument torch operator. It caches the schema decision, retains two-argument dispatch, and propagates backend RuntimeError failures. The regression test uses registered PyTorch operators on CPU and checks integer ceiling division, None, a real backend error, and forwarding two arguments.
+
+Confirmed with stock vs candidate on the installed native extension for M=1/8/32/1024. The direct native call returned 128 in all four cases. The stock public wrapper raised in all four, and the fixed wrapper returned 128. Effective rows/alignment were unchanged. The complete CPU compute_aligned_M_and_alignment helper took 11.81 vs 1.15 μs/call (median of seven 2,000-call loops for each version). These are CPU helper timings. The patch by itself does not enable 64-row alignment in this image.
+
+The regression fails on the stock runtime and passes with the patch. The full upstream tests/utils_/test_deep_gemm_utils.py including the new regression passed (7 tests) with the main-based module mounted in the same image. The patch apply-check passed on the downloaded upstream files, checked against main on 2026-12-07 (observed HEAD a3e7c0ea8db0c365f0c971466d0e15040be426c4). The benchmark for forcing 64 rows and its relationship to upstream DeepGEMM PR 18 are documented in the sibling deepgemm-alignment directory.

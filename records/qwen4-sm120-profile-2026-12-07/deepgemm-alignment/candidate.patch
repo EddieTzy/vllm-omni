@@ -1,0 +1,11 @@
+--- a/deep_gemm_utils.py
++++ b/deep_gemm_utils.py
+@@ -72,6 +72,8 @@
+     except Exception:
+         pass
+ 
++    if M == 8 and num_topk == 8 and local_num_experts == 256:
++        alignment = min(alignment, 64)
+     max_active_experts = min(M * num_topk, local_num_experts)
+     M_sum = (M * num_topk) + max_active_experts * (alignment - 1)
+     M_sum = round_up(M_sum, alignment)

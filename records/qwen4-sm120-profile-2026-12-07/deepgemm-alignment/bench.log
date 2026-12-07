@@ -1,0 +1,11 @@
+{"c": 1, "position": 0, "workspace_rows": 1024, "live_rows": 8, "align": 128, "experts": 8, "us": [3.2339198887348175, 3.2731200754642487], "exact": true}
+{"c": 1, "position": 7, "workspace_rows": 1024, "live_rows": 8, "align": 128, "experts": 8, "us": [3.2782399654388428, 3.34976002573967], "exact": true}
+{"c": 1, "position": 15, "workspace_rows": 1024, "live_rows": 8, "align": 128, "experts": 8, "us": [3.7268799543380737, 3.3740799129009247], "exact": true}
+{"c": 4, "position": 0, "workspace_rows": 4096, "live_rows": 32, "align": 128, "experts": 18, "us": [4.137440025806427, 3.385920077562332], "exact": true}
+{"c": 4, "position": 7, "workspace_rows": 4096, "live_rows": 32, "align": 128, "experts": 20, "us": [4.142079949378967, 3.3183999359607697], "exact": true}
+{"c": 4, "position": 15, "workspace_rows": 4096, "live_rows": 32, "align": 128, "experts": 25, "us": [4.14127990603447, 3.367359936237335], "exact": true}
+{"c": 8, "position": 0, "workspace_rows": 8192, "live_rows": 64, "align": 128, "experts": 21, "us": [6.178080141544342, 3.312319964170456], "exact": true}
+{"c": 8, "position": 7, "workspace_rows": 8192, "live_rows": 64, "align": 128, "experts": 30, "us": [6.171199977397919, 3.24864000082016], "exact": true}
+USDT:2026-12-07 06:53:36 1:1 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 06:53:36 1:1 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"c": 8, "position": 15, "workspace_rows": 8192, "live_rows": 64, "align": 128, "experts": 37, "us": [6.179200112819672, 4.390400052070618], "exact": true}

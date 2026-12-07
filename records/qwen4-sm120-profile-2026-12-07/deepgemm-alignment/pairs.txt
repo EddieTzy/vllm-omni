@@ -1,0 +1,24 @@
+short adg1 bdg1
+output_tokens_per_s 257.95 261.43 1.35
+mean_ttft_ms 160.51 160.73 0.14
+p95_ttft_ms 258.9 263.86 1.92
+mean_e2e_ms 1213.78 1198.31 -1.27
+mean_concurrency 8.0 8.0 -0.0
+short adg2 bdg2
+output_tokens_per_s 255.74 262.5 2.65
+mean_ttft_ms 161.51 159.28 -1.39
+p95_ttft_ms 262.34 257.85 -1.71
+mean_e2e_ms 1222.75 1191.39 -2.56
+mean_concurrency 8.0 8.0 -0.0
+mixed adg1 bdg1
+output_tokens_per_s 254.62 272.29 6.94
+mean_ttft_ms 187.81 171.82 -8.51
+p95_ttft_ms 334.34 250.29 -25.14
+mean_e2e_ms 1254.46 1176.22 -6.24
+mean_concurrency 8.0 8.0 -0.0
+mixed adg2 bdg2
+output_tokens_per_s 253.04 257.94 1.94
+mean_ttft_ms 188.66 188.57 -0.05
+p95_ttft_ms 329.67 335.88 1.88
+mean_e2e_ms 1262.18 1237.3 -1.97
+mean_concurrency 8.0 8.0 -0.0

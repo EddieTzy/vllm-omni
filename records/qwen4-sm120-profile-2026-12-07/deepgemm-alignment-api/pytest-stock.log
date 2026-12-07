@@ -1,0 +1,58 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_alignment_torch_op_arity _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x795eee0e6520>
+
+    def test_alignment_torch_op_arity(monkeypatch: pytest.MonkeyPatch):
+        lib = torch.library.Library("vllm_dg_alignment_test", "FRAGMENT")
+        lib.define("legacy(int? rows=None) -> int")
+        lib.define("modern(int? rows=None, int? groups=None) -> int")
+    
+        def legacy(rows=None):
+            if rows == 13:
+                raise RuntimeError("alignment backend failed")
+            return 128 if rows is None else rows
+    
+        lib.impl("legacy", legacy, "CompositeExplicitAutograd")
+        lib.impl(
+            "modern",
+            lambda rows, groups: 1000 * rows + groups,
+            "CompositeExplicitAutograd",
+        )
+        monkeypatch.setattr(dg, "_lazy_init", lambda: None)
+        symbol = "_get_theoretical_mk_alignment_for_contiguous_layout_impl"
+        monkeypatch.setattr(dg, symbol, torch.ops.vllm_dg_alignment_test.legacy)
+        query = dg.get_theoretical_mk_alignment_for_contiguous_layout
+>       assert query(65, 4) == 17
+               ^^^^^^^^^^^^
+
+/work/patched-tests.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.14/dist-packages/vllm/utils/deep_gemm.py:469: in get_theoretical_mk_alignment_for_contiguous_layout
+    return _get_theoretical_mk_alignment_for_contiguous_layout_impl(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <OpOverloadPacket(op='vllm_dg_alignment_test.legacy')>, args = (65, 4)
+kwargs = {}
+
+    def __call__(self, /, *args: _P.args, **kwargs: _P.kwargs) -> _T:
+        # overloading __call__ to ensure torch.ops.foo.bar()
+        # is still callable from JIT
+        # We save the function ptr as the `op` attribute on
+        # OpOverloadPacket to access it here.
+    
+        # Directly calling OverloadPacket goes into C++, which will check
+        # the schema and cause an error for torchbind op when inputs consist of FakeScriptObject so we
+        # intercept it here and call TorchBindOpverload instead.
+        if self._has_torchbind_op_overload and _must_dispatch_in_python(args, kwargs):
+            # pyrefly: ignore [bad-argument-type]
+            return _call_overload_packet_from_python(self, *args, **kwargs)
+>       return self._op(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: vllm_dg_alignment_test::legacy() expected at most 1 argument(s) but received 2 argument(s). Declaration: vllm_dg_alignment_test::legacy(int? rows=None) -> int
+
+/usr/local/lib/python3.14/dist-packages/torch/_ops.py:1350: RuntimeError
+=========================== short test summary info ============================
+FAILED ../work/patched-tests.py::test_alignment_torch_op_arity - RuntimeError...
+1 failed, 6 deselected in 3.12s

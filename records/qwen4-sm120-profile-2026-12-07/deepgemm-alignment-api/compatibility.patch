@@ -1,0 +1,75 @@
+--- a/vllm/utils/deep_gemm.py
++++ b/vllm/utils/deep_gemm.py
+@@ -456,6 +456,14 @@
+     return [mk_align_size, mk_align_size]
+ 
+ 
++@functools.cache
++def _has_single_argument_alignment_schema(fn: Callable[..., Any]) -> bool:
++    if not isinstance(fn, torch._ops.OpOverloadPacket):
++        return False
++    schema = fn._schemas.get("")
++    return schema is not None and len(schema.arguments) == 1
++
++
+ def get_theoretical_mk_alignment_for_contiguous_layout(
+     expected_m: int | None = None,
+     num_groups: int | None = None,
+@@ -477,6 +485,13 @@
+         return _get_theoretical_mk_alignment_for_contiguous_layout_impl(expected_m)
+     if num_groups <= 0:
+         raise ValueError(f"num_groups must be positive, got {num_groups}")
++    # torch.library reports an arity mismatch as RuntimeError, which can
++    # also signal a real backend failure. Use its registered schema.
++    if _has_single_argument_alignment_schema(
++        _get_theoretical_mk_alignment_for_contiguous_layout_impl
++    ):
++        per_group_m = None if expected_m is None else cdiv(expected_m, num_groups)
++        return _get_theoretical_mk_alignment_for_contiguous_layout_impl(per_group_m)
+     try:
+         return _get_theoretical_mk_alignment_for_contiguous_layout_impl(
+             expected_m, num_groups
+--- a/tests/utils_/test_deep_gemm_utils.py
++++ b/tests/utils_/test_deep_gemm_utils.py
+@@ -4,6 +4,7 @@
+ from pathlib import Path
+ 
+ import pytest
++import torch
+ 
+ import vllm.utils.deep_gemm as dg
+ 
+@@ -71,3 +72,33 @@
+     _make_exe(nvcc)
+     nvcc.write_text(f"#!/bin/sh\necho 'Cuda compilation tools, release {release}'\n")
+     assert dg.is_deep_gemm_supported() is supported
++
++
++def test_alignment_torch_op_arity(monkeypatch: pytest.MonkeyPatch):
++    lib = torch.library.Library("vllm_dg_alignment_test", "FRAGMENT")
++    lib.define("legacy(int? rows=None) -> int")
++    lib.define("modern(int? rows=None, int? groups=None) -> int")
++
++    def legacy(rows=None):
++        if rows == 13:
++            raise RuntimeError("alignment backend failed")
++        return 128 if rows is None else rows
++
++    lib.impl("legacy", legacy, "CompositeExplicitAutograd")
++    lib.impl(
++        "modern",
++        lambda rows, groups: 1000 * rows + groups,
++        "CompositeExplicitAutograd",
++    )
++    monkeypatch.setattr(dg, "_lazy_init", lambda: None)
++    symbol = "_get_theoretical_mk_alignment_for_contiguous_layout_impl"
++    monkeypatch.setattr(dg, symbol, torch.ops.vllm_dg_alignment_test.legacy)
++    query = dg.get_theoretical_mk_alignment_for_contiguous_layout
++    assert query(65, 4) == 17
++    assert query(None, 4) == 128
++    assert query(7) == 7
++    with pytest.raises(RuntimeError, match="alignment backend failed"):
++        query(25, 2)
++
++    monkeypatch.setattr(dg, symbol, torch.ops.vllm_dg_alignment_test.modern)
++    assert query(65, 4) == 65004

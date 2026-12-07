@@ -1,0 +1,3 @@
+deep_gemm.get_theoretical_mk_alignment_for_contiguous_layout
+{'': deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int}
+RuntimeError deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout() expected at most 1 argument(s) but received 2 argument(s). Declaration: deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int

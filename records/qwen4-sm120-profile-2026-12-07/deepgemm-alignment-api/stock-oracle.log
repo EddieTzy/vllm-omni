@@ -1,0 +1,6 @@
+module vllm.third_party.deep_gemm
+M 1 direct 128 wrapper deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout() expected at most 1 argument(s) but received 2 argument(s). Declaration: deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int effective (1024, 128)
+M 8 direct 128 wrapper deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout() expected at most 1 argument(s) but received 2 argument(s). Declaration: deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int effective (8192, 128)
+M 32 direct 128 wrapper deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout() expected at most 1 argument(s) but received 2 argument(s). Declaration: deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int effective (32768, 128)
+M 1024 direct 128 wrapper deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout() expected at most 1 argument(s) but received 2 argument(s). Declaration: deep_gemm::get_theoretical_mk_alignment_for_contiguous_layout(int? expected_m=None) -> int effective (40704, 128)
+cpu_helper_median_us 11.8125

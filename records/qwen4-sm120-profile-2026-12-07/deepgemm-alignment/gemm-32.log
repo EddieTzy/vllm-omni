@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/work/gemm.py", line 46, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/work/gemm.py", line 26, in main
+    run()
+    ~~~^^
+  File "/work/gemm.py", line 25, in run
+    def run():gemm((a,s),(w,sw),out,layout)
+              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/vllm/utils/deep_gemm.py", line 650, in m_grouped_fp8_gemm_nt_contiguous
+    return _grouped_impl(
+        *args, disable_ue8m0_cast=not is_deep_gemm_e8m0_used(), **kwargs
+    )
+  File "/usr/local/lib/python3.14/dist-packages/vllm/third_party/deep_gemm/_C.py", line 133, in m_grouped_fp8_fp4_gemm_nt_contiguous
+    return _torch_ops.m_grouped_fp8_fp4_gemm_nt_contiguous(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        a_tensor, sfa, b_tensor, sfb, d, grouped_layout, _as_int_list(recipe), _as_int_list(recipe_a), _as_int_list(recipe_b),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        compiled_dims, disable_ue8m0_cast, use_psum_layout, ensure_zero_padding,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        expected_m_for_psum_layout, *_unpack_epilogue(epilogue),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+RuntimeError: Assertion error (csrc/apis/../jit_kernels/impls/../heuristics/sm120.hpp:119): not candidates.empty()
