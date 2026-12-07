@@ -1,0 +1,18 @@
+a1 full-width decode kernel total ms 77.7
+19.12 240 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bflo
+8.69 240 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloa
+7.83 180 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)
+6.71 180 nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+4.44 480 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_te
+3.51 240 nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+3.48 726 nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+3.15 180 fused_recurrent_gated_delta_rule_packed_decode_kernel
+b1 full-width decode kernel total ms 68.09
+22.76 480 fused_moe_kernel
+8.07 180 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)
+6.96 180 nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+4.35 480 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_te
+3.25 726 nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+3.2 240 nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+3.01 180 fused_recurrent_gated_delta_rule_packed_decode_kernel
+2.26 486 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_splitK_TNNN

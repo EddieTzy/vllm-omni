@@ -1,0 +1,18 @@
+a1 1 median 0.51392 tok/s 124.53 within boot exact repeats 5
+b1 1 median 0.46138 tok/s 138.71 within boot exact repeats 5
+a2 1 median 0.51539 tok/s 124.18 within boot exact repeats 5
+b2 1 median 0.45971 tok/s 139.22 within boot exact repeats 5
+deltas [11.385388361838068, 12.112494480957391]
+a1 b1 identical prefixes [1]
+a2 b2 identical prefixes [1]
+a1 a2 identical prefixes [64]
+b1 b2 identical prefixes [64]
+a1 8 median 0.91355 tok/s 560.45 within boot exact repeats 1
+b1 8 median 0.75103 tok/s 681.73 within boot exact repeats 3
+a2 8 median 0.87266 tok/s 586.71 within boot exact repeats 2
+b2 8 median 0.85603 tok/s 598.11 within boot exact repeats 3
+deltas [21.639784820276553, 1.9420815966171512]
+a1 b1 identical prefixes [1, 2, 3, 64, 1, 0, 0, 1]
+a2 b2 identical prefixes [1, 1, 1, 1, 1, 0, 0, 64]
+a1 a2 identical prefixes [1, 2, 1, 0, 1, 0, 2, 1]
+b1 b2 identical prefixes [1, 1, 2, 0, 1, 1, 1, 64]
