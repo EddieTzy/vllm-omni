@@ -1,0 +1,206 @@
+{
+  "c1-512": {
+    "median_ms": {
+      "a1": 101.132,
+      "b1": 109.814,
+      "a2": 107.123,
+      "b2": 102.441
+    },
+    "latency_reduction_pct": [
+      -8.58,
+      4.37
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 0,
+        "rows": 1,
+        "max_common_logprob_diff": 0.9157
+      },
+      "a2b2": {
+        "top1_matches": 0,
+        "rows": 1,
+        "max_common_logprob_diff": 0.9157
+      },
+      "a1a2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      },
+      "b1b2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      }
+    }
+  },
+  "c1-2048": {
+    "median_ms": {
+      "a1": 101.147,
+      "b1": 106.275,
+      "a2": 106.359,
+      "b2": 105.492
+    },
+    "latency_reduction_pct": [
+      -5.07,
+      0.82
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0938
+      },
+      "a2b2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0938
+      },
+      "a1a2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      },
+      "b1b2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      }
+    }
+  },
+  "c8-2048": {
+    "median_ms": {
+      "a1": 520.905,
+      "b1": 453.262,
+      "a2": 520.021,
+      "b2": 455.412
+    },
+    "latency_reduction_pct": [
+      12.99,
+      12.42
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 5,
+        "rows": 8,
+        "max_common_logprob_diff": 0.9021
+      },
+      "a2b2": {
+        "top1_matches": 4,
+        "rows": 8,
+        "max_common_logprob_diff": 1.4134
+      },
+      "a1a2": {
+        "top1_matches": 6,
+        "rows": 8,
+        "max_common_logprob_diff": 1.8153
+      },
+      "b1b2": {
+        "top1_matches": 7,
+        "rows": 8,
+        "max_common_logprob_diff": 2.9927
+      }
+    }
+  },
+  "mixed": {
+    "median_ms": {
+      "a1": 248.659,
+      "b1": 219.81,
+      "a2": 226.275,
+      "b2": 209.229
+    },
+    "latency_reduction_pct": [
+      11.6,
+      7.53
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 6,
+        "rows": 8,
+        "max_common_logprob_diff": 0.656
+      },
+      "a2b2": {
+        "top1_matches": 5,
+        "rows": 8,
+        "max_common_logprob_diff": 0.4219
+      },
+      "a1a2": {
+        "top1_matches": 4,
+        "rows": 8,
+        "max_common_logprob_diff": 0.5229
+      },
+      "b1b2": {
+        "top1_matches": 5,
+        "rows": 8,
+        "max_common_logprob_diff": 0.5965
+      }
+    }
+  },
+  "edge": {
+    "median_ms": {
+      "a1": 143.837,
+      "b1": 127.029,
+      "a2": 143.774,
+      "b2": 127.034
+    },
+    "latency_reduction_pct": [
+      11.69,
+      11.64
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 0,
+        "rows": 2,
+        "max_common_logprob_diff": 0.1458
+      },
+      "a2b2": {
+        "top1_matches": 0,
+        "rows": 2,
+        "max_common_logprob_diff": 0.1458
+      },
+      "a1a2": {
+        "top1_matches": 2,
+        "rows": 2,
+        "max_common_logprob_diff": 0.0
+      },
+      "b1b2": {
+        "top1_matches": 2,
+        "rows": 2,
+        "max_common_logprob_diff": 0.0
+      }
+    }
+  },
+  "fallback": {
+    "median_ms": {
+      "a1": 115.667,
+      "b1": 114.063,
+      "a2": 110.741,
+      "b2": 105.67
+    },
+    "latency_reduction_pct": [
+      1.39,
+      4.58
+    ],
+    "output_checks": {
+      "a1b1": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      },
+      "a2b2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      },
+      "a1a2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      },
+      "b1b2": {
+        "top1_matches": 1,
+        "rows": 1,
+        "max_common_logprob_diff": 0.0
+      }
+    }
+  }
+}

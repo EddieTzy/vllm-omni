@@ -1,0 +1,54 @@
+--- a/vllm/models/qwen4_exp/nvidia/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa.py
+@@ -296,6 +296,12 @@
+             flashinfer_prefill=None,
+             seq_lens=cm.seq_lens[: cm.num_reqs],
+         )
++        metadata.dense_short_cu = (
++            cm.query_start_loc[:cm.num_reqs + 1]
++            if num_decodes == 0 and 1 < cm.max_query_len and cm.max_seq_len <= 2048
++            else None
++        )
++        metadata.dense_short_max_k = cm.max_seq_len
+         if self.is_nvfp4 and cm.num_actual_tokens:
+             is_prefill = cm.max_query_len > self.max_decode_query_len
+             # On SM100, CAKE tcgen05 beats PrimTS (+ tail-zeroing) for small-bs
+@@ -1103,6 +1109,21 @@
+         if self.index_group is not None:
+             self.index_group.cache(0).finish_kv_update()
+         assert query is not None and output_gate is not None
++        cu = getattr(main_metadata, "dense_short_cu", None)
++        if (cu is not None and self.index_group is None and self.kv_cache.dtype == torch.bfloat16
++                and query.dtype == torch.bfloat16 and main_metadata.dense_short_max_k <= self.indexer.token_topk):
++            from vllm.vllm_flash_attn import flash_attn_varlen_func
++            keys, values = self.kv_cache.transpose(1, 2).split(self.impl.head_size, dim=-1)
++            dense = flash_attn_varlen_func(
++                query[:num_tokens], keys, values, main_metadata.max_query_len, cu,
++                main_metadata.dense_short_max_k, seqused_k=main_metadata.seq_lens,
++                block_table=main_metadata.block_table, causal=True, fa_version=2,
++            )
++            gate = output_gate[:num_tokens].reshape_as(dense)
++            # Diagnostic run only. Compare the same real Q/K/V and return the stock output.
++            proposal = (dense.float() * gate.float().sigmoid()).to(output.dtype)
++        else:
++            proposal = None
+         self.impl.forward(
+             self,
+             query,
+@@ -1115,6 +1136,16 @@
+             block_indices=selected,
+             positions=selected_positions,
+         )
++        if proposal is not None:
++            import json
++            ref = output[:num_tokens].view_as(proposal).float()
++            diff = (proposal.float()-ref)
++            with open('/work/paired-layers.jsonl','a') as f:
++                print(json.dumps(dict(layer=self.layer_name,n=num_tokens,
++                      max_abs=diff.abs().max().item(),
++                      ref_rms=ref.square().mean().sqrt().item(),
++                      rel_rms=(diff.norm()/ref.norm().clamp_min(1e-12)).item())),file=f)
++
+ 
+     def forward(
+         self,
