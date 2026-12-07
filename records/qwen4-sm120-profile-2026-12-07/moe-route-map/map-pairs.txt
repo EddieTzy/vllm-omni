@@ -1,0 +1,24 @@
+short amap1 bmap1
+output_tokens_per_s 180.82 185.96 2.84
+mean_ttft_ms 236.83 229.25 -3.2
+p95_ttft_ms 807.59 791.35 -2.01
+mean_e2e_ms 1646.85 1599.97 -2.85
+mean_concurrency 8.0 8.0 -0.0
+short amap2 bmap2
+output_tokens_per_s 291.08 292.64 0.54
+mean_ttft_ms 144.1 142.88 -0.84
+p95_ttft_ms 232.47 228.1 -1.88
+mean_e2e_ms 1072.23 1068.3 -0.37
+mean_concurrency 8.0 8.0 -0.0
+mixed amap1 bmap1
+output_tokens_per_s 216.98 233.07 7.41
+mean_ttft_ms 257.19 216.23 -15.93
+p95_ttft_ms 883.56 608.24 -31.16
+mean_e2e_ms 1431.37 1330.34 -7.06
+mean_concurrency 8.0 8.0 -0.0
+mixed amap2 bmap2
+output_tokens_per_s 288.82 291.84 1.04
+mean_ttft_ms 167.09 166.47 -0.37
+p95_ttft_ms 300.54 300.41 -0.04
+mean_e2e_ms 1107.25 1094.73 -1.13
+mean_concurrency 8.0 8.0 0.0

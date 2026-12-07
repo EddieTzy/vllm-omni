@@ -1,0 +1,12 @@
+amap1 short full_output_tps 169.88 median_ttft_ms 136.62
+amap1 mixed full_output_tps 211.95 median_ttft_ms 151.72
+amap2-warmup short full_output_tps 174.95 median_ttft_ms 130.37
+amap2-warmup mixed full_output_tps 216.87 median_ttft_ms 160.02
+amap2 short full_output_tps 294.34 median_ttft_ms 127.99
+amap2 mixed full_output_tps 291.08 median_ttft_ms 126.31
+bmap1 short full_output_tps 174.77 median_ttft_ms 130.21
+bmap1 mixed full_output_tps 216.06 median_ttft_ms 159.62
+bmap2-warmup short full_output_tps 175.07 median_ttft_ms 131.34
+bmap2-warmup mixed full_output_tps 219.03 median_ttft_ms 132.26
+bmap2 short full_output_tps 295.05 median_ttft_ms 128.58
+bmap2 mixed full_output_tps 292.63 median_ttft_ms 125.27
