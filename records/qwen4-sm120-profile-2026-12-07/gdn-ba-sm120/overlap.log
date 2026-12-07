@@ -1,0 +1,8 @@
+/workspace/q4-online-profile/traces/dp0_pp0_tp0_dcp0_ep0_rank0.1796624222766718896.pt.trace.json.gz 25
+6 30 [43.26, 6.32]
+7 240 [43.35, 6.29]
+8 480 [43.12, 6.28]
+/workspace/qwen4-profile-dec7/traces/decode_c1_dp0_pp0_tp0_dcp0_ep0_rank0.1796609137154380592.pt.trace.json.gz 7
+/workspace/qwen4-profile-dec7/traces/decode_c8_dp0_pp0_tp0_dcp0_ep0_rank0.1796609143246360331.pt.trace.json.gz 7
+2 70 [19.36, 4.91]
+8 180 [43.31, 6.45]
