@@ -1,0 +1,13 @@
+Single bank C1: 22.72 -> 24.77 us. Faster samples: 0/12.
+Single bank C2: 24.74 -> 26.86 us. Faster samples: 0/12.
+Single bank C4: 33.22 -> 35.05 us. Faster samples: 1/12.
+Single bank C8: 88.64 -> 86.12 us. Faster samples: 5/12.
+Four banks C1, position 0: 21.01 -> 23.37 us/layer (+11.23%).
+Four banks C1, position 7: 21.00 -> 23.46 us/layer (+11.73%).
+Four banks C1, position 15: 21.91 -> 24.17 us/layer (+10.29%).
+Four banks C4, position 0: 62.80 -> 66.15 us/layer (+5.34%).
+Four banks C4, position 7: 70.53 -> 73.75 us/layer (+4.57%).
+Four banks C4, position 15: 73.92 -> 77.34 us/layer (+4.63%).
+Four banks C8, position 0: 96.98 -> 92.10 us/layer (-5.04%).
+Four banks C8, position 7: 123.90 -> 125.99 us/layer (+1.68%).
+Four banks C8, position 15: 120.75 -> 125.12 us/layer (+3.62%).
