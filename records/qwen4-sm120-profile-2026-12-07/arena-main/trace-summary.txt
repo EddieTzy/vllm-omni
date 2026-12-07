@@ -1,0 +1,17 @@
+kernel count 57552 summed ms 845.4
+32.61%  1760 275.64ms void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::e
+12.74%  1760 107.73ms void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::ep
+8.84%  1804 74.77ms nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+6.35%  1320 53.65ms kernel_cutlass_kernel_vllmmodel_executorkernelslinearcute_dsl_skinny_gemmCuteSkinnyGemm_object_at__tensorptrbf16gmemalign8o162048i64div41_tensorptrbf16gmemalign8odiv42048i64div41_tensorpt_0
+5.81%  1320 49.15ms fused_recurrent_gated_delta_rule_packed_decode_kernel
+5.70%  1804 48.20ms kernel_cutlass_kernel_vllmmodel_executorkernelslinearcute_dsl_skinny_gemmCuteSkinnyGemm_object_at__tensorptrbf16gmemalign8o162048i64div41_tensorptrbf16gmemalign8odiv22048i64div41_tensorpt_0
+4.04%  3520 34.13ms kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_tensorptr_0
+3.62%  1760 30.61ms nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+3.16%  1760 26.69ms _silu_mul_quant_fp8_packed_kernel
+2.50%  3564 21.12ms kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dslhc_up_gate_mix_small_mHcUpGateMixSmallM_object_at__tensorptrbf16gmemalign16o256div81_tensorptrbf16gmemo819281921_tensorptrbf16gme_0
+1.86%  1760 15.69ms kernel_cutlass_kernel_vllmmodel_executorkernelslinearcute_dsl_skinny_gemmCuteSkinnyGemm_object_at__tensorptrbf16gmemalign8o162048i64div41_tensorptrbf16gmemalign8o2048i64div41_tensorptrbf1_0
+1.19%  1760 10.02ms _fwd_kernel_ep_scatter_2
+1.12%  3476 9.49ms _hc_combine_norm_kernel
+0.88%  1760 7.47ms _fwd_kernel_ep_gather
+0.85%  1760 7.19ms nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+GPU annotations [('execute_context_0(0)_generation_16(16)', 132)]

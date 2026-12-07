@@ -1,0 +1,11 @@
+marker stream 7 counts {7: 44, 1094: 44, 1095: 44}
+decode 44 step wall ms 699.837 union kernels ms 693.395 kernel sum ms 806.025 top shapes [(('0', '0', '16', '16'), 44)]
+  34.20%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, de
+  13.37%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, dee
+  9.28%  nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+  6.66%  kernel_cutlass_kernel_vllmmodel_executorkernelslinearcute_dsl_skinny_gemmCuteSkinnyGemm_object_at__tensorptrbf16gmemalign8o162048i64div41_tensorptrbf16gmemalign8odiv42048i64div41_tensorpt_0
+  6.10%  fused_recurrent_gated_delta_rule_packed_decode_kernel
+  4.23%  kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_tensorptr_0
+  3.80%  nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+  3.31%  _silu_mul_quant_fp8_packed_kernel
+all kernel events 57552 attributed 56804

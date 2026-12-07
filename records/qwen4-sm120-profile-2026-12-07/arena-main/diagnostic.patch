@@ -1,0 +1,33 @@
+--- a/model_runner.py
++++ b/model_runner.py
+@@ -2174,6 +2174,20 @@
+             input_batch, batch_desc.cg_mode == CUDAGraphMode.FULL
+         )
+         self.step_timing.forward_start()
++        if not dummy_run:
++            import time
++            from collections import deque
++            if not hasattr(self, "_arena_pending"):
++                self._arena_pending = deque()
++                self._arena_log = open("/work/steps.tsv", "a", buffering=1)
++            while self._arena_pending and self._arena_pending[0][-1].query():
++                ts, n, padded, start, end = self._arena_pending.popleft()
++                print(ts, n, padded, start.elapsed_time(end), file=self._arena_log)
++            arena_start = torch.cuda.Event(enable_timing=True)
++            arena_end = torch.cuda.Event(enable_timing=True)
++            arena_ts = time.time()
++            arena_start.record()
++
+ 
+         # Run model.
+         if batch_desc.cg_mode == CUDAGraphMode.FULL:
+@@ -2225,6 +2239,9 @@
+                     # Eager (NONE): call the raw model directly.
+                     model_output = self.model(**model_inputs)
+ 
++        if not dummy_run:
++            arena_end.record()
++            self._arena_pending.append((arena_ts, num_toks, input_batch.num_tokens_after_padding, arena_start, arena_end))
+         self.kv_connector.finish_forward()
+ 
+         if self.is_last_pp_rank:
