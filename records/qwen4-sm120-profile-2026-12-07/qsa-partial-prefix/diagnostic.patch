@@ -1,0 +1,17 @@
+--- a/qsa.py
++++ b/qsa.py
+@@ -333,8 +333,14 @@
+             if upper > num_prefill_tokens and cm.seq_lens_cpu_upper_bound is not None:
+                 upper = int(cm.seq_lens_cpu_upper_bound[num_decodes])
+             if upper == num_prefill_tokens:
++                print("QSA_PREFIX_SELECTED", num_decodes, num_prefill_tokens, upper, flush=True)
+                 metadata.dense_q_offsets = self.prefix_q_offsets
+                 metadata.dense_max_k = self.dense_budget
++        if num_prefill_tokens:
++            upper_hint = cm.seq_lens_cpu_upper_bound
++            print("QSA_PREFIX_SHAPE", num_prefills, num_decodes, num_prefill_tokens, cm.max_query_len,
++                  cm.max_seq_len, None if upper_hint is None else upper_hint[num_decodes:cm.num_reqs].tolist(),
++                  self.dense_budget, metadata.dense_q_offsets is not None, flush=True)
+         if self.is_nvfp4 and cm.num_actual_tokens:
+             is_prefill = cm.max_query_len > self.max_decode_query_len
+             # On SM100, CAKE tcgen05 beats PrimTS (+ tail-zeroing) for small-bs

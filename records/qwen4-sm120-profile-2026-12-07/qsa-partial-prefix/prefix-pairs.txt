@@ -1,0 +1,24 @@
+long apref1 bpref1
+output_tokens_per_s 224.38 224.55 0.07
+mean_ttft_ms 228.42 230.29 0.82
+p95_ttft_ms 410.6 424.34 3.35
+mean_e2e_ms 1266.69 1265.04 -0.13
+mean_concurrency 8.0 8.0 0.0
+long apref2 bpref2
+output_tokens_per_s 225.25 225.76 0.23
+mean_ttft_ms 227.16 228.88 0.75
+p95_ttft_ms 419.3 424.94 1.34
+mean_e2e_ms 1261.38 1257.78 -0.29
+mean_concurrency 8.0 8.0 0.0
+mixed apref1 bpref1
+output_tokens_per_s 252.38 248.39 -1.58
+mean_ttft_ms 178.16 183.32 2.9
+p95_ttft_ms 264.71 271.84 2.69
+mean_e2e_ms 1268.78 1304.79 2.84
+mean_concurrency 8.0 8.0 -0.0
+mixed apref2 bpref2
+output_tokens_per_s 249.66 250.27 0.24
+mean_ttft_ms 182.29 181.75 -0.3
+p95_ttft_ms 281.32 269.66 -4.14
+mean_e2e_ms 1299.01 1296.87 -0.16
+mean_concurrency 8.0 8.0 -0.0
