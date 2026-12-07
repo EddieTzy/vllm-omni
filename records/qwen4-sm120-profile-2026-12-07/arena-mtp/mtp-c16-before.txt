@@ -1,0 +1,8 @@
+vllm:spec_decode_num_drafts_total{engine="0",model_name="/weights"} 49422.0
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="/weights"} 98844.0
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="/weights"} 54778.0
+vllm:spec_decode_num_verified_tokens_total{engine="0",model_name="/weights"} 98844.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="/weights",position="0"} 36575.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="/weights",position="1"} 18203.0
+vllm:spec_decode_num_verified_tokens_per_pos_total{engine="0",model_name="/weights",position="0"} 49422.0
+vllm:spec_decode_num_verified_tokens_per_pos_total{engine="0",model_name="/weights",position="1"} 49422.0

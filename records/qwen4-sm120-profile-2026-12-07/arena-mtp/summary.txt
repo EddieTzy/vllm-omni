@@ -1,0 +1,18 @@
+stock 1 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 16 21946 169.36 5.816 36.0 8.1 {'length': 5, 'stop': 11}
+mtp 1 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 16 22096 230.39 4.344 43.2 5.99 {'length': 5, 'stop': 11}
+drafts/proposed/accepted, fraction, accepted/round: 10524.0 21048.0 11565.0 0.549 1.099
+per-position unconditional {'0': 0.7321, '1': 0.3668}
+identical text hashes 0 / 16
+stock 4 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 64 82971 436.17 8.923 52.0 11.59 {'stop': 40, 'length': 24}
+mtp 4 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 64 82123 528.66 7.352 67.1 9.4 {'stop': 42, 'length': 22}
+drafts/proposed/accepted, fraction, accepted/round: 38892.0 77784.0 43204.0 0.555 1.111
+per-position unconditional {'0': 0.7422, '1': 0.3687}
+identical text hashes 0 / 64
+stock 16 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 64 83607 790.28 18.634 148.4 23.61 {'stop': 40, 'length': 24}
+mtp 16 requests, tokens, tok/s, median request TPOT ms, median TTFT ms, mean request s, stop counts 64 84231 1015.76 14.147 97.1 18.43 {'stop': 41, 'length': 23}
+drafts/proposed/accepted, fraction, accepted/round: 40024.0 80048.0 44193.0 0.552 1.104
+per-position unconditional {'0': 0.7388, '1': 0.3654}
+identical text hashes 0 / 64
+K=2 phases 1 64 [6.471, 0.773, 1.783]
+K=2 phases 4 64 [12.357, 0.833, 2.019]
+K=2 phases 16 64 [24.858, 0.943, 2.533]
