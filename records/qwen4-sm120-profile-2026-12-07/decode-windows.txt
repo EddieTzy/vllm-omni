@@ -1,0 +1,22 @@
+1 9975 49.02
+15.42% 210 nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_bz_TNNN
+9.22% 490 std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7, false, cublas
+8.71% 280 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 64u, 128u, 128u, 128u, 128u, 3u, 128u, 256u, 188u, (deep_gemm::GemmType)1, fal
+7.75% 280 nvjet_sm120_tst_mma_192x8x64_3_48x8x64_tmaAB_alignCD4_splitK_TNNN
+5.70% 280 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 128u, 128u, 128u, 128u, 2u, 128u, 256u, 188u, (deep_gemm::GemmType)1, fal
+5.67% 560 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_fmaHcDownSiluFma_object_at__tensorptrbf16gmemalign16o18192i64div81_tensorptrbf16gmemalign16o8
+5.56% 567 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_bz_TNNN
+4.60% 77 nvjet_sm120_tst_mma_384x8x64_2_96x8x64_tmaAB_alignCD4_splitK_TNNN
+3.92% 553 _hc_combine_norm_kernel
+3.03% 280 _fwd_kernel_ep_scatter_2
+8 8784 76.25
+24.46% 240 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false
+11.03% 240 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false,
+10.22% 180 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Par
+8.79% 180 nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+5.64% 480 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16
+4.57% 240 nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+4.51% 726 nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+4.07% 180 fused_recurrent_gated_delta_rule_packed_decode_kernel
+3.58% 486 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_splitK_TNNN
+2.72% 240 _silu_mul_quant_fp8_packed_kernel

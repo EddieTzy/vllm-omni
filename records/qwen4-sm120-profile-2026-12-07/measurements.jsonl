@@ -1,0 +1,4 @@
+{"label": "prefill_c1", "batch": 1, "input_n": 2048, "output_n": 1, "seconds": [0.10322523800005001, 0.11400609599991185, 0.10362101199996232], "traces": ["traces/prefill_c1_dp0_pp0_tp0_dcp0_ep0_rank0.1796609129897615171.pt.trace.json.gz"]}
+{"label": "prefill_c8", "batch": 8, "input_n": 2048, "output_n": 1, "seconds": [0.5378524210000251, 0.5289988519999724, 0.5259104790000038], "traces": ["traces/prefill_c8_dp0_pp0_tp0_dcp0_ep0_rank0.1796609133370292172.pt.trace.json.gz"]}
+{"label": "decode_c1", "batch": 1, "input_n": 64, "output_n": 64, "seconds": [0.520757169000035, 0.5211193650000041, 0.5287985789999539], "traces": ["traces/decode_c1_dp0_pp0_tp0_dcp0_ep0_rank0.1796609137154380592.pt.trace.json.gz"]}
+{"label": "decode_c8", "batch": 8, "input_n": 64, "output_n": 64, "seconds": [0.9396034519999148, 0.9244366870000249, 0.8976829509999789], "traces": ["traces/decode_c8_dp0_pp0_tp0_dcp0_ep0_rank0.1796609143246360331.pt.trace.json.gz"]}

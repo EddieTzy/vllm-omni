@@ -1,0 +1,56 @@
+prefill_c1 unprofiled [0.103, 0.114, 0.104]
+prefill_c1_dp0_pp0_tp0_dcp0_ep0_rank0.1796609129897615171.pt.trace.json.gz 1768 kernels 76.63 summed ms
+ 17.3%    40    13.24 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fal
+ 14.3%    10    10.98 _qsa_sparse_paged_gqa_splitk_kernel
+ 11.0%    30     8.40 nvjet_sm120_tst_mma_160x128x64_2_80x32x64_tmaAB_alignCD4_bz_TNNN
+  9.8%    40     7.49 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fals
+  5.1%   121     3.90 void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)
+  4.9%    40     3.75 nvjet_sm120_tst_mma_128x192x64_2_64x48x64_tmaAB_alignCD4_bz_TNNN
+  4.7%    79     3.64 _hc_combine_norm_kernel
+  4.2%    80     3.25 nvjet_sm120_tst_mma_96x256x64_2_48x64x64_tmaAB_alignCD4_splitK_TNNN
+  3.4%    40     2.59 _silu_mul_quant_fp8_packed_kernel
+  2.9%    10     2.19 nvjet_sm120_tst_mma_128x176x64_2_32x88x64_tmaAB_alignCD4_bz_TNNN
+  2.4%    30     1.86 kernel_cutlass_kernel_flashinfergdn_kernelsdelta_rule_dsldelta_rule_cp_sm120CPDeltaRulePrefillSm120_object_at__tensorptrf32gmemalign16o1_CopyAtom_ThrID10_TVLayoutSrc1409601_TVLayoutDst140_0
+  2.0%    40     1.51 _fwd_kernel_ep_gather
+prefill_c8 unprofiled [0.538, 0.529, 0.526]
+prefill_c8_dp0_pp0_tp0_dcp0_ep0_rank0.1796609133370292172.pt.trace.json.gz 3051 kernels 512.82 summed ms
+ 17.2%    20    88.14 _qsa_sparse_paged_gqa_splitk_kernel
+  9.8%   111    50.32 nvjet_sm120_tst_mma_128x256x64_2_64x64x64_tmaAB_alignCD4_bz_TNNN
+  9.4%   132    48.02 nvjet_sm120_tst_mma_256x128x64_2_64x64x64_tmaAB_alignCD4_bz_TNNN
+  9.1%    80    46.57 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fal
+  8.4%   158    43.18 _hc_combine_norm_kernel
+  6.3%   162    32.41 _hc_gate_mix_kernel
+  5.9%    80    30.14 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fals
+  3.8%    80    19.56 nvjet_sm120_tst_mma_96x256x64_2_48x64x64_tmaAB_alignCD4_bz_TNNN
+  3.5%    80    17.82 _fwd_kernel_ep_gather
+  2.8%    80    14.39 nvjet_sm120_tst_mma_96x192x64_2_48x48x64_tmaAB_alignCD4_bz_TNNN
+  2.6%    80    13.37 _silu_mul_quant_fp8_packed_kernel
+  2.1%    60    10.92 void gdn_conv::gdn_prefill_conv_kernel<64>(gdn_conv::Ptrs)
+decode_c1 unprofiled [0.521, 0.521, 0.529]
+decode_c1_dp0_pp0_tp0_dcp0_ep0_rank0.1796609137154380592.pt.trace.json.gz 11893 kernels 75.49 summed ms
+ 10.0%   210     7.56 nvjet_sm120_tst_mma_128x8x64_5_32x8x64_tmaAB_alignCD4_bz_TNNN
+  9.9%    40     7.51 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fal
+  7.1%     8     5.38 std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedB
+  6.1%   530     4.63 std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedB
+  5.7%   280     4.27 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 64u, 128u, 128u, 128u, 128u, 3u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, f
+  5.0%   280     3.80 nvjet_sm120_tst_mma_192x8x64_3_48x8x64_tmaAB_alignCD4_splitK_TNNN
+  4.6%    40     3.50 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fals
+  3.7%   280     2.80 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 128u, 128u, 128u, 128u, 2u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, f
+  3.7%   560     2.78 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_fmaHcDownSiluFma_object_at__tensorptrbf16gmemalign16o18192i64div81_tensorptrbf16gmemalign16o8192i64div81_tensorptrb_0
+  3.6%   567     2.72 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_bz_TNNN
+  3.0%    77     2.25 nvjet_sm120_tst_mma_384x8x64_2_96x8x64_tmaAB_alignCD4_splitK_TNNN
+  2.8%   632     2.14 _hc_combine_norm_kernel
+decode_c8 unprofiled [0.94, 0.924, 0.898]
+decode_c8_dp0_pp0_tp0_dcp0_ep0_rank0.1796609143246360331.pt.trace.json.gz 14064 kernels 149.05 summed ms
+ 28.1%   360    41.92 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fal
+ 13.4%   360    20.01 void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, deep_gemm::epilogue::operators::Identity, false, false, false, true, fals
+  6.1%   250     9.15 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)
+  4.5%   180     6.70 nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+  4.2%     9     6.26 nvjet_sm120_tst_mma_64x16x64_9_32x8x64_tmaAB_alignCD4_bz_TNNN
+  3.7%   360     5.57 _silu_mul_quant_fp8_packed_kernel
+  2.9%   480     4.30 kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_tensorptr_0
+  2.5%  1406     3.70 void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, 
+  2.3%   240     3.49 nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+  2.3%   726     3.44 nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+  2.2%   210     3.29 fused_recurrent_gated_delta_rule_packed_decode_kernel
+  2.0%   527     2.92 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_splitK_TNNN
