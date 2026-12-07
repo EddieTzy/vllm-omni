@@ -1,0 +1,66 @@
+--- a/vllm/tokenizers/detokenizer_utils.py
++++ b/vllm/tokenizers/detokenizer_utils.py
+@@ -4,6 +4,8 @@
+ from __future__ import annotations
+ 
+ import json
++
++from tokenizers import Tokenizer
+ 
+ from vllm.tokenizers import TokenizerLike
+ 
+@@ -91,6 +93,21 @@
+     )
+ 
+ 
++def _space_marker_config(backend) -> dict:
++    # Native tokenizers serialize each pipeline component separately. The
++    # marker does not depend on the vocabulary, merges, or added tokens.
++    if isinstance(backend, Tokenizer):
++        try:
++            return {
++                name: json.loads(component.__getstate__())
++                for name in ("pre_tokenizer", "normalizer", "decoder")
++                if (component := getattr(backend, name)) is not None
++            }
++        except (AttributeError, TypeError, ValueError):
++            pass
++    return json.loads(backend.to_str())
++
++
+ def get_leading_space_marker(tokenizer: TokenizerLike) -> str | None:
+     """Read the space marker from the tokenizer's config.
+ 
+@@ -114,7 +131,7 @@
+     else:
+         result = None
+         try:
+-            config = json.loads(backend.to_str())
++            config = _space_marker_config(backend)
+         except Exception:
+             pass
+         else:
+--- a/tests/detokenizer/test_leading_space_tokens.py
++++ b/tests/detokenizer/test_leading_space_tokens.py
+@@ -23,6 +23,21 @@
+ NORMALIZER_MARKER = ["microsoft/Phi-3-mini-4k-instruct", "HuggingFaceH4/zephyr-7b-beta"]
+ # Newer ones keep it in a Metaspace pre_tokenizer.
+ PRE_TOKENIZER_MARKER = ["NousResearch/Llama-2-7b-chat-hf"]
++
++
++def test_marker_detection_skips_full_tokenizer_serialization(monkeypatch):
++    backend = Tokenizer(models.BPE(vocab={"a": 0}, merges=[]))
++    backend.normalizer = normalizers.Prepend("▁")
++    backend.decoder = decoders.Sequence(
++        [decoders.Replace("▁", " "), decoders.Strip(" ", 1, 0)]
++    )
++    tokenizer = TokenizersBackend(tokenizer_object=backend)
++
++    def unexpected_serialization(self, *args, **kwargs):
++        pytest.fail("marker detection serialized the complete tokenizer")
++
++    monkeypatch.setattr(Tokenizer, "to_str", unexpected_serialization)
++    assert get_leading_space_marker(tokenizer) == "▁"
+ 
+ 
+ @pytest.mark.parametrize("model", NORMALIZER_MARKER + PRE_TOKENIZER_MARKER)

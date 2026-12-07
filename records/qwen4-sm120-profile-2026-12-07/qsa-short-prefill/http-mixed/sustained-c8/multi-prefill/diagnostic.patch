@@ -1,0 +1,12 @@
+--- a/layer.py
++++ b/layer.py
+@@ -340,6 +340,9 @@
+                     offsets - num_decode_tokens if num_decode_tokens else offsets
+                 )
+                 metadata.dense_max_k = max_k
++        if num_prefill_tokens:
++            with open('/work/shapes.tsv','a') as f:
++                print(num_prefills, num_decodes, num_prefill_tokens, cm.max_seq_len, metadata.dense_q_offsets is not None, file=f)
+         if self.is_nvfp4 and cm.num_actual_tokens:
+             is_prefill = cm.max_query_len > self.max_decode_query_len
+             # On SM100, CAKE tcgen05 beats PrimTS (+ tail-zeroing) for small-bs

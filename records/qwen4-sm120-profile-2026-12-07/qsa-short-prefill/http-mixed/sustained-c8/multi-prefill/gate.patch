@@ -1,0 +1,11 @@
+--- a/clean.py
++++ b/clean.py
+@@ -320,7 +320,7 @@
+         )
+         if (
+             self.dense_budget
+-            and cm.num_reqs > 1
++            and num_prefills >= 2
+             and num_prefill_tokens >= 512
+             and cm.max_query_len > 1
+             and cm.causal is True

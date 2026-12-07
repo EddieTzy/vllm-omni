@@ -1,0 +1,112 @@
+--- a/vllm/models/qwen4_exp/nvidia/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa.py
+@@ -12,7 +12,6 @@
+ from torch import nn
+ from transformers import Qwen4ExpTextConfig
+ 
+-import vllm.envs as envs
+ from vllm import _custom_ops as ops
+ from vllm.compilation.breakable_cudagraph import eager_break_during_capture
+ from vllm.config import VllmConfig, get_current_vllm_config_or_none
+@@ -1017,7 +1016,7 @@
+             # sparse_attn_indexer does): the prefill logits budget or the
+             # worst-case decode logits [decode tokens, compressed columns],
+             # plus the top-k workspace.
+-            logits_bytes = envs.VLLM_SPARSE_INDEXER_MAX_LOGITS_MB * 1024 * 1024
++            logits_bytes = self.indexer.prefill_logits_bytes
+             cfg = get_current_vllm_config_or_none()
+             if cfg is not None:
+                 spec = cfg.speculative_config
+--- a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -22,6 +22,7 @@
+     QSARawKeyCache,
+     canonical_qsa_rope_positions,
+ )
++from .ops.qsa_indexer import qsa_prefill_workspace_bytes
+ from .ops.qsa_prepare import qsa_prepare
+ 
+ if TYPE_CHECKING:
+@@ -118,6 +119,11 @@
+         self.index_head_dim = int(config.indexer_head_dim)
+         self.token_topk = int(config.indexer_budget)
+         self.compress_ratio = int(config.indexer_compress_ratio)
++        self.prefill_logits_bytes = qsa_prefill_workspace_bytes(
++            vllm_config.scheduler_config.max_num_batched_tokens,
++            vllm_config.model_config.max_model_len,
++            self.compress_ratio,
++        )
+         from .ops.qsa_indexer import (
+             QSA_TOPK_BACKENDS,
+             init_gvr2,
+@@ -444,6 +450,7 @@
+                 block_indices[prefill_slice],
+                 compressed_metadata.max_seq_len,
+                 self.topk_backend,
++                max_logits_bytes=self.prefill_logits_bytes,
+             )
+         return out, main_outputs
+ 
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -690,6 +690,15 @@
+     )
+ 
+ 
++def qsa_prefill_workspace_bytes(max_tokens: int, max_seq_len: int, ratio: int) -> int:
++    """Fixed per-engine cap for the largest schedulable prefill logits matrix."""
++    budget = envs.VLLM_SPARSE_INDEXER_MAX_LOGITS_MB * 1024 * 1024
++    if max_seq_len <= 0:
++        return budget
++    columns = round_up(triton.cdiv(max_seq_len, ratio), 64)
++    return min(budget, max_tokens * columns * 4)
++
++
+ def qsa_select_paged_prefill(
+     q: torch.Tensor,
+     k_cache: torch.Tensor,
+@@ -702,6 +711,8 @@
+     block_indices: torch.Tensor,
+     max_seq_len: int,
+     topk_backend: str = "auto",
++    *,
++    max_logits_bytes: int | None = None,
+ ) -> None:
+     """Score and select compressed prefill blocks in bounded chunks.
+ 
+@@ -731,7 +742,8 @@
+ 
+     # chunk the inputs to keep temp logits below VLLM_SPARSE_INDEXER_MAX_LOGITS_MB
+     # always allocate the worst case to avoid memory fragmentation.
+-    max_logits_bytes = envs.VLLM_SPARSE_INDEXER_MAX_LOGITS_MB * 1024 * 1024
++    if max_logits_bytes is None:
++        max_logits_bytes = envs.VLLM_SPARSE_INDEXER_MAX_LOGITS_MB * 1024 * 1024
+     rows_per_chunk = max(1, max_logits_bytes // (logits_width * 4))
+ 
+     budget_bytes = max(max_logits_bytes, page_table.shape[1] * k_cache.shape[1] * 4)
+--- a/tests/models/qwen4_exp/test_qsa_reference.py
++++ b/tests/models/qwen4_exp/test_qsa_reference.py
+@@ -222,6 +222,23 @@
+     assert layouts[0] == layouts[1]
+ 
+ 
++@pytest.mark.parametrize(
++    ("tokens", "length", "ratio", "limit_mb", "expected_bytes"),
++    [
++        (16384, 4096, 4, 512, 64 * 1024**2),
++        (512, 257, 4, 512, 512 * 128 * 4),
++        (8192, 262144, 4, 512, 512 * 1024**2),
++        (16384, 4096, 4, 2, 2 * 1024**2),
++        (16384, -1, 4, 512, 512 * 1024**2),
++    ],
++)
++def test_qsa_prefill_workspace_cap(
++    monkeypatch, tokens, length, ratio, limit_mb, expected_bytes
++):
++    monkeypatch.setattr(qsa_indexer_ops.envs, "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB", limit_mb)
++    assert qsa_indexer_ops.qsa_prefill_workspace_bytes(tokens, length, ratio) == expected_bytes
++
++
+ def test_qsa_mtp_index_share_updates_cache_but_skips_selection(
+     monkeypatch: pytest.MonkeyPatch,
+ ) -> None:
