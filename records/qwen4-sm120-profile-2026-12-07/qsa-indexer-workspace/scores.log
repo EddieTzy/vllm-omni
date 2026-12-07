@@ -1,0 +1,20 @@
+row_set_diff 0 stock_repeat_diff 0 both_optimal True True
+torch.bfloat16 257 67108864 537919488 68157440 True True
+row_set_diff 0 stock_repeat_diff 0 both_optimal True True
+torch.bfloat16 257 1048576 537919488 2097152 True True
+row_set_diff 0 stock_repeat_diff 0 both_optimal True True
+torch.bfloat16 257 4 537919488 1049088 True True
+row_set_diff 0 stock_repeat_diff 0 both_optimal True True
+torch.bfloat16 2048 67108864 537919488 68157440 True True
+row_set_diff 0 stock_repeat_diff 0 both_optimal True True
+torch.bfloat16 2048 1048576 537919488 2097152 True True
+row_set_diff 35 stock_repeat_diff 36 both_optimal True True
+torch.bfloat16 2305 67108864 537919488 68157440 False False
+row_set_diff 49 stock_repeat_diff 36 both_optimal True True
+torch.bfloat16 2305 1048576 537919488 2097152 False False
+row_set_diff 46 stock_repeat_diff 41 both_optimal True True
+torch.float8_e4m3fn 2305 67108864 537919488 68157440 False False
+row_set_diff 58 stock_repeat_diff 41 both_optimal True True
+torch.float8_e4m3fn 2305 1048576 537919488 2097152 False False
+USDT:2026-12-07 06:23:20 1:1 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-07 06:23:20 1:1 SyncActivityProfilerHandler.cpp:46] profiler_stop

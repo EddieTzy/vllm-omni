@@ -1,0 +1,20 @@
+marker stream 7 counts {7: 33, 29: 8, 572: 25, 573: 25}
+mixed 8 step wall ms 1208.717 union kernels ms 632.297 kernel sum ms 640.688 top shapes [(('1', '1998', '7', '7'), 1), (('1', '1708', '7', '7'), 1), (('1', '1873', '6', '6'), 1), (('1', '2121', '6', '6'), 1), (('1', '1866', '6', '6'), 1), (('1', '3014', '7', '7'), 1)]
+  17.00%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, de
+  14.25%  _qsa_sparse_paged_gqa_splitk_kernel
+  9.59%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, dee
+  6.09%  nvjet_sm120_tst_mma_160x128x64_2_80x32x64_tmaAB_alignCD4_bz_TNNN
+  4.81%  _hc_combine_norm_kernel
+  4.30%  nvjet_sm120_tst_mma_144x192x64_2_144x24x64_tmaAB_alignCD4_bz_TNNN
+  3.95%  void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8::Params)
+  3.28%  _silu_mul_quant_fp8_packed_kernel
+decode 25 step wall ms 284.304 union kernels ms 251.977 kernel sum ms 308.396 top shapes [(('0', '0', '8', '8'), 16), (('0', '0', '7', '7'), 8), (('0', '0', '6', '6'), 1)]
+  23.29%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 1024u, 2048u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, de
+  10.63%  void deep_gemm::sm120_fp8_fp4_gemm_1d1d_impl<0u, 2048u, 512u, 128u, 128u, 256u, 128u, 128u, 64u, 64u, 64u, 128u, 4u, 128u, 256u, 188u, (deep_gemm::GemmType)1, false, cutlass::bfloat16_t, dee
+  10.51%  void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)
+  9.06%  nvjet_sm120_tst_mma_128x16x64_5_32x16x64_tmaAB_alignCD4_bz_TNNN
+  5.62%  kernel_cutlass_kernel_vllmmodelsqwen4_expnvidiaopscute_dsl_hc_down_silu_mmaHcDownSiluMma_object_at__tensorptrbf16_gmem_align16_o_i64_div81_tensorptrbf16_gmem_align16_o_i64_div81_tensorptr_0
+  4.65%  nvjet_sm120_tst_mma_128x16x128_2_32x16x128_tmaAB_alignCD4_splitK_TNNN
+  4.51%  nvjet_sm120_tst_mma_64x8x64_10_16x8x64_tmaAB_alignCD4_bz_TNNN
+  3.98%  fused_recurrent_gated_delta_rule_packed_decode_kernel
+all kernel events 53101 attributed 51605

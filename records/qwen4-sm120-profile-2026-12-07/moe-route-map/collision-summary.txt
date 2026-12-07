@@ -1,0 +1,15 @@
+ 0 stock          95.23 us  +0.00% exact=True
+ 0 inline-2       94.52 us  -0.75% exact=True
+ 0 inline-4       91.53 us  -3.88% exact=True
+ 0 inline-8       88.73 us  -6.82% exact=True
+ 0 shared-map-8   88.51 us  -7.05% exact=True
+ 7 stock         122.13 us  +0.00% exact=True
+ 7 inline-2      122.48 us  +0.29% exact=True
+ 7 inline-4      122.45 us  +0.27% exact=True
+ 7 inline-8      122.58 us  +0.37% exact=True
+ 7 shared-map-8  121.77 us  -0.30% exact=True
+15 stock         119.37 us  +0.00% exact=True
+15 inline-2      120.20 us  +0.69% exact=True
+15 inline-4      120.06 us  +0.58% exact=True
+15 inline-8      120.79 us  +1.19% exact=True
+15 shared-map-8  120.86 us  +1.24% exact=True

@@ -1,0 +1,4 @@
+(EngineCore pid=120) INFO 12-07 06:11:17 [model_runner.py:462] Model loading took 36.53 GiB memory and 335.631385 seconds
+(EngineCore pid=120) INFO 12-07 06:11:39 [gpu_worker.py:862] Available KV cache memory: 3.23 GiB
+(EngineCore pid=120) INFO 12-07 06:12:07 [gpu_worker.py:1233] Free memory on device (94.21/94.97 GiB) on startup. Desired GPU memory utilization is (0.45, 42.74 GiB). Actual usage is 37.81 GiB for consumed memory (weights + non-torch), 1.69 GiB for peak activation, and 0.14 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=3165003367` (2.95 GiB) to fit into requested memory, or `--kv-cache-memory=58432518144` (54.42 GiB) to fully utilize gpu memory. Current kv cache memory in use is 3.23 GiB.
+(EngineCore pid=120) INFO 12-07 06:12:28 [kv_cache_utils.py:1218] GPU KV cache size: 49,607 tokens, Maximum concurrency for 4,096 tokens per request: 12.11x

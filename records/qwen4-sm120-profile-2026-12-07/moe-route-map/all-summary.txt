@@ -1,0 +1,6 @@
+ 0:   88.51 ->   78.11 us/layer, -11.75%, exact=True
+ 1:   91.74 ->   85.06 us/layer, -7.28%, exact=True
+ 4:   98.12 ->   94.64 us/layer, -3.54%, exact=True
+ 7:  106.59 ->  105.08 us/layer, -1.42%, exact=True
+11:  107.53 ->  105.39 us/layer, -1.98%, exact=True
+15:  107.79 ->  106.01 us/layer, -1.65%, exact=True

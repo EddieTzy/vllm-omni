@@ -1,0 +1,7 @@
+# Qwen4-35B-A3B-FP8 online trace on RTX PRO 6000
+
+Eight closed-loop HTTP clients replace a request when it finishes. Seeded synthetic input lengths range from 256 to 3,072 tokens and requested output lengths from 16 to 64. Requests use distinct random token IDs, greedy sampling and disabled prefix caching. TP1, default MoE backend, BF16 main KV, max-model-len 4,096, max-num-seqs 8, max-num-batched-tokens 16,384, GPU budget 0.85. The engine profiler started after 24 requests completed. The client waited 1.5 seconds before requesting stop. Both endpoints returned HTTP 200. Timing under the profiler includes its overhead.
+
+The rank-0 Perfetto trace contains 33 main-stream forward annotations. Of 25 decode-only steps, 16 had all eight rows, eight had seven and one had six. Across those 25 steps, the two DeepGEMM routed expert projections account for 33.92% of summed kernel durations. Across the eight mixed steps, they account for 26.59%, and QSA sparse paged GQA split-K accounts for 14.25%. A given HTTP concurrency therefore covered several scheduler shapes. Percentages use per-step kernel durations summed across streams. Overlap is separately reported by taking the union of kernel intervals. The trace and its request timings are diagnostic samples.
+
+Run trace_report.py on the compressed rank-0 trace to reproduce the breakdown. capture.py and run.sh reproduce the serving workload with the same model weights and runtime image mounted at the paths in the script.

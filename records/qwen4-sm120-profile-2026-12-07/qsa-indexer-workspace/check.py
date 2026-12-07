@@ -5,7 +5,7 @@ torch.manual_seed(2237)
 for length, dtype in ((257, torch.bfloat16), (2048, torch.bfloat16), (2305, torch.bfloat16), (2305, torch.float8_e4m3fn)):
     n = length
     pages=(length+255)//256
-    q=torch.randn(n,16,128,device='cuda',dtype=torch.bfloat16).to(dtype)
+    q=torch.randn(n,4,128,device='cuda',dtype=torch.bfloat16).to(dtype)
     cache=torch.randn(pages,64,1,128,device='cuda',dtype=torch.bfloat16).to(dtype)
     table=torch.randperm(pages,device='cuda',dtype=torch.int32)[None,:]
     offsets=torch.tensor([0,n],device='cuda',dtype=torch.int32)

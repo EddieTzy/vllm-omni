@@ -1,0 +1,10 @@
+torch.bfloat16 257 67108864 537919488 68157440 True True
+torch.bfloat16 257 1048576 537919488 2097152 True True
+torch.bfloat16 257 4 537919488 1049088 True True
+torch.bfloat16 2048 67108864 537919488 68157440 True True
+torch.bfloat16 2048 1048576 537919488 2097152 True True
+Traceback (most recent call last):
+  File "/work/check.py", line 28, in <module>
+    assert same_set
+           ^^^^^^^^
+AssertionError

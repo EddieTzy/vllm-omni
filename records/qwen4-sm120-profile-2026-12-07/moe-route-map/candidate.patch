@@ -1,0 +1,86 @@
+--- fused_moe.py
++++ fused_moe.py
+@@ -330,6 +330,20 @@
+ 
+ 
+ @triton.jit
++def _experiment_build_rows(ids, metadata):
++    slot = tl.program_id(0)
++    positions = tl.arange(0, 64)
++    same = tl.load(ids + positions) == tl.load(ids + slot)
++    matches = tl.min(tl.reshape(tl.where(same, positions, 64), (8, 8)), 1)
++    active = tl.min(matches, 0) == slot
++    tl.store(metadata + slot * 9, active.to(tl.int32))
++    tl.store(metadata + slot * 9 + 1 + tl.arange(0, 8), matches)
++
++
++EXPERIMENT_ROWS = 0
++
++
++@triton.jit
+ def fused_moe_kernel(
+     # Pointers to matrices
+     a_ptr,
+@@ -371,6 +385,7 @@
+     group_n: tl.constexpr,
+     group_k: tl.constexpr,
+     naive_block_assignment: tl.constexpr,
++    COLLISION_ROWS: tl.constexpr,
+     # Meta-parameters
+     BLOCK_SIZE_M: tl.constexpr,
+     BLOCK_SIZE_N: tl.constexpr,
+@@ -441,12 +456,32 @@
+     # `a_ptrs` is a block of [BLOCK_SIZE_M, BLOCK_SIZE_K] pointers
+     # `b_ptrs` is a block of [BLOCK_SIZE_K, BLOCK_SIZE_N] pointers
+     offs = tl.arange(0, BLOCK_SIZE_M).to(tl.int64)
+-    num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
+-    if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
+-        return
++    if COLLISION_ROWS == -8:
++        if tl.load(num_tokens_post_padded_ptr + pid_m * 9) == 0:
++            return
++    else:
++        num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
++        if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
++            return
+     if not naive_block_assignment:
+         offs_token_id = pid_m * BLOCK_SIZE_M + offs
+         offs_token = tl.load(sorted_token_ids_ptr + offs_token_id)
++    elif COLLISION_ROWS == -8:
++        offs_token = tl.load(num_tokens_post_padded_ptr + pid_m * 9 + 1 + offs,
++                             mask=offs < 8, other=num_valid_tokens)
++    elif COLLISION_ROWS:
++        # Each group contains K=8 distinct routes per input token. Each
++        # expert's first assigned slot owns all matching rows in this group.
++        block_start = pid_m // (COLLISION_ROWS * 8) * (COLLISION_ROWS * 8)
++        idx = block_start + tl.arange(0, COLLISION_ROWS * 8)
++        owner_expert = tl.load(expert_ids_ptr + pid_m)
++        same = tl.load(expert_ids_ptr + idx) == owner_expert
++        slots = tl.reshape(tl.where(same, idx, num_valid_tokens), (COLLISION_ROWS, 8))
++        matches = tl.min(slots, 1)
++        if tl.min(matches, 0) != pid_m:
++            return
++        picked = tl.gather(matches, (offs % COLLISION_ROWS).to(tl.int32), 0)
++        offs_token = tl.where(offs < COLLISION_ROWS, picked, num_valid_tokens)
+     else:
+         offs_token = tl.where(
+             offs == 0,
+@@ -1070,6 +1105,7 @@
+         per_channel_quant=per_channel_quant,
+         per_out_ch_quant=per_out_ch_quant,
+         naive_block_assignment=(sorted_token_ids is None),
++        COLLISION_ROWS=EXPERIMENT_ROWS if sorted_token_ids is None and num_tokens == 64 else 0,
+         HAS_BIAS=HAS_BIAS,
+         BLOCK_SIZE_K=BLOCK_SIZE_K,
+         SWAP_AB=SWAP_AB,
+@@ -1796,6 +1832,10 @@
+         )
+     )
+ 
++    if naive_block_assignment and EXPERIMENT_ROWS == -8 and num_tokens == 8 and top_k_num == 8:
++        metadata = torch.empty((64, 9), device=topk_ids.device, dtype=torch.int32)
++        _experiment_build_rows[(64,)](topk_ids, metadata, num_warps=1)
++        return None, topk_ids.view(-1), metadata
+     if naive_block_assignment:
+         return (
+             None,
