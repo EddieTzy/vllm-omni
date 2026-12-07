@@ -1,0 +1,182 @@
+{
+  "a1": {
+    "http_ms": {
+      "single": {
+        "mean": 113.53711830006432,
+        "p50": 109.99345649997849,
+        "p95": 124.97799790012323
+      },
+      "burst": {
+        "mean": 503.96629561244595,
+        "p50": 540.9715114999472,
+        "p95": 574.6648481999273
+      },
+      "staggered": {
+        "mean": 292.96418034998055,
+        "p50": 287.29040799998984,
+        "p95": 383.5188012499657
+      }
+    },
+    "correct": 252,
+    "subjects": {
+      "computer_security": 71,
+      "professional_law": 53,
+      "abstract_algebra": 55,
+      "high_school_biology": 73
+    },
+    "within_budget": 320,
+    "length_range": [
+      335,
+      2000
+    ]
+  },
+  "b1": {
+    "http_ms": {
+      "single": {
+        "mean": 110.92522509998162,
+        "p50": 110.57359350024853,
+        "p95": 114.57961554997382
+      },
+      "burst": {
+        "mean": 525.7090375625353,
+        "p50": 569.3206205003207,
+        "p95": 595.1696870497926
+      },
+      "staggered": {
+        "mean": 278.47151413746474,
+        "p50": 275.60479699991447,
+        "p95": 345.3076591001718
+      }
+    },
+    "correct": 247,
+    "subjects": {
+      "computer_security": 69,
+      "professional_law": 53,
+      "abstract_algebra": 53,
+      "high_school_biology": 72
+    },
+    "within_budget": 320,
+    "length_range": [
+      335,
+      2000
+    ]
+  },
+  "b2": {
+    "http_ms": {
+      "single": {
+        "mean": 120.67622150002535,
+        "p50": 117.72389249995285,
+        "p95": 136.05842004997157
+      },
+      "burst": {
+        "mean": 527.3715801374863,
+        "p50": 567.7063940001972,
+        "p95": 600.0100244998066
+      },
+      "staggered": {
+        "mean": 303.68326243753927,
+        "p50": 303.28551000002335,
+        "p95": 384.83531205013145
+      }
+    },
+    "correct": 243,
+    "subjects": {
+      "computer_security": 69,
+      "professional_law": 50,
+      "abstract_algebra": 52,
+      "high_school_biology": 72
+    },
+    "within_budget": 320,
+    "length_range": [
+      335,
+      2000
+    ]
+  },
+  "a2": {
+    "http_ms": {
+      "single": {
+        "mean": 140.82898349997777,
+        "p50": 145.0834599997961,
+        "p95": 156.47851935011658
+      },
+      "burst": {
+        "mean": 561.8014915875165,
+        "p50": 590.8917710000878,
+        "p95": 617.856323400224
+      },
+      "staggered": {
+        "mean": 322.65096441251444,
+        "p50": 317.68865849994654,
+        "p95": 401.1405642502268
+      }
+    },
+    "correct": 253,
+    "subjects": {
+      "computer_security": 69,
+      "professional_law": 55,
+      "abstract_algebra": 56,
+      "high_school_biology": 73
+    },
+    "within_budget": 320,
+    "length_range": [
+      335,
+      2000
+    ]
+  },
+  "a1-b1": {
+    "all": {
+      "n": 320,
+      "changed": 17,
+      "gains": 5,
+      "losses": 10
+    },
+    "eligible_by_length": {
+      "n": 320,
+      "changed": 17,
+      "gains": 5,
+      "losses": 10
+    }
+  },
+  "a2-b2": {
+    "all": {
+      "n": 320,
+      "changed": 19,
+      "gains": 4,
+      "losses": 14
+    },
+    "eligible_by_length": {
+      "n": 320,
+      "changed": 19,
+      "gains": 4,
+      "losses": 14
+    }
+  },
+  "a1-a2": {
+    "all": {
+      "n": 320,
+      "changed": 14,
+      "gains": 7,
+      "losses": 6
+    },
+    "eligible_by_length": {
+      "n": 320,
+      "changed": 14,
+      "gains": 7,
+      "losses": 6
+    }
+  },
+  "b1-b2": {
+    "all": {
+      "n": 320,
+      "changed": 12,
+      "gains": 2,
+      "losses": 6
+    },
+    "eligible_by_length": {
+      "n": 320,
+      "changed": 12,
+      "gains": 2,
+      "losses": 6
+    }
+  }
+}

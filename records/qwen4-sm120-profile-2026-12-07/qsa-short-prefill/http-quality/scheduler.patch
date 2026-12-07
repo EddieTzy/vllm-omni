@@ -1,0 +1,18 @@
+--- a/qwen4-qsa-candidate.py
++++ b/qwen4-qsa-candidate.py
+@@ -1110,8 +1110,13 @@
+             self.index_group.cache(0).finish_kv_update()
+         assert query is not None and output_gate is not None
+         cu = getattr(main_metadata, "dense_short_cu", None)
+-        if (cu is not None and self.index_group is None and self.kv_cache.dtype == torch.bfloat16
+-                and query.dtype == torch.bfloat16 and main_metadata.dense_short_max_k <= self.indexer.token_topk):
++        dense_eligible = (cu is not None and self.index_group is None and self.kv_cache.dtype == torch.bfloat16
++                and query.dtype == torch.bfloat16 and main_metadata.dense_short_max_k <= self.indexer.token_topk)
++        if self.layer_name == "language_model.model.layers.3.self_attn.attn" and main_metadata.max_query_len > 1:
++            import json, time
++            with open("/work/scheduler.jsonl","a") as f:
++                print(json.dumps(dict(clock=time.monotonic(), qtokens=num_tokens, ndecode=main_metadata.num_decodes, decode_tokens=main_metadata.num_decode_tokens, maxq=main_metadata.max_query_len, dense=bool(dense_eligible))),file=f)
++        if dense_eligible:
+             from vllm.vllm_flash_attn import flash_attn_varlen_func
+             keys, values = self.kv_cache.transpose(1, 2).split(self.impl.head_size, dim=-1)
+             dense = flash_attn_varlen_func(
