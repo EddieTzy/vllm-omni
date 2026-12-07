@@ -1,0 +1,29 @@
+--- a/model_runner.py
++++ b/model_runner.py
+@@ -2225,6 +2225,26 @@
+                     # Eager (NONE): call the raw model directly.
+                     model_output = self.model(**model_inputs)
+ 
++        if not dummy_run and num_reqs == num_toks == 16 and getattr(self, "_arena_seen", 0) < 24:
++            from vllm.model_executor.layers.fused_moe.experts import deep_gemm_moe as probe
++            import json
++            buf = getattr(probe, "_arena_route_buffers", {})
++            if len(buf) != 40:
++                raise RuntimeError(f"expected 40 expert layers; got {len(buf)}")
++            if not hasattr(self, "_arena_layers"):
++                import re
++                self._arena_layers = {p.data_ptr(): int(hit[1]) for name,p in self.model.named_parameters() if (hit := re.search(r"layers\.(\d+)\.",name)) and p.data_ptr() in buf}
++                if len(self._arena_layers) != 40:
++                    raise RuntimeError("could not resolve all expert layers")
++            torch.cuda.synchronize()
++            rows=[]
++            for ptr, (ids, events, align, capacity) in buf.items():
++                a,b,c,d = events
++                rows.append(dict(layer=self._arena_layers[ptr],ids=ids.tolist(),align=align,capacity=capacity,fc1_us=1000*a.elapsed_time(b),fc2_us=1000*c.elapsed_time(d)))
++            with open("/work/routes.jsonl","a") as f:
++                print(json.dumps(rows),file=f)
++            self._arena_seen=getattr(self,"_arena_seen",0)+1
++
+         self.kv_connector.finish_forward()
+ 
+         if self.is_last_pp_rank:

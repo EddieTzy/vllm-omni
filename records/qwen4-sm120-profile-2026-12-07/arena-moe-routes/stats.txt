@@ -1,0 +1,12 @@
+route geometry: active experts p0/10/50/90/100 [12. 41. 74. 85. 98.] alignment [128] reserved rows [16384] rounded rows median 9472.0 median useful fraction 0.013513513513513514
+singleton share of expert assignments 0.33548177083333336
+fc1_us median 164.19200599193573 corr(active,time) 0.9838440813352576 within-step demeaned corr 0.9196770232028343
+quartile mean experts, median us 45.3 118.99
+quartile mean experts, median us 70.4 162.0
+quartile mean experts, median us 76.9 170.0
+quartile mean experts, median us 85.0 184.32
+fc2_us median 63.74400109052658 corr(active,time) 0.9850074314291685 within-step demeaned corr 0.946915036228805
+quartile mean experts, median us 45.3 49.28
+quartile mean experts, median us 70.4 63.49
+quartile mean experts, median us 76.9 65.63
+quartile mean experts, median us 85.0 73.86

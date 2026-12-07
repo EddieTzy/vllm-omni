@@ -1,0 +1,47 @@
+--- a/deep_gemm_moe.py
++++ b/deep_gemm_moe.py
+@@ -440,6 +440,15 @@
+         # under cudagraph replay.
+         with mk_alignment_scope(align_used):
+             mm1_out = _resize_cache(workspace2, (M_sum, N))
++            record = None
++            if topk_ids.shape == (16, 8):
++                buffers = globals().setdefault("_arena_route_buffers", {})
++                key = w1.data_ptr()
++                if key not in buffers:
++                    buffers[key] = (torch.empty_like(topk_ids), [torch.cuda.Event(enable_timing=True, external=True) for _ in range(4)], align_used, M_sum)
++                record = buffers[key]
++                record[0].copy_(topk_ids)
++                record[1][0].record()
+             m_grouped_fp8_gemm_nt_contiguous(
+                 (a1q, a1q_scale),
+                 (w1, self.w1_scale),
+@@ -448,6 +457,9 @@
+                 **gemm_kwargs,
+             )
+ 
++            if record:
++                record[1][1].record()
++
+             activation_out_dim = self.adjust_N_for_activation(N, activation)
+             quant_out = _resize_cache(
+                 workspace13.view(dtype=torch.float8_e4m3fn), (M_sum, activation_out_dim)
+@@ -461,6 +473,8 @@
+             )
+ 
+             mm2_out = _resize_cache(workspace2, (M_sum, K))
++            if record:
++                record[1][2].record()
+             m_grouped_fp8_gemm_nt_contiguous(
+                 (a2q, a2q_scale),
+                 (w2, self.w2_scale),
+@@ -469,6 +483,9 @@
+                 **gemm_kwargs,
+             )
+ 
++            if record:
++                record[1][3].record()
++
+         if self._uses_post_gemm2_hook(topk_ids.size(0)):
+             if apply_router_weight_on_input:
+                 raise NotImplementedError(
