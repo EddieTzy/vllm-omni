@@ -1,0 +1,28 @@
+{
+  "original": {
+    "fixed_c8": 320,
+    "recorded_eligible": 320,
+    "identical_scores_both_repeats": 320,
+    "stock_correct": 249,
+    "candidate_correct": 243,
+    "stock_repeat_correct": 249,
+    "candidate_repeat_correct": 243,
+    "losses": 10,
+    "gains": 4,
+    "changed": 14,
+    "mcnemar_exact_two_sided": 0.1795654296875
+  },
+  "holdout": {
+    "fixed_c8": 16,
+    "recorded_eligible": 16,
+    "identical_scores_both_repeats": 240,
+    "stock_correct": 263,
+    "candidate_correct": 263,
+    "stock_repeat_correct": 264,
+    "candidate_repeat_correct": 264,
+    "losses": 1,
+    "gains": 1,
+    "changed": 2,
+    "mcnemar_exact_two_sided": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "identical_scores_both_repeats": 240,
+  "stock_correct": 186,
+  "candidate_correct": 190,
+  "stock_repeat_correct": 186,
+  "candidate_repeat_correct": 190,
+  "losses": 3,
+  "gains": 7,
+  "changed": 14,
+  "mcnemar_exact_two_sided": 0.34375,
+  "eligible_fixed_c8": 240
+}
