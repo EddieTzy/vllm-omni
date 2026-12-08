@@ -1,0 +1,2 @@
+dit-eager.json.gz 1231 GPU first-to-last ms 346.63 kernel interval union ms 331.04 coverage % 95.5
+dit-graph.json.gz 1231 GPU first-to-last ms 345.22 kernel interval union ms 344.43 coverage % 99.77

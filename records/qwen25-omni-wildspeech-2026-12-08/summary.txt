@@ -1,0 +1,19 @@
+total_ms median 39068.31 38480.39 summed reduction% -0.62 bootstrap 95% -3.53 1.52 faster 8
+wav_ms median 10626.31 10903.6 summed reduction% -0.39 bootstrap 95% -1.29 0.03 faster 4
+342 38.68 122 [151645] 42229 42766 -1.3 True True
+64 19.24 82 [151645] 19040 18866 0.9 True True
+1097 40.88 152 [151645] 44861 44505 0.8 True True
+747 47.54 145 [151645] 58238 60200 -3.4 True True
+648 32.2 122 [151645] 35908 34194 4.8 True True
+240 41.14 122 [151645] 42795 48320 -12.9 True True
+917 28.9 111 [151645] 29466 29378 0.3 True True
+479 53.12 166 [151645] 61473 61372 0.2 True True
+1061 28.96 104 [151645] 27786 27646 0.5 True True
+1080 19.48 85 [151645] 18799 17894 4.8 True True
+541 69.1 201 [151645] 94416 92850 1.7 True True
+896 24.96 96 [151645] 23656 23778 -0.5 True True
+peak GiB 34.48324155807495 34.50375318527222
+graph False output seconds 444.2 elapsed seconds 498.66 RTF 1.12261 audio s/s 0.89078
+graph True output seconds 444.2 elapsed seconds 501.77 RTF 1.1296 audio s/s 0.88527
+duration range 19.24 69.1
+input duration range 1.7 12.672

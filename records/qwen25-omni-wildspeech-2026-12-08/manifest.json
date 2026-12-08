@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1046,
+    "path": "audio-1046.wav",
+    "task": "InformationInquiry",
+    "prompt": "What is the meaning of the song \"Ostlandlied\"?"
+  },
+  {
+    "id": 342,
+    "path": "audio-342.wav",
+    "task": "OpinionExchange",
+    "prompt": "Prediction of shares market"
+  },
+  {
+    "id": 64,
+    "path": "audio-64.wav",
+    "task": "prosodical",
+    "prompt": "Please tell me the meaning of the following sentence: [W]would you mind /p [hhh]anding me that book?"
+  },
+  {
+    "id": 1097,
+    "path": "audio-1097.wav",
+    "task": "InformationInquiry",
+    "prompt": "What is the difference between derivative and a partial derivative"
+  },
+  {
+    "id": 747,
+    "path": "audio-747.wav",
+    "task": "InformationInquiry",
+    "prompt": "list the types of addresses used on networks and why they are used"
+  },
+  {
+    "id": 648,
+    "path": "audio-648.wav",
+    "task": "InformationInquiry",
+    "prompt": "In Pennsylvania do outdoor stairs need a railing on both sides to be code complaint?"
+  },
+  {
+    "id": 240,
+    "path": "audio-240.wav",
+    "task": "InformationInquiry",
+    "prompt": "Could you tell me about computer immersion cooling?"
+  },
+  {
+    "id": 917,
+    "path": "audio-917.wav",
+    "task": "RequestForSolution",
+    "prompt": "please give me some tips to avoid the negative health effects of breathing poor quality air"
+  },
+  {
+    "id": 479,
+    "path": "audio-479.wav",
+    "task": "TextCreation",
+    "prompt": "Write a post with web design tips on instagram. You can choose any theme you like."
+  },
+  {
+    "id": 1061,
+    "path": "audio-1061.wav",
+    "task": "InformationInquiry",
+    "prompt": "which car models have historically had issues where the accelerator hangs and accelerate outside of the drivers control?"
+  },
+  {
+    "id": 1080,
+    "path": "audio-1080.wav",
+    "task": "TextCreation",
+    "prompt": "create the text for an intro for star wars like the original movies had where the text went up, the intro needs to be about the return of hanyolo"
+  },
+  {
+    "id": 541,
+    "path": "audio-541.wav",
+    "task": "InformationInquiry",
+    "prompt": "What is a «Geographic thinking». Why it is necessity in 21 century?"
+  },
+  {
+    "id": 896,
+    "path": "audio-896.wav",
+    "task": "RequestForSolution",
+    "prompt": "what voice should a skeleton named cadaver in a quick paced video game have?"
+  }
+]
