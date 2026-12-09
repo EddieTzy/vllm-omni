@@ -1,0 +1,20 @@
+Complete pairs: 12
+342 38.68 36.54 29.24 12.85 5.37 True True
+64 19.24 17.76 16.97 3.73 2.04 True True
+1097 40.88 41.42 34.32 12.95 5.73 True True
+747 47.54 57.16 41.16 21.88 7.45 True True
+648 32.2 30.99 26.64 8.97 4.26 True True
+240 41.14 44.22 32.35 16.68 5.96 True True
+917 28.9 27.69 23.9 7.11 3.35 True True
+479 53.12 57.1 44.24 21.02 8.7 True True
+1061 28.96 25.26 22.78 5.37 3.32 True True
+1080 19.48 17.5 15.83 3.77 2.05 True True
+541 69.1 88.67 59.72 43.67 13.36 True True
+896 24.96 21.49 18.9 4.37 2.84 True True
+thinker sum s 22.233 23.425 reduction % -5.36
+talker sum s 280.519 277.508 reduction % 1.07
+wav sum s 162.353 64.423 reduction % 60.32
+total sum s 465.779 366.056 reduction % 21.41
+95% paired request bootstrap 15.25 25.99
+compact False audio seconds 444.2 RTF 1.0486 audio s/s 0.9537 peak GiB 34.48
+compact True audio seconds 444.2 RTF 0.8241 audio s/s 1.2135 peak GiB 22.63

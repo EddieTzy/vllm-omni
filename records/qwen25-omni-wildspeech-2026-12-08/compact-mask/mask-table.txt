@@ -1,0 +1,6 @@
+compact False mean latency s 38.81 median s 33.76 fraction by stage {'thinker': 0.0477, 'talker': 0.6023, 'wav': 0.3486}
+compact True mean latency s 30.5 median s 27.94 fraction by stage {'thinker': 0.064, 'talker': 0.7581, 'wav': 0.176}
+total_ms improved 12 range 4.41 32.65 median 15.58
+wav_ms improved 12 range 35.04 69.4 median 54.34
+peak_gib improved 12 range 2.36 34.37 median 8.61
+equal output lengths 12

@@ -1,0 +1,2 @@
+diffmask-compact.json.gz 1231 span ms 137.57 {'other': 56.16, 'comparisons and AND': 4.44, 'SDPA where': 1.21, 'SDPA pad': 1.14, 'attention kernel': 73.69}
+diffmask-eager.json.gz 1231 span ms 346.96 {'other': 56.25, 'comparisons and AND': 74.81, 'SDPA where': 38.04, 'SDPA pad': 86.2, 'attention kernel': 75.83}

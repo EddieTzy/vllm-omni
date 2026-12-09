@@ -1,4 +1,5 @@
 # Request-stage and DiT block mask diagnostic
+The completed 12-request comparison, stage breakdown and traces are in [results.md](results.md). Earlier recovery notes below describe intermediate runs.
 
 The stock mask expands a shared positional difference tensor to batch and attention heads, then compares and intersects the materialized masks independently at each layer. The proposed diagnostic retains the first batch/head slice before comparisons and relies on SDPA broadcasting. This does not change the layer-specific backward/forward window. Source: Qwen2_5OmniToken2WavDiTModel._create_block_diff and DiTDecoderLayer.forward in the Transformers Qwen2.5-Omni model.
 
