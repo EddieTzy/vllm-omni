@@ -1,0 +1,7 @@
+# Request-stage and DiT block mask diagnostic
+
+The stock mask expands a shared positional difference tensor to batch and attention heads, then compares and intersects the materialized masks independently at each layer. The proposed diagnostic retains the first batch/head slice before comparisons and relies on SDPA broadcasting. This does not change the layer-specific backward/forward window. Source: Qwen2_5OmniToken2WavDiTModel._create_block_diff and DiTDecoderLayer.forward in the Transformers Qwen2.5-Omni model.
+
+The prior eager DiT trace has GPU kernel duration attributed through CPU launch correlation: 59.05 ms copy and 27.14 ms fill under SDPA constant padding, 38.02 ms where under SDPA, and 75.85 ms FP32 attention. One invocation only. 72 CPU mask-value oracle cases pass for the four left/right window choices. GPU audio parity, backend behavior and latency need measurement.
+
+stage_mask.py uses the parent directory's default.py and mounted /study directory, measures the same warmup and first three randomly selected requests with alternating eager/compact order, and synchronizes at stage boundaries. profile_mask.py uses the parent profile_decode.py and default.py for an independent trace. stage_summary.py reads completed rows from mask-stage.jsonl. The benchmark SSH connection to the RTX PRO 6000 closed after model load, before results were retrieved. Check the existing remote directory ~/omni-pr-eval/omni-real for mask-stage.jsonl, mask-stage2.log and diffmask-*.json.gz before retrying. No verified new GPU timings are available in this record.
