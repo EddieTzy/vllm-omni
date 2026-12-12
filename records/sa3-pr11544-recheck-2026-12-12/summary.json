@@ -1,0 +1,86 @@
+{
+  "complete": true,
+  "measured_requests": 16,
+  "results": [
+    {
+      "seconds": 6,
+      "steps": 50,
+      "pairs": [
+        {
+          "pair": 0,
+          "base_s": 3.055859679999969,
+          "head_s": 2.115072607000002,
+          "identical_wav": true
+        },
+        {
+          "pair": 1,
+          "base_s": 2.4133137760000523,
+          "head_s": 2.739999877999992,
+          "identical_wav": true
+        },
+        {
+          "pair": 2,
+          "base_s": 2.9637723229999438,
+          "head_s": 2.2697157459999744,
+          "identical_wav": true
+        },
+        {
+          "pair": 3,
+          "base_s": 2.424460968999938,
+          "head_s": 2.139755494000042,
+          "identical_wav": true
+        }
+      ],
+      "mean_base_s": 2.7143516869999758,
+      "mean_head_s": 2.3161359312500025,
+      "reduction_percent": 14.670750207394804,
+      "rtf_base": 0.4523919478333293,
+      "rtf_head": 0.38602265520833373,
+      "paired_bootstrap_95_percentile_percent": [
+        -2.8029180235944544,
+        27.15853143822088
+      ],
+      "bootstrap_method": "Exhaustive resampling of pairs, ratio of mean times; percentile interval"
+    },
+    {
+      "seconds": 30,
+      "steps": 100,
+      "pairs": [
+        {
+          "pair": 0,
+          "base_s": 5.04625213700001,
+          "head_s": 4.371821167000007,
+          "identical_wav": true
+        },
+        {
+          "pair": 1,
+          "base_s": 4.929799334999984,
+          "head_s": 4.830655658000012,
+          "identical_wav": true
+        },
+        {
+          "pair": 2,
+          "base_s": 5.417364890000044,
+          "head_s": 4.2066505080000525,
+          "identical_wav": true
+        },
+        {
+          "pair": 3,
+          "base_s": 4.589659598000026,
+          "head_s": 4.206876228000056,
+          "identical_wav": true
+        }
+      ],
+      "mean_base_s": 4.995768990000016,
+      "mean_head_s": 4.404000890250032,
+      "reduction_percent": 11.845385583971577,
+      "rtf_base": 0.16652563300000053,
+      "rtf_head": 0.14680002967500105,
+      "paired_bootstrap_95_percentile_percent": [
+        4.8995722048056365,
+        19.26386073059287
+      ],
+      "bootstrap_method": "Exhaustive resampling of pairs, ratio of mean times; percentile interval"
+    }
+  ]
+}

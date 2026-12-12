@@ -1,0 +1,8 @@
+W1212 07:14:09.595000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 07:14:09.595000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 07:14:09.596000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
+python -m pytest: error: unrecognized arguments: --dist=loadgroup
+  inifile: /study/head/pyproject.toml
+  rootdir: /study/head
+

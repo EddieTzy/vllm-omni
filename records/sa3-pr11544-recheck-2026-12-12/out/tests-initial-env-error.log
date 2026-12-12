@@ -1,0 +1,8 @@
+{'torch': '2.14.0+cu130', 'cuda': '13.0', 'vllm': '0.34.0'}
+W1212 07:13:22.335000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1212 07:13:22.336000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1212 07:13:22.336000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Error while loading plugin "tests.helpers.fixtures.runtime".
+tests/helpers/fixtures/runtime.py:20: in <module>
+    import pytest_asyncio
+E   ModuleNotFoundError: No module named 'pytest_asyncio'

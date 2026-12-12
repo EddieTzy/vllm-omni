@@ -1,0 +1,4 @@
+{"arm": "head", "pair": 1, "seconds": 6, "steps": 50, "wall_seconds": 12.040154614999949, "sha256": "39cff3c7027d29e69a074e93ba12c730287c728c2180739022f70475c04db7cf", "bytes": 1058444, "shape": [2, 44100, 264600], "measured": false}
+{"arm": "head", "pair": 1, "seconds": 30, "steps": 100, "wall_seconds": 4.705870899999979, "sha256": "a186170cf399a6387695736f578f827e0a499f452639385c756181d33e15a00e", "bytes": 5292044, "shape": [2, 44100, 1323000], "measured": false}
+{"arm": "head", "pair": 1, "seconds": 6, "steps": 50, "wall_seconds": 2.739999877999992, "sha256": "39cff3c7027d29e69a074e93ba12c730287c728c2180739022f70475c04db7cf", "bytes": 1058444, "shape": [2, 44100, 264600], "measured": true}
+{"arm": "head", "pair": 1, "seconds": 30, "steps": 100, "wall_seconds": 4.830655658000012, "sha256": "a186170cf399a6387695736f578f827e0a499f452639385c756181d33e15a00e", "bytes": 5292044, "shape": [2, 44100, 1323000], "measured": true}

@@ -1,0 +1,81 @@
+{
+  "pr": "https://github.com/vllm-project/vllm-omni/pull/11544",
+  "base": "f0e6d4ec7ba43449a6686a968c82c1603fd5eb3c",
+  "head": "31539e63593dce33b2e88d58a64a07b1b20cd107",
+  "model": "stabilityai/stable-audio-3-medium-base",
+  "model_revision": "c397d9a6912dc8b1f71a80e7b9673f4d307e7f8c",
+  "image_id": "sha256:92d176064ef20733f6025d4b9910b52516cce0434127e237a61102d50dd99bf3",
+  "image_tag_at_test": "vllm/vllm-omni:nightly",
+  "dtype": "BF16 DiT, pipeline defaults otherwise",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition 97887 MiB",
+  "scope": "HTTP request through complete WAV received by same-host client",
+  "order": [
+    [
+      0,
+      "base"
+    ],
+    [
+      0,
+      "head"
+    ],
+    [
+      1,
+      "head"
+    ],
+    [
+      1,
+      "base"
+    ],
+    [
+      2,
+      "base"
+    ],
+    [
+      2,
+      "head"
+    ],
+    [
+      3,
+      "head"
+    ],
+    [
+      3,
+      "base"
+    ]
+  ],
+  "warmup": "One full request per measured duration/step shape, per independent service start",
+  "seed": "42 + pair",
+  "guidance_scale": 7.0,
+  "server_flags": [
+    "--omni",
+    "--model-class-name",
+    "StableAudio3Pipeline",
+    "--enforce-eager",
+    "--trust-remote-code",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18785"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "HF_HUB_OFFLINE": "1",
+    "PYTHONPATH": "/study/base or /study/head"
+  },
+  "source": "Full git archive of each exact commit; no code patch and no internal switch",
+  "transformer_sha256": {
+    "base": "ee8c494dc3c17d5a12ed2d53690bc8bc9b8a507af005b20a3af9f09147677a8f",
+    "head": "a5020b26197f7e6adb601a7cc36c33883b28383bb711c4f0eac9906a6785e1d1"
+  },
+  "image_digest": "vllm/vllm-omni@sha256:25178295e3f73d060492cbfdba365f36d335a4b1023c5b17e3bddf921ffdcaa4",
+  "driver_version": "580.196.07",
+  "runtime": {
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "vllm": "0.34.0"
+  },
+  "validation": {
+    "tests": "12 passed, 50 warnings in 2.82s",
+    "measured_wav_pairs_equal": 8
+  }
+}
