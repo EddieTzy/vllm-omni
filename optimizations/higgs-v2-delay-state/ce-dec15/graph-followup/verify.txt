@@ -1,0 +1,6 @@
+E 274 Counter({('True', 'True'): 274})
+G 355 Counter({('True', 'True'): 355})
+G2 311 Counter({('True', 'True'): 311})
+E2 364 Counter({('True', 'True'): 364})
+steps 1304 scheduled rows 26293 timed requests 4096
+distinct PCM hashes per seed {'0': 1, '1': 1, '33': 1, '62': 1}

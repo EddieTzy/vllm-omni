@@ -1,0 +1,11 @@
+reorder True old guard calls 0
+compact True old guard calls 0
+EOS False old guard calls 0
+delay False old guard calls 0
+text False old guard calls 0
+prefill_one_token False old guard calls 0
+resume_missing_previous False old guard calls 0
+resume_prefill False old guard calls 0
+no_output False old guard calls 0
+copy_pending True old guard calls 1
+request_reuse_no_history False old guard calls 0

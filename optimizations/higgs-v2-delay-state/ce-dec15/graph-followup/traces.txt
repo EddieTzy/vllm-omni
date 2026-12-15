@@ -1,0 +1,32 @@
+E-ordinary.json.gz
+guard_gpu 20 mean us 424.129 median 437.368
+Counter({'cudaStreamIsCapturing': 20, 'cudaMemcpyAsync': 20, 'cudaStreamSynchronize': 20})
+graph launches 20
+E-reuse.json.gz
+guard_cpu 20 mean us 76.146 median 72.388
+Counter({'cudaEventQuery': 20})
+graph launches 20
+E2-ordinary.json.gz
+guard_gpu 20 mean us 503.105 median 455.144
+Counter({'cudaStreamIsCapturing': 20, 'cudaMemcpyAsync': 20, 'cudaStreamSynchronize': 20})
+graph launches 20
+E2-reuse.json.gz
+guard_cpu 20 mean us 123.26 median 92.652
+Counter({'cudaEventQuery': 20})
+graph launches 20
+G-ordinary.json.gz
+guard_gpu 20 mean us 470.687 median 333.847
+Counter({'cudaStreamIsCapturing': 20, 'cudaMemcpyAsync': 20, 'cudaStreamSynchronize': 20})
+graph launches 20
+G-reuse.json.gz
+guard_cpu 20 mean us 140.284 median 119.327
+Counter({'cudaEventQuery': 20})
+graph launches 20
+G2-ordinary.json.gz
+guard_gpu 20 mean us 450.289 median 476.422
+Counter({'cudaStreamIsCapturing': 20, 'cudaMemcpyAsync': 20, 'cudaStreamSynchronize': 20})
+graph launches 20
+G2-reuse.json.gz
+guard_cpu 20 mean us 92.161 median 89.814
+Counter({'cudaEventQuery': 20})
+graph launches 20
