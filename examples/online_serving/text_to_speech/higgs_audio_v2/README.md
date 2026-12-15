@@ -32,6 +32,32 @@ The script also exports `VLLM_USE_DEEP_GEMM=0` / `VLLM_MOE_USE_DEEP_GEMM=0` so t
 
 The deploy YAML ships with `async_chunk: false` and `codec_streaming: true`, i.e. Stage 0 finishes its codec frames before Stage 1 starts decoding, and Stage 1 streams WAV/PCM bytes to the client chunk-by-chunk.
 
+## Optional CUDA graphs for audio decode
+
+For single-GPU plain TTS, copy `vllm_omni/deploy/higgs_audio_v2.yaml` and
+merge these settings into Stage 0. Keep Stage 1 unchanged.
+
+```yaml
+enforce_eager: false
+async_scheduling: false
+compilation_config:
+  mode: 0
+  cudagraph_mode: FULL_DECODE_ONLY
+  cudagraph_capture_sizes: [1, 2, 3, 4]
+  cudagraph_num_of_warmups: 1
+```
+
+Pass the copy to `vllm serve` with `--omni --deploy-config <path>`.
+The four sizes cover the default four request slots. When raising
+`max_num_seqs`, include the largest intended batch size. More sizes can
+reduce padding at the cost of graph memory and startup time.
+
+The Talker stages the latest audio frame in current request order before
+replaying its backbone. Prefill, mixed batches and requests without audio
+history use eager routing. Sampling and codec decoding stay outside the graph.
+The graph uses a fixed attention length bound, so sampled audio may differ
+from eager execution even with the same seed.
+
 ## Driving the server
 
 Plain TTS:

@@ -363,3 +363,23 @@ def test_higgs_audio_v2_stream_token_config_round_trip():
     assert (restored.audio_stream_bos_id, restored.audio_stream_eos_id) == (1024, 1025)
     boundary = HiggsAudioV2Config(codebook_size=8, audio_stream_bos_id=0, audio_stream_eos_id=7)
     assert (boundary.audio_stream_bos_id, boundary.audio_stream_eos_id) == (0, 7)
+
+
+def test_audio_decode_feedback_tracks_live_request_order_and_padding(mocker):
+    state = object.__new__(HiggsAudioV2ModelState)
+    state.audio_buffer = torch.full((4, 2), -1.0)
+    state.model = mocker.Mock()
+    state.model.embed_audio_codes.side_effect = lambda codes: codes.T.float()
+    state.model._audio_state = {
+        "a": {"audio_out_ids": torch.tensor([[2, 3], [4, 5]])},
+        "b": {"audio_out_ids": torch.tensor([[7], [9]])},
+    }
+    batch = mocker.Mock(req_ids=["b", "a"], num_reqs=2, num_tokens_after_padding=4, has_prefill=False)
+    assert state.can_replay_decode(batch)
+    state.stage_decode_feedback(batch)
+    assert state.audio_buffer.tolist() == [[7, 9], [3, 5], [0, 0], [0, 0]]
+    batch.has_prefill = True
+    assert not state.can_replay_decode(batch)
+    batch.has_prefill = False
+    del state.model._audio_state["b"]
+    assert not state.can_replay_decode(batch)
