@@ -1,0 +1,65 @@
+requests 1920
+pcm32
+B boot rates 27.026 25.925
+audio_s=26.4755 rps=6.2802 RTF=1.0503 mean_s=4.3861 p95_s=6.3127 duration=4.2156 first_ms=1353.3574 first95_ms=1534.5887 gap95_ms=176.5128 stall100_pct=10.9375
+E boot rates 41.896 43.167
+audio_s=42.5311 rps=10.0245 RTF=0.6823 mean_s=2.8580 p95_s=4.2586 duration=4.2428 first_ms=939.9118 first95_ms=1121.2339 gap95_ms=0.0000 stall100_pct=0.0000
+X boot rates 45.888 49.615
+audio_s=47.7516 rps=11.1458 RTF=0.6124 mean_s=2.6030 p95_s=3.9568 duration=4.2837 first_ms=862.6341 first95_ms=1098.4956 gap95_ms=0.0000 stall100_pct=0.0000
+B->E audio_s=+60.64% rps=+59.62% RTF=-35.04% mean_s=-34.84% p95_s=-32.54% duration=+0.64% first_ms=-30.55% first95_ms=-26.94% gap95_ms=-100.00%
+E->X audio_s=+12.27% rps=+11.19% RTF=-10.25% mean_s=-8.92% p95_s=-7.09% duration=+0.96% first_ms=-8.22% first95_ms=-2.03%
+B->X audio_s=+80.36% rps=+77.48% RTF=-41.70% mean_s=-40.65% p95_s=-37.32% duration=+1.62% first_ms=-36.26% first95_ms=-28.42% gap95_ms=-100.00%
+wav32
+B boot rates 21.569 29.258
+audio_s=25.4132 rps=5.8897 RTF=1.0232 mean_s=4.3734 p95_s=6.4430 duration=4.3227
+E boot rates 45.155 46.165
+audio_s=45.6601 rps=10.6567 RTF=0.6499 mean_s=2.7525 p95_s=4.0997 duration=4.2855
+X boot rates 48.802 55.622
+audio_s=52.2121 rps=12.2188 RTF=0.5490 mean_s=2.3143 p95_s=3.3788 duration=4.2711
+B->E audio_s=+79.67% rps=+80.94% RTF=-36.48% mean_s=-37.06% p95_s=-36.37% duration=-0.86%
+E->X audio_s=+14.35% rps=+14.66% RTF=-15.53% mean_s=-15.92% p95_s=-17.59% duration=-0.34%
+B->X audio_s=+105.45% rps=+107.46% RTF=-46.35% mean_s=-47.08% p95_s=-47.56% duration=-1.19%
+pcm1
+B boot rates 1.262 1.527
+audio_s=1.3943 rps=0.3387 RTF=0.7322 mean_s=2.9684 p95_s=4.2931 duration=4.1106 first_ms=913.4546 first95_ms=1114.1117 gap95_ms=0.0000 stall100_pct=0.0000
+E boot rates 3.574 3.514
+audio_s=3.5443 rps=0.8628 RTF=0.2841 mean_s=1.1591 p95_s=1.6914 duration=4.1094 first_ms=374.4484 first95_ms=412.2599 gap95_ms=0.0000 stall100_pct=0.0000
+X boot rates 3.497 4.025
+audio_s=3.7610 rps=0.8709 RTF=0.2697 mean_s=1.1479 p95_s=1.6314 duration=4.3156 first_ms=355.0556 first95_ms=378.6905 gap95_ms=0.0000 stall100_pct=0.0000
+B->E audio_s=+154.20% rps=+154.77% RTF=-61.20% mean_s=-60.95% p95_s=-60.60% duration=-0.03% first_ms=-59.01% first95_ms=-63.00%
+E->X audio_s=+6.11% rps=+0.93% RTF=-5.06% mean_s=-0.97% p95_s=-3.55% duration=+5.02% first_ms=-5.18% first95_ms=-8.14%
+B->X audio_s=+169.74% rps=+157.15% RTF=-63.16% mean_s=-61.33% p95_s=-62.00% duration=+4.99% first_ms=-61.13% first95_ms=-66.01%
+wav1
+B boot rates 1.331 1.381
+audio_s=1.3563 rps=0.3286 RTF=0.7443 mean_s=3.0455 p95_s=4.7376 duration=4.1338
+E boot rates 3.554 3.454
+audio_s=3.5041 rps=0.8136 RTF=0.2876 mean_s=1.2317 p95_s=1.7850 duration=4.3150
+X boot rates 3.385 3.623
+audio_s=3.5044 rps=0.8150 RTF=0.2881 mean_s=1.2271 p95_s=1.8331 duration=4.2988
+B->E audio_s=+158.36% rps=+147.59% RTF=-61.36% mean_s=-59.56% p95_s=-62.32% duration=+4.38%
+E->X audio_s=+0.01% rps=+0.18% RTF=+0.15% mean_s=-0.38% p95_s=+2.69% duration=-0.38%
+B->X audio_s=+158.39% rps=+148.03% RTF=-61.30% mean_s=-59.71% p95_s=-61.31% duration=+3.99%
+pcm32 en B/E/X edits 7 15 13 denom 1400 pct 0.5 1.071 0.929
+delta pp prompt bootstrap 95% -0.069 1.291
+delta pp prompt bootstrap 95% -0.854 0.593
+pcm32 zh B/E/X edits 79 89 92 denom 2352 pct 3.359 3.784 3.912
+delta pp prompt bootstrap 95% -0.355 1.189
+delta pp prompt bootstrap 95% -1.08 1.417
+wav32 en B/E/X edits 43 10 16 denom 1400 pct 3.071 0.714 1.143
+delta pp prompt bootstrap 95% -6.436 0.07
+delta pp prompt bootstrap 95% -0.302 1.19
+wav32 zh B/E/X edits 95 82 87 denom 2352 pct 4.039 3.486 3.699
+delta pp prompt bootstrap 95% -1.386 0.331
+delta pp prompt bootstrap 95% -0.836 1.391
+pcm1 en B/E/X edits 1 4 4 denom 350 pct 0.286 1.143 1.143
+delta pp prompt bootstrap 95% 0.0 1.869
+delta pp prompt bootstrap 95% -1.479 1.671
+pcm1 zh B/E/X edits 36 16 24 denom 588 pct 6.122 2.721 4.082
+delta pp prompt bootstrap 95% -5.776 -1.228
+delta pp prompt bootstrap 95% -0.988 3.521
+wav1 en B/E/X edits 7 2 4 denom 350 pct 2.0 0.571 1.143
+delta pp prompt bootstrap 95% -4.615 0.0
+delta pp prompt bootstrap 95% -0.528 1.802
+wav1 zh B/E/X edits 24 11 14 denom 588 pct 4.082 1.871 2.381
+delta pp prompt bootstrap 95% -4.262 -0.499
+delta pp prompt bootstrap 95% -0.888 1.983

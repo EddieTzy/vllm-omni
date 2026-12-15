@@ -1,0 +1,3 @@
+(StageEngineCoreProc_stage0_replica0 pid=102) INFO 12-15 10:34:22 [utils.py:415]   attention |    28 | TRITON_ATTN              | layers.[0-27].self_attn.attn
+Capturing CUDA graphs (FULL): 100%|██████████| 32/32 [00:01<00:00, 20.78it/s]
+(StageEngineCoreProc_stage0_replica0 pid=102) INFO 12-15 10:34:29 [model_runner.py:1247] Graph capturing finished in 2 secs, took 0.12 GiB

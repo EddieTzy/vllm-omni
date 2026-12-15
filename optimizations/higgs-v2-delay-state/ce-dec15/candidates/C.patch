@@ -1,0 +1,150 @@
+diff --git a/tests/model_executor/models/higgs_audio_v2/test_nucleus.py b/tests/model_executor/models/higgs_audio_v2/test_nucleus.py
+new file mode 100644
+index 000000000..c9f63421d
+--- /dev/null
++++ b/tests/model_executor/models/higgs_audio_v2/test_nucleus.py
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import pytest
++import torch
++from vllm.platforms import current_platform
++
++from tests.helpers.mark import hardware_marks
++from vllm_omni.model_executor.models.higgs_audio_v2.higgs_audio_v2_talker import (
++    HiggsAudioV2TalkerForConditionalGeneration,
++)
++from vllm_omni.model_executor.models.higgs_audio_v2.nucleus import apply_nucleus_mask_
++
++pytestmark = [
++    pytest.mark.core_model,
++    *hardware_marks(res={"cuda": ["L4", "H100", "B200"]}, num_cards=1),
++    pytest.mark.skipif(not current_platform.is_cuda(), reason="CUDA nucleus sampling"),
++]
++
++
++@pytest.mark.parametrize("width", [1, 33, 1026, 2048])
++def test_nucleus_boundary_and_ties(width):
++    logits = torch.zeros((5, width), device="cuda")
++    logits[0, :] = -torch.inf
++    logits[-1, 1:] = -torch.inf
++    sorted_logits, indices = logits.sort(dim=-1, descending=True)
++    cumulative = sorted_logits.softmax(-1).cumsum(-1)
++    exclude = torch.zeros_like(logits, dtype=torch.bool)
++    exclude[:, 1:] = cumulative[:, :-1] > 0.5
++    expected = logits.masked_fill(torch.zeros_like(exclude).scatter_(1, indices, exclude), -torch.inf)
++    apply_nucleus_mask_(logits, cumulative, indices, 0.5)
++    torch.testing.assert_close(logits, expected, atol=0, rtol=0)
++
++
++@pytest.mark.parametrize("top_k", [None, 50])
++@pytest.mark.parametrize("invalid", [False, True])
++@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
++def test_audio_nucleus_preserves_draws_and_inputs(top_k, invalid, dtype):
++    logits = torch.randn((32, 1026), device="cuda", dtype=dtype)
++    logits[0] = 0
++    if invalid:
++        logits[1] = -torch.inf
++        logits[2, 0] = torch.nan
++    original = logits.clone()
++    x = logits.float()
++    if top_k:
++        x = x.masked_fill(x < x.topk(top_k).values[:, -1:], -torch.inf)
++    ordered, indices = x.sort(dim=-1, descending=True)
++    mask = torch.zeros_like(x, dtype=torch.bool)
++    mask[:, 1:] = ordered.softmax(-1).cumsum(-1)[:, :-1] > 0.95
++    probs = x.masked_fill(torch.zeros_like(mask).scatter_(1, indices, mask), -torch.inf).softmax(-1)
++    valid = probs.sum(-1) > 0
++    expected = logits.float().argmax(-1)
++    with torch.random.fork_rng(devices=[logits.device]):
++        expected[valid] = torch.multinomial(probs[valid], 1).squeeze(-1)
++        next_draw = torch.rand(32, device=logits.device)
++    actual = HiggsAudioV2TalkerForConditionalGeneration._sample_audio_codes_upstream(logits, 1.0, top_k, 0.95)
++    torch.testing.assert_close(actual, expected)
++    torch.testing.assert_close(torch.rand(32, device=logits.device), next_draw, atol=0, rtol=0)
++    torch.testing.assert_close(logits, original, atol=0, rtol=0, equal_nan=True)
+diff --git a/vllm_omni/model_executor/models/higgs_audio_v2/higgs_audio_v2_talker.py b/vllm_omni/model_executor/models/higgs_audio_v2/higgs_audio_v2_talker.py
+index 64fbe812b..acfa367f8 100644
+--- a/vllm_omni/model_executor/models/higgs_audio_v2/higgs_audio_v2_talker.py
++++ b/vllm_omni/model_executor/models/higgs_audio_v2/higgs_audio_v2_talker.py
+@@ -1796,20 +1796,43 @@ class HiggsAudioV2TalkerForConditionalGeneration(nn.Module):
+         if top_p is not None and 0.0 < top_p < 1.0:
+             sorted_logits, sorted_idx = x.sort(dim=-1, descending=True)
+             cumprobs = sorted_logits.softmax(dim=-1).cumsum(dim=-1)
+-            sorted_mask = cumprobs > top_p
+-            # Shift right by one so we always keep at least the top-1 token.
+-            sorted_mask[..., 1:] = sorted_mask[..., :-1].clone()
+-            sorted_mask[..., 0] = False
+-            # Scatter back to original index space and apply.
+-            mask = torch.zeros_like(x, dtype=torch.bool)
+-            mask.scatter_(-1, sorted_idx, sorted_mask)
+-            x = x.masked_fill(mask, float("-inf"))
++            if (
++                x.is_cuda
++                and HAS_TRITON
++                and current_platform.is_cuda()
++                and x.ndim == 2
++                and x.numel()
++                and x.shape[1] <= 4096
++                and x.is_contiguous()
++                and sorted_idx.is_contiguous()
++                and cumprobs.is_contiguous()
++            ):
++                from .nucleus import apply_nucleus_mask_
++
++                # float() may alias a float32 input without temperature or
++                # top-k filtering. Preserve it for callers and invalid rows.
++                if x is logits:
++                    x = x.clone()
++                apply_nucleus_mask_(x, cumprobs, sorted_idx, top_p)
++            else:
++                sorted_mask = cumprobs > top_p
++                # Shift right by one so we always keep at least the top-1 token.
++                sorted_mask[..., 1:] = sorted_mask[..., :-1].clone()
++                sorted_mask[..., 0] = False
++                # Scatter back to original index space and apply.
++                mask = torch.zeros_like(x, dtype=torch.bool)
++                mask.scatter_(-1, sorted_idx, sorted_mask)
++                x = x.masked_fill(mask, float("-inf"))
+         if temperature is None or temperature <= 0.0:
+             return torch.argmax(x, dim=-1)
+         probs = x.softmax(dim=-1)
+         # Guard against any all-masked rows (shouldn't happen with the shift
+         # above) — fall back to argmax of original logits.
+         valid = probs.sum(dim=-1) > 0
++        # Avoid compacting and scattering every row on the common path.
++        # Keep the draw count and fallback for partially masked batches.
++        if x.is_cuda and x.shape[0] and valid.all():
++            return torch.multinomial(probs, num_samples=1).squeeze(-1)
+         sampled = torch.empty(x.shape[0], dtype=torch.long, device=x.device)
+         if valid.any():
+             sampled[valid] = torch.multinomial(probs[valid], num_samples=1).squeeze(-1)
+diff --git a/vllm_omni/model_executor/models/higgs_audio_v2/nucleus.py b/vllm_omni/model_executor/models/higgs_audio_v2/nucleus.py
+new file mode 100644
+index 000000000..9014bc7c6
+--- /dev/null
++++ b/vllm_omni/model_executor/models/higgs_audio_v2/nucleus.py
+@@ -0,0 +1,22 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Apply the shifted nucleus cutoff in the original codec vocabulary order."""
++
++import torch
++from vllm.triton_utils import tl, triton
++
++
++@triton.jit
++def _apply_cutoff(cumulative, indices, logits, threshold, width: tl.constexpr, block: tl.constexpr):
++    offset = tl.program_id(0) * width
++    rank = tl.arange(0, block)
++    # The token crossing the cutoff is retained. Rank zero is always kept.
++    previous = tl.load(cumulative + offset + rank - 1, (rank > 0) & (rank < width), other=0.0)
++    column = tl.load(indices + offset + rank, rank < width, other=0)
++    tl.store(logits + offset + column, -float("inf"), (rank < width) & (previous > threshold))
++
++
++def apply_nucleus_mask_(logits: torch.Tensor, cumulative: torch.Tensor, indices: torch.Tensor, top_p: float) -> None:
++    """Mask contiguous float32 scratch logits; indices are a permutation per row."""
++    rows, width = logits.shape
++    _apply_cutoff[(rows,)](cumulative, indices, logits, top_p, width, triton.next_power_of_2(width))
