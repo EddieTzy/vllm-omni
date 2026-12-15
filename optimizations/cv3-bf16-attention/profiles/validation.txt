@@ -1,0 +1,10 @@
+flow.decoder.estimator.autocast_fp16.onnx 3b2052fb9be6d857afe1e1fa63a24dd79d3ed5ba7f1fa557bd13200b0f1f8fe8
+attention_bf16.onnx 87061209c4e51a785e952cdee6bac7032b674ab341ea6759b1b669d313b4d5ac
+dynamic False bytes 664735889 sha256 604b72cad6458f392dd00f745b16b27b5e30e2b385802c7dd6a225abcb366675 value_info 13313
+BF16 casts 45 on blocks ['transformer_blocks.17', 'transformer_blocks.18', 'transformer_blocks.19', 'transformer_blocks.2', 'transformer_blocks.20', 'transformer_blocks.3', 'transformer_blocks.4', 'transformer_blocks.5', 'transformer_blocks.7']
+PASS: all nodes and initializers identical to the measured BF16 export
+dynamic True bytes 664735924 sha256 d040e7950ca02a89d0244c34d7a2a72d26a3282ff1aee1b90741be7115994cef value_info 13313
+BF16 casts 45 on blocks ['transformer_blocks.17', 'transformer_blocks.18', 'transformer_blocks.19', 'transformer_blocks.2', 'transformer_blocks.20', 'transformer_blocks.3', 'transformer_blocks.4', 'transformer_blocks.5', 'transformer_blocks.7']
+PASS: all nodes and initializers identical to the measured BF16 export
+SKIPPED [19] tests/model_executor/models/cosyvoice3/test_cosyvoice3_model_helpers.py:141: Retired V1 sampler/runner contract; native V2 and model-domain tests remain separate
+115 passed, 19 skipped, 2 warnings in 6.94s
