@@ -1,0 +1,2 @@
+{"tag": "base", "phase": "C1", "start": 26215.889599824, "stop_issuing": 26251.044926927, "end": 26251.044926927, "seconds": 35.155327102998854, "requests": 64}
+{"tag": "base", "phase": "C8", "start": 26256.119052841, "stop_issuing": 26295.745622722, "end": 26295.745622722, "seconds": 39.62656988099843, "requests": 128}

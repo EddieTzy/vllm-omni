@@ -1,0 +1,18 @@
+{
+  "source_revision": "937701818f20921be2e8cae7039d42709aaaaf28",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "memory_mib": 97887,
+  "torch": "2.14.0+cu132",
+  "cuda": "13.2",
+  "tensorrt": "10.16.1.11",
+  "image_id": "sha256:7774a09fa2ae385ba8b7b6154b169428c0b0789f472debacb96acdd59982b911",
+  "engine_sha256": {
+    "base": "fb2c9bb0cb84619f16276d14b17594853cdb49b1a3db1cdec411a2cc8c8888df",
+    "bf16": "c0b61989e4814ee15969f8ccb10ea7507a864170cd82abfecd05c718bb297ca9"
+  },
+  "instrumentation_sha256": {
+    "cv_time_model.py": "cc6a27fdb86942c1782053de3324d570640b8d271800f08da5036b6944713918",
+    "cv_time_proc.py": "f606ddc598324e86ce689222072e61ba049e4b3e55e43b74253a000d92d24494"
+  },
+  "instrumentation_overlays_mounted": false
+}

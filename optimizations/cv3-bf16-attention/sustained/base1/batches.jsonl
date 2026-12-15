@@ -1,0 +1,5 @@
+{"tag": "base1", "phase": "C1", "start": 19696.712129735, "stop_issuing": 19816.712129735, "end": 19817.106862588, "seconds": 120.39473285300119, "requests": 211}
+{"tag": "base1", "phase": "C2", "start": 19817.993890617, "stop_issuing": 19937.993890617, "end": 19938.178679721, "seconds": 120.18478910400154, "requests": 322}
+{"tag": "base1", "phase": "C4", "start": 19941.058665234, "stop_issuing": 20061.058665234, "end": 20061.53426784, "seconds": 120.47560260600221, "requests": 369}
+{"tag": "base1", "phase": "C8", "start": 20067.582128202, "stop_issuing": 20187.582128202, "end": 20188.978803504, "seconds": 121.3966753019995, "requests": 395}
+{"tag": "base1", "phase": "C16", "start": 20195.372123491, "stop_issuing": 20315.372123491, "end": 20317.727626102, "seconds": 122.3555026110007, "requests": 397}

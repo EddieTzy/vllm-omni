@@ -1,0 +1,2 @@
+{"tag": "native", "phase": "C1", "start": 25970.229182008, "stop_issuing": 26004.518973786, "end": 26004.518973786, "seconds": 34.2897917779992, "requests": 64}
+{"tag": "native", "phase": "C8", "start": 26008.701351037, "stop_issuing": 26043.086719688, "end": 26043.086719688, "seconds": 34.38536865099741, "requests": 128}

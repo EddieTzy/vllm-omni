@@ -1,0 +1,584 @@
+{
+  "dataset": "zhaochenyang20/seed-tts-eval",
+  "revision": "8f5e1aa2a35d42f42e940074c1983358b9491f89",
+  "selection": "random 32 per language, no length filtering",
+  "seed": 20261215,
+  "rows": [
+    {
+      "id": "en-common_voice_en_19635046-common_voice_en_19635047",
+      "language": "en",
+      "ref_text": "They are perhaps most known for \"The Quill\" and the later \"Professional Adventure Writer\".",
+      "input": "With his promotion to colonel, he was named director of personnel.",
+      "ref_file": "en-common_voice_en_19635046.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19635046.wav",
+      "ref_sha256": "f660ef816c995f7126c3880e51c78cda619cf91abe1bc221b4bdc7415012e23e"
+    },
+    {
+      "id": "en-common_voice_en_22461617-common_voice_en_22461638",
+      "language": "en",
+      "ref_text": "The butte's trail leads to a panoramic view from the historic fire lookout.",
+      "input": "Secondly, there is a difference between a major tone and a minor tone.",
+      "ref_file": "en-common_voice_en_22461617.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_22461617.wav",
+      "ref_sha256": "a7f36c3c0fd5540165c4701918fd1638be3304f550d8215ea36bf66a06d9c1ce"
+    },
+    {
+      "id": "en-common_voice_en_19686493-common_voice_en_19686494",
+      "language": "en",
+      "ref_text": "He is currently employed as a political consultant.",
+      "input": "Gordon Battelle, an Ohio native who sought to introduce a resolution for gradual emancipation.",
+      "ref_file": "en-common_voice_en_19686493.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19686493.wav",
+      "ref_sha256": "cdf61fa40a4af5f1167c3744a2ebe10143ee8cdb41fa1d2380a859132797d2c7"
+    },
+    {
+      "id": "zh-10003619-00000074",
+      "language": "zh",
+      "ref_text": "乘车系好安全带，将你安全带向爱。",
+      "input": "他们第一时间，就把六七楼的客人救下去了。",
+      "ref_file": "zh-10003619-00000002.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/10003619-00000002.wav",
+      "ref_sha256": "45863ccb5c21759cf3cf580b9b95e2f282f737554e21bfd41a947ed5a164e8fe"
+    },
+    {
+      "id": "zh-00005302-00000065",
+      "language": "zh",
+      "ref_text": "是的，你打电话给我时我正在洗澡。",
+      "input": "那些袖珍衣服挂在架子上，远远看上去就像一幅画了，可漂亮了。",
+      "ref_file": "zh-00005302-00000009.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005302-00000009.wav",
+      "ref_sha256": "6e9b04112ecbc1d0f1964305c496631fd16b385ed06d843de7605663d38eb0db"
+    },
+    {
+      "id": "en-common_voice_en_18852076-common_voice_en_18852085",
+      "language": "en",
+      "ref_text": "The classification of this gibbon has changed several times in the past few years.",
+      "input": "The \"Sacred Bridge\" program continues to tour internationally.",
+      "ref_file": "en-common_voice_en_18852076.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_18852076.wav",
+      "ref_sha256": "50a8754d0b3586d22ae52188bd3457da4b3f74a22a3a88dbd8c3f1acd7a3c71a"
+    },
+    {
+      "id": "en-common_voice_en_209233-common_voice_en_209237",
+      "language": "en",
+      "ref_text": "I'm afraid that if my dream is realized, I'll have no reason to go on living.",
+      "input": "Toward the end of the afternoon, they came upon a Coptic monastery.",
+      "ref_file": "en-common_voice_en_209233.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_209233.wav",
+      "ref_sha256": "71f59f7298c45b4df3ab5a3e0e6ae031880ebed317d17decd836a9e79cb819b3"
+    },
+    {
+      "id": "zh-00004748-00000033",
+      "language": "zh",
+      "ref_text": "孟二老爷当时这样劝说王家四老爷。",
+      "input": "相比较而言，象尾又短又细，是大象身体最薄弱的部位。",
+      "ref_file": "zh-00004748-00000115.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004748-00000115.wav",
+      "ref_sha256": "61bde47e3f8c7a4af3f183fabe40c96d5c3b508f47d97a31f2764ce389c7d01e"
+    },
+    {
+      "id": "zh-00005088-00000045",
+      "language": "zh",
+      "ref_text": "吉姆摇摇头，说，不行，汤姆少爷。",
+      "input": "由于生在水底传粉，以水为媒因而称水媒传粉。",
+      "ref_file": "zh-00005088-00000025.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005088-00000025.wav",
+      "ref_sha256": "21f7ae7141c28b5bd8c16761f5f9b7620e736241ea6d45c16d3d18cb143b48bd"
+    },
+    {
+      "id": "en-common_voice_en_22391641-common_voice_en_22391761",
+      "language": "en",
+      "ref_text": "Almost always, there are enough prizes donated that anyone who enters will get one.",
+      "input": "He has the ability to change his head by up to eight different types.",
+      "ref_file": "en-common_voice_en_22391641.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_22391641.wav",
+      "ref_sha256": "8f1b0c42fa34bad660aca7135b2ef9720eb1b5bdc32704fdaf873501718da723"
+    },
+    {
+      "id": "zh-10002995-00000038",
+      "language": "zh",
+      "ref_text": "请减速慢行，不要连续踩刹车。",
+      "input": "拼车将会是解决交通拥堵非常有效的方式。",
+      "ref_file": "zh-10002995-00000024.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/10002995-00000024.wav",
+      "ref_sha256": "63b9b90665678f0282bc2bfcd37bd2eb5854b639925fe60fe0529601eacb85d3"
+    },
+    {
+      "id": "en-common_voice_en_8805512-common_voice_en_8805513",
+      "language": "en",
+      "ref_text": "Plastic bags turned out to be a problem for the environment.",
+      "input": "A lantern lit up the trees.",
+      "ref_file": "en-common_voice_en_8805512.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_8805512.wav",
+      "ref_sha256": "840cad9c31abed4bf2200f848fa00536b915f7efe3fd74645767132846f56f15"
+    },
+    {
+      "id": "zh-00004979-00000116",
+      "language": "zh",
+      "ref_text": "超模真空上阵演绎运动风潮秀傲人身姿。",
+      "input": "看到了脸上一块淤青便询问阿姨，被告知是虫子咬的。",
+      "ref_file": "zh-00004979-00000067.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004979-00000067.wav",
+      "ref_sha256": "d5318db10341d72412a165b437ad7019d7f0d9fdace7d758666b87e2e6565c9a"
+    },
+    {
+      "id": "en-common_voice_en_18057869-common_voice_en_18057867",
+      "language": "en",
+      "ref_text": "Strong cryptography can prevent a man in the middle from reading a conversation.",
+      "input": "Wrapped in a scarf and blinded by the blizzard, the boy scrambled for the subway.",
+      "ref_file": "en-common_voice_en_18057869.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_18057869.wav",
+      "ref_sha256": "2f4231c005357f4037c57444a5085b5c5f1b9a6e9df987b6f5d10783fd311ff0"
+    },
+    {
+      "id": "zh-10003257-00000033",
+      "language": "zh",
+      "ref_text": "提升服务标准，持续为用户创造价值。",
+      "input": "目前中国互联网国际化还在开拓阶段。",
+      "ref_file": "zh-10003257-00000017.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/10003257-00000017.wav",
+      "ref_sha256": "71658b15247655cfac408880c2e401db8271afd82c9a966ef68a51571c89a85f"
+    },
+    {
+      "id": "en-common_voice_en_19695366-common_voice_en_19695364",
+      "language": "en",
+      "ref_text": "Each collar bears red bendlets from the arms of the Byrons.",
+      "input": "Comer's administration applied the increases in spending for education only of white students.",
+      "ref_file": "en-common_voice_en_19695366.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19695366.wav",
+      "ref_sha256": "fe89d8baf4e4f59499135002b8561fbbec8ac3f64b4aea9be5010675193c0bb7"
+    },
+    {
+      "id": "zh-00005219-00000058",
+      "language": "zh",
+      "ref_text": "看，这有两块开元通宝，是一种纪念开国的钱币。",
+      "input": "产妇分晚后的人体胎盘，成为倒卖胎盘者眼中的香饽饽。",
+      "ref_file": "zh-00005219-00000026.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005219-00000026.wav",
+      "ref_sha256": "caeb7bc48d346f4295a231b965eeb15cbba94120ff52d736008c66fcbc3540f6"
+    },
+    {
+      "id": "zh-00004899-00000055",
+      "language": "zh",
+      "ref_text": "也往往不过是可能影响，某些成分的吸收而已。",
+      "input": "最小的人叫米克，他很渴望能做敲钟人，可是他的力气又那么小。",
+      "ref_file": "zh-00004899-00000096.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004899-00000096.wav",
+      "ref_sha256": "72811b77cbc1fbcce130def502ecbaf0197151012a79bc9539a15865bafbd7bf"
+    },
+    {
+      "id": "en-common_voice_en_19449066-common_voice_en_19449076",
+      "language": "en",
+      "ref_text": "Mammals can only synthesize ten of the twenty standard amino acids.",
+      "input": "He received several awards from the Beard Liberation Front, including \"Beard of the Year\".",
+      "ref_file": "en-common_voice_en_19449066.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19449066.wav",
+      "ref_sha256": "3138a914ca126e1799fe83ad50439b2caa4076f1b0ec8b970997863338e75d40"
+    },
+    {
+      "id": "en-common_voice_en_28064064-common_voice_en_28064058",
+      "language": "en",
+      "ref_text": "The blueprints for the new airport and container port had already been drawn.",
+      "input": "And the phrase has retained its political power for six decades.",
+      "ref_file": "en-common_voice_en_28064064.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_28064064.wav",
+      "ref_sha256": "ea6bf8a4b72e07d7dc142bd2a00c0c414d8c51b2dcfb08bfccd679818cd5ce5a"
+    },
+    {
+      "id": "zh-00005075-00000077",
+      "language": "zh",
+      "ref_text": "台湾文武庙与中华贤母园，结为友好景区。",
+      "input": "两种属性相加后剩余点数，无法达到每项最小持两点。",
+      "ref_file": "zh-00005075-00000055.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005075-00000055.wav",
+      "ref_sha256": "855b7778ca02e48599977aeeddfd9fcf9670f02d0cd56046c5fc4bce074d1fec"
+    },
+    {
+      "id": "zh-00004848-00000077",
+      "language": "zh",
+      "ref_text": "儿童如果长期暴露在二手烟的烟雾下。",
+      "input": "通过越野跑邀请赛，为当地旅游资格，烙上活力无限的印记。",
+      "ref_file": "zh-00004848-00000018.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004848-00000018.wav",
+      "ref_sha256": "1837b64f7138b591037457f9dbd99e1b194d764133ab964ccc5f04e8e7287411"
+    },
+    {
+      "id": "en-common_voice_en_563060-common_voice_en_563063",
+      "language": "en",
+      "ref_text": "Maybe these desert birds could explain to him the meaning of love without ownership.",
+      "input": "There was no way for everybody to know about alchemy.",
+      "ref_file": "en-common_voice_en_563060.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_563060.wav",
+      "ref_sha256": "f612d9a87bef700f1e4fabe5df2cfadd7252e117590115703411eb66b60d8356"
+    },
+    {
+      "id": "en-common_voice_en_17727889-common_voice_en_17727904",
+      "language": "en",
+      "ref_text": "Such an oscillating dipole moment can exchange energy with an electromagnetic wave of same frequency.",
+      "input": "The logs fell and tumbled into the clear stream.",
+      "ref_file": "en-common_voice_en_17727889.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_17727889.wav",
+      "ref_sha256": "02fe3c2f235428ea943188281a7a71a796295775e107c24c12f2d46688bc491d"
+    },
+    {
+      "id": "en-common_voice_en_18187914-common_voice_en_18188853",
+      "language": "en",
+      "ref_text": "Bitcoin mining can be done with graphics cards or with specialized hardware.",
+      "input": "A bus shuttle took us from the airport to the metro.",
+      "ref_file": "en-common_voice_en_18187914.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_18187914.wav",
+      "ref_sha256": "c624fa5a3e4f49b89cdfa491460799d45619e9cdd71cd3d663aad5b1946355b3"
+    },
+    {
+      "id": "zh-00004826-00000043",
+      "language": "zh",
+      "ref_text": "因此他屏住呼吸，小心翼翼往后退。",
+      "input": "谢谢你的意见，我今晚会跟我未婚夫商量的。",
+      "ref_file": "zh-00004826-00000102.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004826-00000102.wav",
+      "ref_sha256": "f2783785140035e580f236329dbfca704e440049cc22755ce7f6dbdc56957356"
+    },
+    {
+      "id": "en-common_voice_en_17893247-common_voice_en_17893246",
+      "language": "en",
+      "ref_text": "Samuel wrote in his testament that his grandchildren should inherit all his money.",
+      "input": "We strolled along the promenade and through the mall.",
+      "ref_file": "en-common_voice_en_17893247.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_17893247.wav",
+      "ref_sha256": "a0d8a86ef1ea38b1ba9b3eaca5a5075f49ed8df0ac75367db7b0218f0c8dbac8"
+    },
+    {
+      "id": "zh-00004776-00000047",
+      "language": "zh",
+      "ref_text": "五名死者包括一名妇女和两名儿童。",
+      "input": "他习惯早餐喝一袋早餐奶的，却发现桌上只有面包，没有早餐奶。",
+      "ref_file": "zh-00004776-00000091.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004776-00000091.wav",
+      "ref_sha256": "2ac4203c8af3e69eea1dab985135afe19f27f29253e2362c6c4cf68b40569e8e"
+    },
+    {
+      "id": "zh-00004929-00000078",
+      "language": "zh",
+      "ref_text": "小刚和小妞妞，也捏了几个漂亮的小动物。",
+      "input": "秋冬系列还特别推出，复古皮靴及连袜鞋。",
+      "ref_file": "zh-00004929-00000079.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004929-00000079.wav",
+      "ref_sha256": "69c38a92eeecd79b812e352518941e5ca379c9a2f19e29549a57f9419cd17d5f"
+    },
+    {
+      "id": "zh-00005365-00000119",
+      "language": "zh",
+      "ref_text": "其中香港李嘉诚先生投资四十多亿元。",
+      "input": "我头皮发麻，一股冷气从尾椎顺着脊梁直往上冒。",
+      "ref_file": "zh-00005365-00000004.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005365-00000004.wav",
+      "ref_sha256": "7b168a35b9d38db3df14a9822acb689c1262d2fece80d15eeb04b90c4da02d1b"
+    },
+    {
+      "id": "en-common_voice_en_364081-common_voice_en_364080",
+      "language": "en",
+      "ref_text": "Sorrows with something to eat bread are endurable less. A fat sorrow is better than a lean one",
+      "input": "Pedro hugged his teddy as hard as he could.",
+      "ref_file": "en-common_voice_en_364081.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_364081.wav",
+      "ref_sha256": "38b8b96931e520e4366b72c480ecb5a90826953dfade7ff9737aac631105f601"
+    },
+    {
+      "id": "zh-00004859-00000069",
+      "language": "zh",
+      "ref_text": "如果查尔斯继承王位，卡米拉将获得王后称号。",
+      "input": "市场认同离不开一系列，准确而有效的市场宣传和推广。",
+      "ref_file": "zh-00004859-00000009.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004859-00000009.wav",
+      "ref_sha256": "a627efdf6eb14b265cae3db23002ebdb0541e74f9ce666a20b6e849ce903e96f"
+    },
+    {
+      "id": "zh-00005284-00000005",
+      "language": "zh",
+      "ref_text": "三月二十一日，或之后月圆的后一个第一个星期日。",
+      "input": "是吗，大伙仔细瞧瞧，好像是有鱼儿吐的一个泡泡的痕迹哩。",
+      "ref_file": "zh-00005284-00000068.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005284-00000068.wav",
+      "ref_sha256": "56c30f14f427ac762b109bc457724d863ad32ea8f14c7bf8f6776d154c1f4590"
+    },
+    {
+      "id": "en-common_voice_en_38573-common_voice_en_38572",
+      "language": "en",
+      "ref_text": "The book that most interested the boy told the stories of the famous alchemists.",
+      "input": "The desert, with its endless monotony, put him to dreaming.",
+      "ref_file": "en-common_voice_en_38573.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_38573.wav",
+      "ref_sha256": "6f784cd5ab8c5dcd5d7a0f676e34657a6866ebfa330ae77f9409e0c094bf2e1c"
+    },
+    {
+      "id": "en-common_voice_en_36990355-common_voice_en_36990357",
+      "language": "en",
+      "ref_text": "Like other lavenders, it is associated with hot, dry, sunny conditions in alkaline soils.",
+      "input": "Incorporation would also permit Central High to apply for municipal grants.",
+      "ref_file": "en-common_voice_en_36990355.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_36990355.wav",
+      "ref_sha256": "4bdb5f4bea0899c4c99fe0e5a9fbac296926819914127fc95c1e709ce978fb8d"
+    },
+    {
+      "id": "zh-00005448-00000071",
+      "language": "zh",
+      "ref_text": "有一天我去小卖铺买零食，或者买玩具忘了找钱。",
+      "input": "而对于话多的大嗓门先生来说，那难受的劲就比更别提了。",
+      "ref_file": "zh-00005448-00000117.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005448-00000117.wav",
+      "ref_sha256": "1fc0cc5bdcfd509ca0814297fffaa61dce14e93e5d8b6a0868f798295f021975"
+    },
+    {
+      "id": "en-common_voice_en_653337-common_voice_en_653336",
+      "language": "en",
+      "ref_text": "That night, there was another jetting out of gas from the distant planet.",
+      "input": "We lit the lantern and walked over to his house.",
+      "ref_file": "en-common_voice_en_653337.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_653337.wav",
+      "ref_sha256": "232c99c631add220b49656befc7cfb15508b4aeae24d06e6ee6c2e646b9635f1"
+    },
+    {
+      "id": "zh-00004637-00000065",
+      "language": "zh",
+      "ref_text": "深情演绎南北通透洋房空间的，重重重品质内涵。",
+      "input": "不过，这老两口平时很爱掏耳朵，老梁有空还喜欢去小理发店。",
+      "ref_file": "zh-00004637-00000049.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004637-00000049.wav",
+      "ref_sha256": "955aeadef2d344b7ecbcbd3a3282e65221ff4c7bb3c3d5c1cbcabb32b8426f48"
+    },
+    {
+      "id": "zh-00005438-00000089",
+      "language": "zh",
+      "ref_text": "阿拉善盟东部至呼伦贝尔以北的大部地区，都出现降雨天气。",
+      "input": "趋势是好的，但是如何做，从哪里开始，阿里巴巴同样需要摸索。",
+      "ref_file": "zh-00005438-00000098.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005438-00000098.wav",
+      "ref_sha256": "ed91ffa318d5b3fcb0101ec5f59d36680c54545c8689c095eb7a7ca8a57af0a0"
+    },
+    {
+      "id": "en-common_voice_en_21184954-common_voice_en_21184959",
+      "language": "en",
+      "ref_text": "One who performs conjurations is called a conjurer or conjuror.",
+      "input": "Legislation provides for transfer of interest, dividends, and capital.",
+      "ref_file": "en-common_voice_en_21184954.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_21184954.wav",
+      "ref_sha256": "a809aab94fa8b5785273fcb018e489d5ff5dfd32b8767c1d8a1754ff87fdd0d2"
+    },
+    {
+      "id": "en-common_voice_en_25428174-common_voice_en_25428168",
+      "language": "en",
+      "ref_text": "Over the years, Hale has made numerous appearances with the Citizens'.",
+      "input": "They are members of the Stephen Wise Free Synagogue in New York.",
+      "ref_file": "en-common_voice_en_25428174.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_25428174.wav",
+      "ref_sha256": "89d575c2b8cbc3c0cdf684666d4c76c90ec86b5b4f9dcb8d1d7cd2d155c2dd3d"
+    },
+    {
+      "id": "zh-00004567-00000043",
+      "language": "zh",
+      "ref_text": "还有另一种也是由细菌引起的眼病沙眼。",
+      "input": "风筝按响了警报，气球模式，这里有紧急情况。",
+      "ref_file": "zh-00004567-00000081.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004567-00000081.wav",
+      "ref_sha256": "ee4e9024b6fbb2d0df5b6f8b0fb1a199f4b8d0349648b0a36118072e1ba53923"
+    },
+    {
+      "id": "en-common_voice_en_19211875-common_voice_en_19211870",
+      "language": "en",
+      "ref_text": "These contributions have resulted in improved correctness, performance, and reliability of computer systems.",
+      "input": "The airport is served by Calm Air and Perimeter Aviation with flights to Winnipeg.",
+      "ref_file": "en-common_voice_en_19211875.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19211875.wav",
+      "ref_sha256": "e69e52795d029c65203749319cfc964d27a839e80f2dbdb0fc95edbdbe80f818"
+    },
+    {
+      "id": "zh-00013311-00000039",
+      "language": "zh",
+      "ref_text": "自动驾驶将为现有的司机运力提供补充。",
+      "input": "全球每年有超过一百三十五万人，因交通事故而死亡。",
+      "ref_file": "zh-00013311-00000040.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00013311-00000040.wav",
+      "ref_sha256": "3fd114f8a63830d4ee19c5cddc2fa773f73e7985c10051e62284407d83290317"
+    },
+    {
+      "id": "zh-00005143-00000039",
+      "language": "zh",
+      "ref_text": "利用价格弹性，得到全新价值模型。",
+      "input": "大睡三晚，然后去吹海风，爬山，骑马。",
+      "ref_file": "zh-00005143-00000037.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005143-00000037.wav",
+      "ref_sha256": "c5a23e6668b47172a46aabaf4ad103d04bfdc6eca78d8bc8dd98d939c2978bef"
+    },
+    {
+      "id": "zh-00005218-00000082",
+      "language": "zh",
+      "ref_text": "然后，王后从壁橱里引国王出来。",
+      "input": "我真不敢相信与客户共进午餐时，竟然忘了带钱包。",
+      "ref_file": "zh-00005218-00000031.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005218-00000031.wav",
+      "ref_sha256": "0df9db6582b465b0935884aeba7eeb28b91dfa4cf509d6e6348a50e30d702f61"
+    },
+    {
+      "id": "en-common_voice_en_20617-common_voice_en_20619",
+      "language": "en",
+      "ref_text": "I think they perceived that nothing was to be done at the moment.",
+      "input": "It means only that the heart does what it can, the alchemist said.",
+      "ref_file": "en-common_voice_en_20617.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_20617.wav",
+      "ref_sha256": "d2eb336c4c1654e1b7c76a397e2146d626cce332022b427b8a879bca6d44526a"
+    },
+    {
+      "id": "en-common_voice_en_21345624-common_voice_en_21345626",
+      "language": "en",
+      "ref_text": "Varberg is located in a terrain of hills and plains.",
+      "input": "The last lineage diversified rapidly, and became the ancestor of most Australian \"Atriplex\" species.",
+      "ref_file": "en-common_voice_en_21345624.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_21345624.wav",
+      "ref_sha256": "7cd5df079f9a1ee7e9c815e616b0597648ad981258f967ae958dc9ef0aee164b"
+    },
+    {
+      "id": "en-common_voice_en_21619912-common_voice_en_21619910",
+      "language": "en",
+      "ref_text": "Music and history are tightly interwoven in Native American life.",
+      "input": "His son is \"underground\" publisher Adam Parfrey.",
+      "ref_file": "en-common_voice_en_21619912.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_21619912.wav",
+      "ref_sha256": "aa680328231f4919078aa2531152c7bd0fc610ad480bfd5a4384a904afe281c6"
+    },
+    {
+      "id": "zh-00005424-00000115",
+      "language": "zh",
+      "ref_text": "反映出央行在维持六月资金面基本稳定。",
+      "input": "可是孩子我想晚上天黑，你也没看清他们长相对吗。",
+      "ref_file": "zh-00005424-00000047.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005424-00000047.wav",
+      "ref_sha256": "109988d6cc63da4e72b3941c69c7826e268b482f85fe04f95a77235c1bd4713b"
+    },
+    {
+      "id": "en-common_voice_en_24015547-common_voice_en_24015544",
+      "language": "en",
+      "ref_text": "Available languages are English, Japanese, Traditional Chinese and Simplified Chinese.",
+      "input": "He is a good player and deserves a chance at this level.",
+      "ref_file": "en-common_voice_en_24015547.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_24015547.wav",
+      "ref_sha256": "c58b7dcb2ca46d8eee19aa3466cd2500e20eab4ca62c9b10042290be1bd50cf6"
+    },
+    {
+      "id": "zh-00005255-00000032",
+      "language": "zh",
+      "ref_text": "我开始学英语以来，认识了不少新朋友。",
+      "input": "从而引起发病毒性结膜炎，和病毒性角膜炎。",
+      "ref_file": "zh-00005255-00000029.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005255-00000029.wav",
+      "ref_sha256": "7fee434409e98ee374fdefd70da9319d919bb7ea0aba6a58e677780f2be01325"
+    },
+    {
+      "id": "zh-00004518-00000106",
+      "language": "zh",
+      "ref_text": "花草茶的口味，一般比普通的茶叶要苦一些。",
+      "input": "而对于话多的大嗓门先生来说，那难受的劲就更别提了。",
+      "ref_file": "zh-00004518-00000052.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004518-00000052.wav",
+      "ref_sha256": "435f496aad99ce446c7c0a5fd6fbecda3034a7754e096cb1c8ad1b608723c5bf"
+    },
+    {
+      "id": "en-common_voice_en_79862-common_voice_en_79860",
+      "language": "en",
+      "ref_text": "A predator drone equipped with multiple cruise missiles lifted off.",
+      "input": "The hunter was alerted by the sound of rustling vegetation behind her.",
+      "ref_file": "en-common_voice_en_79862.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_79862.wav",
+      "ref_sha256": "3c9bcda465ae248c8af581ff2e5024e71092c840252567fcd30588b75e2d4874"
+    },
+    {
+      "id": "en-common_voice_en_566283-common_voice_en_566282",
+      "language": "en",
+      "ref_text": "A woman wearing pink pants is sitting on a chair and playing the bass guitar",
+      "input": "A group of people are at a gathering where there is a large colorful flag",
+      "ref_file": "en-common_voice_en_566283.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_566283.wav",
+      "ref_sha256": "3720e6eb41c0a10564a905acec60948e2c4f1d902f41a6b7789bf9094a62dc1c"
+    },
+    {
+      "id": "zh-00005369-00000072",
+      "language": "zh",
+      "ref_text": "同样也给俱乐部，带来大约两千多万欧元的收入。",
+      "input": "简单地说，这相当于惠普把消费领域市场拱手相让了。",
+      "ref_file": "zh-00005369-00000059.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005369-00000059.wav",
+      "ref_sha256": "2664d922d81a1693d1acd111d741259d6ff98dc8ff4d4a80145f85e331c480c0"
+    },
+    {
+      "id": "zh-00004804-00000020",
+      "language": "zh",
+      "ref_text": "身体里就会释放出一种影响，产生抗体的激素。",
+      "input": "一组上海阿姨制止车厢内乘客吐痰的图片，获得大量转发。",
+      "ref_file": "zh-00004804-00000043.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004804-00000043.wav",
+      "ref_sha256": "c8cb2459b8be24198478161d9382d42857b2bc3e21686c6ac9c7c6804ca836cf"
+    },
+    {
+      "id": "zh-10002833-00000104",
+      "language": "zh",
+      "ref_text": "保护用户隐私和信息安全。",
+      "input": "遗憾的是看不见窗外的景致。",
+      "ref_file": "zh-10002833-00000013.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/10002833-00000013.wav",
+      "ref_sha256": "77fd044823fa15b97bd8900b6a1076120ae059e2cfb472a87b25d3320368443a"
+    },
+    {
+      "id": "zh-00004643-00000072",
+      "language": "zh",
+      "ref_text": "另一个中年女人，负责将煮好的鸭血粉丝汤端给客人。",
+      "input": "因为我们悄悄走过，所以当时那些惊涛骇浪都烟消云散。",
+      "ref_file": "zh-00004643-00000068.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00004643-00000068.wav",
+      "ref_sha256": "113615d5ea29a338fa20b76efa729fbbcc1b94aa7706ea4ffb6842b12f07fac6"
+    },
+    {
+      "id": "en-common_voice_en_19977527-common_voice_en_19977528",
+      "language": "en",
+      "ref_text": "Foulds had the most experience and supported traditional party positions.",
+      "input": "Copperopolis was on the main stage road from Sonora to Sacramento.",
+      "ref_file": "en-common_voice_en_19977527.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_19977527.wav",
+      "ref_sha256": "fcee424757a7b6ce018c694543a6357312998dca51103eee2426272a095cc53e"
+    },
+    {
+      "id": "zh-00005061-00000059",
+      "language": "zh",
+      "ref_text": "在他看来，像这种用一排大炮来歼灭一只小虫。",
+      "input": "由于互不相让，谁也不愿失去扮演这最神气角色的机会。",
+      "ref_file": "zh-00005061-00000081.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/zh/prompt-wavs/00005061-00000081.wav",
+      "ref_sha256": "c1dd48c56480cf586d5534fb6466defe2e0243bc2aad886c78b58bb406e88e49"
+    },
+    {
+      "id": "en-common_voice_en_71427-common_voice_en_71425",
+      "language": "en",
+      "ref_text": "This a picture of a man cleaning off a diving board with a broom.",
+      "input": "A man in a green and red shirt and blue shorts jumps a hurdle on a track.",
+      "ref_file": "en-common_voice_en_71427.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_71427.wav",
+      "ref_sha256": "bea9305df2b1d412246d5b7c08414f3334b604570e13ff0d84fe6a428ea6a187"
+    },
+    {
+      "id": "en-common_voice_en_31576099-common_voice_en_31576097",
+      "language": "en",
+      "ref_text": "They would never be seen by people again.",
+      "input": "Their sons unite together and avenge the death of their family.",
+      "ref_file": "en-common_voice_en_31576099.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_31576099.wav",
+      "ref_sha256": "36dce451099bed5653629cf9f620f8bb4416b98178106a53222a21dacee860e5"
+    },
+    {
+      "id": "en-common_voice_en_24015547-common_voice_en_24015546",
+      "language": "en",
+      "ref_text": "Available languages are English, Japanese, Traditional Chinese and Simplified Chinese.",
+      "input": "Her mother has died as has her older brother Ernest.",
+      "ref_file": "en-common_voice_en_24015547.wav",
+      "url": "https://huggingface.co/datasets/zhaochenyang20/seed-tts-eval/resolve/8f5e1aa2a35d42f42e940074c1983358b9491f89/en/prompt-wavs/common_voice_en_24015547.wav",
+      "ref_sha256": "c58b7dcb2ca46d8eee19aa3466cd2500e20eab4ca62c9b10042290be1bd50cf6"
+    }
+  ]
+}

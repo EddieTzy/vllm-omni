@@ -1,0 +1,26 @@
+[
+  {
+    "tag": "base1",
+    "peak_mib": 48379.0,
+    "last_mib": 3976.0,
+    "samples": 765
+  },
+  {
+    "tag": "bf1",
+    "peak_mib": 46105.0,
+    "last_mib": 2013.0,
+    "samples": 528
+  },
+  {
+    "tag": "bf2",
+    "peak_mib": 46107.0,
+    "last_mib": 2013.0,
+    "samples": 522
+  },
+  {
+    "tag": "base2",
+    "peak_mib": 48343.0,
+    "last_mib": 2013.0,
+    "samples": 535
+  }
+]
