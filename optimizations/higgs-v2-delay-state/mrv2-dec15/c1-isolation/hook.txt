@@ -1,0 +1,40 @@
+import time as _tm
+from pathlib import Path as _Path
+import json as _json
+_diagroot=_Path('/data/bc1')
+_T=HiggsAudioV2TalkerForConditionalGeneration
+_pre=_T.prepare_runner_inputs
+_bsample=HiggsAudioV2Sampler.sample_step
+_bdispatch=_T._dispatch_audio_codes
+_bpub=_T._current_codes_by_request
+_tracking=None
+def _prepare(self,**kw):
+    global _tracking
+    if kw['input_ids'].numel()>1 and (_diagroot/'tag').exists():
+        tag=(_diagroot/'tag').read_text().strip()
+        use_a=tag[0]=='A'
+        _T._dispatch_audio_codes=_orig__dispatch_audio_codes if use_a else _bdispatch
+        _T._current_codes_by_request=_orig__current_codes_by_request if use_a else _bpub
+        torch.cuda.manual_seed(int(tag.split('-')[2]))
+        _tracking=(tag,[])
+    return _pre(self,**kw)
+def _step(self,*args,**kwargs):
+    if _tracking is None:
+        return _bsample(self,*args,**kwargs)
+    tag,times=_tracking
+    t=_tm.perf_counter_ns()
+    z=(_orig_sample_step if tag[0]=='A' else _bsample)(self,*args,**kwargs)
+    times.append((t,_tm.perf_counter_ns()))
+    return z
+_end=_T.on_requests_finished
+def _finished(self,finished_req_ids):
+    global _tracking
+    ids=list(finished_req_ids)
+    if _tracking and ids and _tracking[1]:
+        tag,times=_tracking
+        (_diagroot/(tag+'.steps')).write_text(_json.dumps(times))
+        _tracking=None
+    return _end(self,ids)
+_T.prepare_runner_inputs=_prepare
+_T.on_requests_finished=_finished
+HiggsAudioV2Sampler.sample_step=_step
