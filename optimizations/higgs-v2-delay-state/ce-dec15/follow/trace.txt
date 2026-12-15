@@ -1,0 +1,21 @@
+GPU kernels 19682 cumulative ms 143.394
+higgs_graph calls 20 mean ms 0.9422 median ms 0.9142
+mean interval ms 15.9013
+runtime total us [('cudaGraphLaunch', 16085.559000000001)]
+correlated kernels 16820 mean cumulative us per call 5982.51
+2153.137 nvjet_sm120_tst_mma_128x112x64_3_32x56x64_tmaAB_alignCD4_splitK_TNNN
+1032.373 nvjet_sm120_tst_mma_128x32x64_4_64x16x64_tmaAB_alignCD4_splitK_TNNN
+682.832 nvjet_sm120_tst_mma_128x40x64_4_32x40x64_tmaAB_alignCD4_splitK_TNNN
+462.415 nvjet_sm120_tst_mma_64x56x64_6_16x56x64_tmaAB_alignCD4_splitK_TNNN
+319.333 void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<flo
+260.384 kernel_unified_attention
+higgs_draw calls 20 mean ms 1.139 median ms 1.1373
+mean interval ms 15.8611
+runtime total us [('cudaLaunchKernel', 4880.5819999999985), ('cudaMemcpyAsync', 1431.8799999999997), ('cudaStreamSynchronize', 493.01599999999985), ('cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags', 178.90199999999993), ('cudaMemsetAsync', 177.85), ('cudaFuncGetAttributes', 115.446)]
+correlated kernels 880 mean cumulative us per call 154.048
+25.893 void at::native::sbtopk::gatherTopK<float, unsigned int, 2, false>(at::cuda::detail::Tenso
+15.381 void at::native::radixSortKVInPlace<2, -1, 64, 32, float, long, unsigned int>(at::cuda::de
+12.328 void (anonymous namespace)::softmax_warp_forward<float, float, float, 11, false, false, 32
+12.287 void at::native::_assert_async_cuda_kernel<bool>(bool const*, at::native::Msg)
+10.075 void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native:
+9.493 void at::native::tensor_kernel_scan_innermost_dim<float, std::plus<float> >(float*, float 
