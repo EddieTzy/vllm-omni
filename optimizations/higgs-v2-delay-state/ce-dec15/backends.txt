@@ -1,0 +1,2 @@
+E.log:(StageEngineCoreProc_stage0_replica0 pid=105) INFO 12-15 10:12:40 [utils.py:415]   attention |    28 | TRITON_ATTN              | layers.[0-27].self_attn.attn
+C.log:(StageEngineCoreProc_stage0_replica0 pid=112) INFO 12-15 10:09:01 [utils.py:415]   attention |    28 | FLASH_ATTN               | layers.[0-27].self_attn.attn

@@ -1,0 +1,17 @@
+8 baseline 400.92
+8 direct 282.73
+8 mask 389.49
+8 combined 253.72
+32 baseline 398.04
+32 direct 278.46
+32 mask 383.36
+32 combined 255.15
+128 baseline 411.79
+128 direct 291.82
+128 mask 400.27
+128 combined 264.17
+256 baseline 436.75
+256 direct 307.81
+256 mask 409.32
+256 combined 277.15
+PASS

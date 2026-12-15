@@ -1,0 +1,19 @@
+
+# Single-tenant measurement hook. All requests between drains use the same variant.
+from pathlib import Path as _Path
+import variants as _variants
+_cls=HiggsAudioV2TalkerForConditionalGeneration
+_saved=_cls.prepare_runner_inputs
+_default=_cls._sample_audio_codes_upstream
+_last=None
+def _prepare(self,**kw):
+    global _last
+    if kw['input_ids'].numel()>1 and (_Path('/data/ce15/mode').exists()):
+        mode=_Path('/data/ce15/mode').read_text().strip()
+        if mode!=_last:
+            _cls._sample_audio_codes_upstream=staticmethod(dict(B=_default,C=_variants.combined,P=_variants.direct)[mode[0]])
+            print('H2VAR',mode,flush=True)
+            _last=mode
+        if '-' in mode: torch.cuda.manual_seed(2345+int(mode.split('-')[1]))
+    return _saved(self,**kw)
+_cls.prepare_runner_inputs=_prepare
