@@ -1,0 +1,5 @@
+/data/Bsrc/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+PASS 40 steps, identical biased logits, published codec frames, last 7 history columns and CUDA RNG states. Cleanup passed.
