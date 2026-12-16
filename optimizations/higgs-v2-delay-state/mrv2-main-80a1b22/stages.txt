@@ -1,0 +1,76 @@
+A peak sample MiB 59592
+wav32 P50/max
+client_s 5.2591 11.0719
+audio_s 4.12 8.76
+total_s 5.23 11.06
+preprocess_s 0.0 0.0
+engine_s 5.23 11.06
+talker_s 5.215 11.04
+codec_s 0.02 0.06
+transfer_ms 0.0 0.0
+wav1 P50/max
+client_s 3.013 5.0017
+audio_s 3.96 6.08
+total_s 3.005 4.99
+preprocess_s 0.0 0.0
+engine_s 3.005 4.99
+talker_s 2.99 4.98
+codec_s 0.01 0.03
+transfer_ms 0.0 0.0
+B peak sample MiB 59578
+wav32 P50/max
+client_s 4.5808 8.4981
+audio_s 4.18 7.56
+total_s 4.555 8.4
+preprocess_s 0.0 0.0
+engine_s 4.555 8.4
+talker_s 4.54 8.38
+codec_s 0.02 0.06
+transfer_ms 0.0 0.0
+wav1 P50/max
+client_s 2.8455 5.1661
+audio_s 4.06 7.08
+total_s 2.84 5.16
+preprocess_s 0.0 0.0
+engine_s 2.84 5.16
+talker_s 2.82 5.13
+codec_s 0.01 0.03
+transfer_ms 0.0 0.0
+B2 peak sample MiB 59558
+wav32 P50/max
+client_s 4.4377 7.3825
+audio_s 4.08 7.2
+total_s 4.405 7.28
+preprocess_s 0.0 0.0
+engine_s 4.405 7.28
+talker_s 4.39 7.25
+codec_s 0.02 0.06
+transfer_ms 0.0 0.0
+wav1 P50/max
+client_s 3.0209 5.7294
+audio_s 4.42 8.52
+total_s 3.015 5.72
+preprocess_s 0.0 0.0
+engine_s 3.015 5.72
+talker_s 3.005 5.69
+codec_s 0.01 0.03
+transfer_ms 0.0 0.0
+A2 peak sample MiB 59604
+wav32 P50/max
+client_s 5.4057 9.1748
+audio_s 4.28 8.64
+total_s 5.395 9.17
+preprocess_s 0.0 0.0
+engine_s 5.395 9.17
+talker_s 5.375 9.13
+codec_s 0.02 0.06
+transfer_ms 0.0 0.0
+wav1 P50/max
+client_s 3.1698 5.0872
+audio_s 4.38 7.36
+total_s 3.165 5.08
+preprocess_s 0.0 0.0
+engine_s 3.165 5.08
+talker_s 3.155 5.05
+codec_s 0.01 0.03
+transfer_ms 0.0 0.0
