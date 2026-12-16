@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parent
-for arm in ("B", "B2", "E", "E2"):
+for arm in ("B", "B2", "E", "E2", "X", "X2"):
     for group in map(json.loads, (root.parent / f"{arm}.jsonl").read_text().splitlines()):
         if not group["c"]:
             continue
