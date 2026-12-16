@@ -1,0 +1,15 @@
+...................................................                      [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1636
+  /usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+vllm_omni/__init__.py:22
+  /check/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+51 passed, 2 warnings in 12.44s
