@@ -1,0 +1,11 @@
+START 0 base
+READY base 28.02593497199996
+START 1 native
+(DiffusionWorker pid=194) INFO 12-17 01:55:19 [compile.py:103] Regional compilation applied to 24 module(s) for repeated blocks ['TransformerBlock'].
+READY native 32.014534707000166
+START 2 native
+(DiffusionWorker pid=363) INFO 12-17 01:56:05 [compile.py:103] Regional compilation applied to 24 module(s) for repeated blocks ['TransformerBlock'].
+READY native 26.011112136000065
+START 3 base
+READY base 20.00936455299984
+ALL_COMPLETE
