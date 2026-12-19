@@ -1,0 +1,10 @@
+A0 16 audio 553.1 audio/s 9.715 wall 56.93 avg 24.391 rtf 0.6912 stages [3.68, 17.93, 2.31]
+B1 16 audio 548.02 audio/s 10.095 wall 54.28 avg 23.613 rtf 0.6853 stages [3.89, 13.81, 5.46]
+B2 16 audio 681.94 audio/s 10.15 wall 67.18 avg 29.24 rtf 0.6781 stages [4.54, 18.05, 6.19]
+A3 16 audio 694.54 audio/s 9.993 wall 69.5 avg 29.976 rtf 0.6848 stages [3.83, 23.11, 2.59]
+A 32 audio 1247.64 audio/s 9.868 wall 126.43 avg 27.184 rtf 0.688 stages [3.76, 20.52, 2.45]
+B 32 audio 1229.96 audio/s 10.126 wall 121.47 avg 26.426 rtf 0.6817 stages [4.21, 15.93, 5.83]
+reply devices Counter({'cpu': 33, 'cuda:0': 33}) Counter({'cpu': 33, 'cuda:0': 33})
+text 18
+seconds 0
+pcm 0

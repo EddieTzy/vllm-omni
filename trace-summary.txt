@@ -1,0 +1,33 @@
+kernel us 219300.53
+1152 104616.7 nvjet_sm120_tst_mma_256x8x64_2_64x8x64_tmaAB_alignCD4_bz_TNNN
+2304 50332.4 nvjet_sm120_tst_mma_64x8x128_5_16x8x128_tmaAB_alignCD4_splitK_TNNN
+1152 21222.8 void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 64, 128, 
+1152 8537.3 void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_
+1152 5599.3 void flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 6
+2304 5325.5 void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_noc
+2304 3531.9 void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float
+1152 3045.3 triton_poi_fused_mul_silu_slice_1
+gpu_memcpy us 1078.27
+720 743.8 Memcpy DtoD (Device -> Device)
+336 190.5 Memcpy HtoD (Pageable -> Device)
+144 103.0 Memcpy DtoH (Device -> Pinned)
+96 40.9 Memcpy HtoD (Pinned -> Device)
+cuda_runtime us 282268.05
+48 110263.2 cudaEventSynchronize
+336 104129.8 cudaStreamSynchronize
+48 22770.1 cudaGraphLaunch
+1776 20801.4 cudaLaunchKernel
+1296 16760.3 cudaMemcpyAsync
+1 3674.6 cudaDeviceSynchronize
+252 1209.7 cudaEventQuery
+144 1086.6 cudaEventRecord
+cpu_op us 521034.76
+1728 137254.2 aten::copy_
+1056 129460.5 aten::to
+720 127708.3 aten::_to_copy
+3472 13276.8 aten::slice
+384 12326.8 aten::embedding
+384 11331.0 aten::index_select
+240 10826.1 aten::index
+336 9741.5 aten::add
+sizes [(('Memcpy DtoD (Device -> Device)', 7168), 672), (('Memcpy HtoD (Pageable -> Device)', 7168), 336), (('Memcpy DtoH (Device -> Pinned)', 56), 48), (('Memcpy DtoH (Device -> Pinned)', 28), 48), (('Memcpy DtoH (Device -> Pinned)', 14336), 48), (('Memcpy HtoD (Pinned -> Device)', 56), 48), (('Memcpy HtoD (Pinned -> Device)', 36), 48), (('Memcpy DtoD (Device -> Device)', 50176), 48)]

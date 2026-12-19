@@ -1,0 +1,6 @@
+A0 16 execution+delivery 2.06 pre-execution 0.25 pre-execution over 2s 1
+B1 16 execution+delivery 2.56 pre-execution 2.9 pre-execution over 2s 9
+B2 16 execution+delivery 3.38 pre-execution 2.81 pre-execution over 2s 7
+A3 16 execution+delivery 2.56 pre-execution 0.02 pre-execution over 2s 0
+A 32 execution+delivery 2.31 pre-execution 0.14 pre-execution over 2s 1
+B 32 execution+delivery 2.97 pre-execution 2.86 pre-execution over 2s 16
