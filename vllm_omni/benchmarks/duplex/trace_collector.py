@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+"""Bounded, server-side export of paired duplex trace metadata for benchmarks."""
+
+from __future__ import annotations
+
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+from queue import Empty, Full, Queue
+from typing import Any
+
+import msgspec
+
+_FIELDS = {
+    "receipt": ("session_id", "unit_seq", "audio_end_us"),
+    "mapping": ("session_id", "unit_seq", "epoch", "chunk_seq", "perf_chunk"),
+}
+
+
+class DuplexTraceCollector:
+    """One per benchmark process. Attach/detach on the session loop, close after producers stop.
+
+    Records are immutable. Only the writer thread formats rows or touches the file.
+    The caller supplies an exclusive output path and a shared run ID.
+    """
+
+    def __init__(self, path: Path, run_id: str, *, capacity: int = 4096, source: str = "server"):
+        if capacity < 1 or not run_id:
+            raise ValueError("positive capacity and a nonempty run ID required")
+        self.run_id = run_id
+        self.source = source
+        self.path = path
+        self._queue: Queue[tuple[str, Any]] = Queue(capacity)
+        self._error: Exception | None = None
+        self._closed = False
+        self._finish = threading.Event()
+        self._offered = dict.fromkeys(_FIELDS, 0)
+        self.written_by_kind = dict.fromkeys(_FIELDS, 0)
+        self.dropped_by_kind = dict.fromkeys(_FIELDS, 0)
+        self._writer = threading.Thread(target=self._write, name="duplex-trace", daemon=True)
+        self._writer.start()
+
+    @property
+    def written(self) -> int:
+        return sum(self.written_by_kind.values())
+
+    @property
+    def dropped(self) -> int:
+        return sum(self.dropped_by_kind.values())
+
+    def _offer(self, kind: str, record: Any) -> None:
+        # Both producers run on the session event loop. Detach them before close.
+        self._offered[kind] += 1
+        if self._closed or self._error is not None:
+            self.dropped_by_kind[kind] += 1
+            return
+        try:
+            self._queue.put_nowait((kind, record))
+        except Full:
+            self.dropped_by_kind[kind] += 1
+            raise
+
+    @contextmanager
+    def observe(self, clock: Any, model: Any) -> Iterator[None]:
+        """Bind independent trace hooks without replacing another observer."""
+        if self._closed or clock.on_receipt_trace is not None or model.on_append_mapping is not None:
+            raise RuntimeError("closed collector or occupied trace hook")
+
+        def receipt(row: Any) -> None:
+            self._offer("receipt", row)
+
+        def mapping(row: Any) -> None:
+            self._offer("mapping", row)
+
+        clock.on_receipt_trace = receipt
+        try:
+            model.on_append_mapping = mapping
+            yield
+        finally:
+            if clock.on_receipt_trace is receipt:
+                clock.on_receipt_trace = None
+            if model.on_append_mapping is mapping:
+                model.on_append_mapping = None
+
+    def _write(self) -> None:
+        try:
+            encode = msgspec.json.Encoder().encode
+            with self.path.open("xb", buffering=0) as stream:
+                while True:
+                    # Coalesce sparse arrivals. A full batch may have a backlog.
+                    closing = self._finish.wait(0.005)
+                    while True:
+                        data = bytearray()
+                        counts = dict.fromkeys(_FIELDS, 0)
+                        for _ in range(256):
+                            try:
+                                kind, obj = self._queue.get_nowait()
+                            except Empty:
+                                break
+                            row = {field: getattr(obj, field) for field in _FIELDS[kind]}
+                            row.update(v=1, kind=kind, run_id=self.run_id, source=self.source)
+                            data.extend(encode(row))
+                            data.append(10)
+                            counts[kind] += 1
+                        if data:
+                            if stream.write(data) != len(data):
+                                raise OSError("short duplex trace write")
+                            for kind, count in counts.items():
+                                self.written_by_kind[kind] += count
+                        if sum(counts.values()) < 256:
+                            break
+                    if closing:
+                        return
+        except Exception as exc:
+            self._error = exc
+
+    def close(self) -> None:
+        """After detaching producers, drain outside the serving loop.
+
+        Final drops include queued and in-flight records without a confirmed full
+        batch write. Discard the file on any error, including a partial write.
+        """
+        self._closed = True
+        self._finish.set()
+        self._writer.join()
+        for kind, offered in self._offered.items():
+            self.dropped_by_kind[kind] = offered - self.written_by_kind[kind]
+        if self._error is not None:
+            raise RuntimeError("duplex trace export incomplete") from self._error
