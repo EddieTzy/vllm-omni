@@ -5,8 +5,10 @@
 from __future__ import annotations
 
 import threading
+from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from queue import Empty, Full, Queue
 from typing import Any
@@ -35,6 +37,7 @@ class DuplexTraceCollector:
         self._queue: Queue[tuple[str, Any]] = Queue(capacity)
         self._error: Exception | None = None
         self._closed = False
+        self._drained = False
         self._finish = threading.Event()
         self._offered = dict.fromkeys(_FIELDS, 0)
         self.written_by_kind = dict.fromkeys(_FIELDS, 0)
@@ -127,5 +130,83 @@ class DuplexTraceCollector:
         self._writer.join()
         for kind, offered in self._offered.items():
             self.dropped_by_kind[kind] = offered - self.written_by_kind[kind]
+        self._drained = True
         if self._error is not None:
             raise RuntimeError("duplex trace export incomplete") from self._error
+
+
+@dataclass(frozen=True)
+class TraceCounts:
+    """Unmatched counts exported rows without a unique peer, or None if the file is unusable."""
+
+    exported: int
+    dropped: int
+    unmatched: int | None
+
+
+@dataclass(frozen=True)
+class TraceSummary:
+    """File-local receipt/mapping coverage only. This cannot detect events never offered."""
+
+    status: str
+    receipt: TraceCounts
+    mapping: TraceCounts
+
+
+def _count_pairs(path: Path, run_id: str, source: str, expected: dict[str, int]) -> int:
+    keys: dict[str, Counter[tuple[str, int]]] = {kind: Counter() for kind in _FIELDS}
+    with path.open("rb") as stream:
+        for line in stream:
+            row = msgspec.json.decode(line)
+            if not isinstance(row, dict) or not line.endswith(b"\n"):
+                raise ValueError("invalid trace row")
+            kind = row.get("kind")
+            session = row.get("session_id")
+            unit = row.get("unit_seq")
+            if (
+                type(row.get("v")) is not int
+                or row["v"] != 1
+                or row.get("run_id") != run_id
+                or row.get("source") != source
+                or not isinstance(kind, str)
+                or kind not in keys
+                or not isinstance(session, str)
+                or not session
+                or type(unit) is not int
+                or not row.keys() >= set(_FIELDS[kind])
+            ):
+                raise ValueError("invalid trace identity")
+            keys[kind][session, unit] += 1
+    if any(sum(counts.values()) != expected[kind] for kind, counts in keys.items()):
+        raise ValueError("trace length differs from drained counts")
+    return sum(n == 1 and keys["mapping"][key] == 1 for key, n in keys["receipt"].items())
+
+
+def summarize_export(collector: DuplexTraceCollector) -> TraceSummary:
+    """Read one drained worker file off the serving loop, after all producers detach.
+
+    Match only unique (session_id, unit_seq) keys within this run. A null perf_chunk
+    still identifies a unit but cannot be used in a later stage join. Missing or
+    ambiguous peers count against their own kind. Failed files have no usable
+    denominator, even if the surviving prefix happens to pair perfectly.
+    """
+    if not collector._drained:
+        raise RuntimeError("close the collector before summarizing")
+    pairs = None
+    status = "writer_error"
+    if collector._error is None:
+        try:
+            pairs = _count_pairs(collector.path, collector.run_id, collector.source, collector.written_by_kind)
+        except (OSError, ValueError, msgspec.DecodeError):
+            status = "invalid_export"
+        else:
+            if collector.dropped or collector.written != 2 * pairs:
+                status = "incomplete"
+            else:
+                status = "paired" if pairs else "empty"
+
+    def counts(kind: str) -> TraceCounts:
+        exported = collector.written_by_kind[kind]
+        return TraceCounts(exported, collector.dropped_by_kind[kind], None if pairs is None else exported - pairs)
+
+    return TraceSummary(status, counts("receipt"), counts("mapping"))

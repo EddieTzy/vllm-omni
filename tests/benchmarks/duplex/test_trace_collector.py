@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from vllm_omni.benchmarks.duplex.trace_collector import DuplexTraceCollector
+from vllm_omni.benchmarks.duplex.trace_collector import DuplexTraceCollector, TraceCounts, summarize_export
 
 pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
 
@@ -45,6 +45,9 @@ def test_drains_interleaved_sessions_and_filters_fields(tmp_path, perf):
     rows = [json.loads(line) for line in path.read_text().splitlines()]
     assert [r["session_id"] for r in rows] == ["A", "B", "A", "B"]
     assert c.written == 4 and c.dropped == 0
+    result = summarize_export(c)
+    assert result.status == "paired"
+    assert result.receipt == result.mapping == TraceCounts(2, 0, 0)
     assert all(r["v"] == 1 and r["run_id"] == "run" and "private" not in r for r in rows)
     assert rows[1]["perf_chunk"] == (list(perf) if perf else None)
 
@@ -87,6 +90,10 @@ def test_slow_sink_does_not_block_the_session_loop(tmp_path, monkeypatch):
         release.set()
         c.close()
     assert (c.written, c.dropped) == (1, 1)
+    result = summarize_export(c)
+    assert result.status == "incomplete"
+    assert result.receipt == TraceCounts(1, 1, 1)
+    assert result.mapping == TraceCounts(0, 0, 0)
 
 
 def test_existing_file_is_not_overwritten(tmp_path):
@@ -200,3 +207,118 @@ def test_failed_batch_and_backlog_counted_once(tmp_path, fault):
 def test_invalid_config(tmp_path, run_id, capacity):
     with pytest.raises(ValueError):
         DuplexTraceCollector(tmp_path / "trace", run_id, capacity=capacity)
+
+
+def test_empty_is_not_paired(tmp_path):
+    c = DuplexTraceCollector(tmp_path / "out", "run")
+    try:
+        with pytest.raises(RuntimeError, match="close"):
+            summarize_export(c)
+    finally:
+        c.close()
+    assert summarize_export(c).status == "empty"
+
+
+def test_unique_peers_only_and_per_kind_orphans(tmp_path):
+    c = DuplexTraceCollector(tmp_path / "out", "run")
+    a, m = hooks()
+    with c.observe(a, m):
+        for kind, sid, seq in [
+            ("mapping", "b", 1),
+            ("receipt", "a", 1),
+            ("mapping", "a", 2),
+            ("receipt", "a", 2),
+            ("receipt", "a", 3),
+            ("receipt", "a", 3),
+            ("mapping", "a", 3),
+            ("mapping", "a", 4),
+            ("mapping", "a", 4),
+            ("receipt", "a", 4),
+            ("receipt", "a", 5),
+        ]:
+            row = sample(seq)
+            row.session_id = sid
+            (a.on_receipt_trace if kind == "receipt" else m.on_append_mapping)(row)
+    c.close()
+    result = summarize_export(c)
+    assert result.status == "incomplete"
+    assert result.receipt == TraceCounts(6, 0, 5)
+    assert result.mapping == TraceCounts(5, 0, 4)
+
+
+def test_perfect_prefix_does_not_hide_failed_export(tmp_path, monkeypatch):
+    gate = Event()
+    original = DuplexTraceCollector._write
+
+    def delay(self):
+        assert gate.wait(5)
+        original(self)
+
+    monkeypatch.setattr(DuplexTraceCollector, "_write", delay)
+    c = DuplexTraceCollector(tmp_path / "out", "run")
+    a, m = hooks()
+    try:
+        with c.observe(a, m):
+            for i in range(129):
+                a.on_receipt_trace(sample(i))
+                m.on_append_mapping(sample(i) if i < 128 else object())
+    finally:
+        gate.set()
+    with pytest.raises(RuntimeError, match="incomplete"):
+        c.close()
+    result = summarize_export(c)
+    assert result.status == "writer_error"
+    assert result.receipt == result.mapping == TraceCounts(128, 1, None)
+
+
+@pytest.mark.parametrize("damage", ["truncated", "foreign", "invalid", "bad_id", "missing"])
+def test_reject_inconsistent_exports(tmp_path, damage):
+    c = DuplexTraceCollector(tmp_path / "out", "run")
+    a, m = hooks()
+    with c.observe(a, m):
+        a.on_receipt_trace(sample())
+        m.on_append_mapping(sample())
+    c.close()
+    lines = c.path.read_bytes().splitlines(keepends=True)
+    if damage == "missing":
+        c.path.unlink()
+    elif damage == "truncated":
+        c.path.write_bytes(lines[0])
+    elif damage == "invalid":
+        c.path.write_bytes(b"{\n")
+    else:
+        row = json.loads(lines[1])
+        if damage == "foreign":
+            row["run_id"] = "another"
+        else:
+            row["unit_seq"] = True
+        c.path.write_bytes(lines[0] + json.dumps(row).encode() + b"\n")
+    result = summarize_export(c)
+    assert result.status == "invalid_export"
+    assert result.receipt == result.mapping == TraceCounts(1, 0, None)
+
+
+def test_symmetric_drops_do_not_look_complete(tmp_path, monkeypatch):
+    gate = Event()
+    original = DuplexTraceCollector._write
+
+    def delay(self):
+        assert gate.wait(5)
+        original(self)
+
+    monkeypatch.setattr(DuplexTraceCollector, "_write", delay)
+    c = DuplexTraceCollector(tmp_path / "out", "run", capacity=2)
+    a, m = hooks()
+    try:
+        with c.observe(a, m):
+            for send in (a.on_receipt_trace, m.on_append_mapping):
+                send(sample(1))
+            for send in (a.on_receipt_trace, m.on_append_mapping):
+                with pytest.raises(Full):
+                    send(sample(2))
+    finally:
+        gate.set()
+        c.close()
+    result = summarize_export(c)
+    assert result.status == "incomplete"
+    assert result.receipt == result.mapping == TraceCounts(1, 1, 0)
