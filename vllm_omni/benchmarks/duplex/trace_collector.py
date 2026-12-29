@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
-"""Bounded, server-side export of paired duplex trace metadata for benchmarks."""
+"""Bounded, server-side export of duplex trace metadata for benchmarks."""
 
 from __future__ import annotations
 
@@ -21,12 +21,14 @@ _FIELDS = {
 }
 
 
-class DuplexTraceCollector:
+class _TraceWriter:
     """One per benchmark process. Attach/detach on the session loop, close after producers stop.
 
     Records are immutable. Only the writer thread formats rows or touches the file.
     The caller supplies an exclusive output path and a shared run ID.
     """
+
+    _fields: dict[str, tuple[str, ...]]
 
     def __init__(self, path: Path, run_id: str, *, capacity: int = 4096, source: str = "server"):
         if capacity < 1 or not run_id:
@@ -39,9 +41,9 @@ class DuplexTraceCollector:
         self._closed = False
         self._drained = False
         self._finish = threading.Event()
-        self._offered = dict.fromkeys(_FIELDS, 0)
-        self.written_by_kind = dict.fromkeys(_FIELDS, 0)
-        self.dropped_by_kind = dict.fromkeys(_FIELDS, 0)
+        self._offered = dict.fromkeys(self._fields, 0)
+        self.written_by_kind = dict.fromkeys(self._fields, 0)
+        self.dropped_by_kind = dict.fromkeys(self._fields, 0)
         self._writer = threading.Thread(target=self._write, name="duplex-trace", daemon=True)
         self._writer.start()
 
@@ -54,7 +56,6 @@ class DuplexTraceCollector:
         return sum(self.dropped_by_kind.values())
 
     def _offer(self, kind: str, record: Any) -> None:
-        # Both producers run on the session event loop. Detach them before close.
         self._offered[kind] += 1
         if self._closed or self._error is not None:
             self.dropped_by_kind[kind] += 1
@@ -65,44 +66,21 @@ class DuplexTraceCollector:
             self.dropped_by_kind[kind] += 1
             raise
 
-    @contextmanager
-    def observe(self, clock: Any, model: Any) -> Iterator[None]:
-        """Bind independent trace hooks without replacing another observer."""
-        if self._closed or clock.on_receipt_trace is not None or model.on_append_mapping is not None:
-            raise RuntimeError("closed collector or occupied trace hook")
-
-        def receipt(row: Any) -> None:
-            self._offer("receipt", row)
-
-        def mapping(row: Any) -> None:
-            self._offer("mapping", row)
-
-        clock.on_receipt_trace = receipt
-        try:
-            model.on_append_mapping = mapping
-            yield
-        finally:
-            if clock.on_receipt_trace is receipt:
-                clock.on_receipt_trace = None
-            if model.on_append_mapping is mapping:
-                model.on_append_mapping = None
-
     def _write(self) -> None:
         try:
             encode = msgspec.json.Encoder().encode
             with self.path.open("xb", buffering=0) as stream:
                 while True:
-                    # Coalesce sparse arrivals. A full batch may have a backlog.
                     closing = self._finish.wait(0.005)
                     while True:
                         data = bytearray()
-                        counts = dict.fromkeys(_FIELDS, 0)
+                        counts = dict.fromkeys(self._fields, 0)
                         for _ in range(256):
                             try:
                                 kind, obj = self._queue.get_nowait()
                             except Empty:
                                 break
-                            row = {field: getattr(obj, field) for field in _FIELDS[kind]}
+                            row = {field: getattr(obj, field) for field in self._fields[kind]}
                             row.update(v=1, kind=kind, run_id=self.run_id, source=self.source)
                             data.extend(encode(row))
                             data.append(10)
@@ -133,6 +111,34 @@ class DuplexTraceCollector:
         self._drained = True
         if self._error is not None:
             raise RuntimeError("duplex trace export incomplete") from self._error
+
+
+class DuplexTraceCollector(_TraceWriter):
+    """Export paired receipts and mappings from one session loop."""
+
+    _fields = _FIELDS
+
+    @contextmanager
+    def observe(self, clock: Any, model: Any) -> Iterator[None]:
+        """Bind independent trace hooks without replacing another observer."""
+        if self._closed or clock.on_receipt_trace is not None or model.on_append_mapping is not None:
+            raise RuntimeError("closed collector or occupied trace hook")
+
+        def receipt(row: Any) -> None:
+            self._offer("receipt", row)
+
+        def mapping(row: Any) -> None:
+            self._offer("mapping", row)
+
+        clock.on_receipt_trace = receipt
+        try:
+            model.on_append_mapping = mapping
+            yield
+        finally:
+            if clock.on_receipt_trace is receipt:
+                clock.on_receipt_trace = None
+            if model.on_append_mapping is mapping:
+                model.on_append_mapping = None
 
 
 @dataclass(frozen=True)
