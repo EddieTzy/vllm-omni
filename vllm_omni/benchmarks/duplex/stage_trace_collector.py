@@ -26,6 +26,12 @@ class _Step(Protocol):
     @property
     def record_seq(self) -> int: ...
 
+    @property
+    def token_ids(self) -> tuple[int, ...]: ...
+
+    @property
+    def spans(self) -> tuple[tuple[int, int, int, int], ...]: ...
+
 
 @dataclass(frozen=True, slots=True)
 class _StepId:
@@ -46,7 +52,13 @@ class StageCoverage:
 
 
 class StageStepCollector(_TraceWriter):
-    """Write stage identifiers only, in a separate file from the paired collector.
+    """Write stage identifiers in a separate file from the paired collector.
+
+    Set include_payload=True only for trusted offline analysis. Raw token IDs
+    can reveal generated content. The runner supplies immutable records; the
+    writer preserves all spans in order, including those from earlier chunks.
+    Save coverage() after close to retain the last offered sequence for each
+    session/stage. The JSONL alone cannot reveal a missing final record.
 
     Attach before the first step and keep attached across epochs. A runner
     numbers offers consecutively from zero per session and stage, including
@@ -55,7 +67,14 @@ class StageStepCollector(_TraceWriter):
 
     _fields = {"stage_step": ("session_id", "stage_id", "record_seq")}
 
-    def __init__(self, path: Path, run_id: str, *, capacity: int = 4096, source: str = "server"):
+    def __init__(
+        self, path: Path, run_id: str, *, capacity: int = 4096, source: str = "server", include_payload: bool = False
+    ):
+        if type(include_payload) is not bool:
+            raise TypeError("include_payload must be a bool")
+        self._include_payload = include_payload
+        if include_payload:
+            self._fields = {"stage_step": (*self._fields["stage_step"], "token_ids", "spans")}
         self._last: dict[tuple[str, int], int] = {}
         self._invalid: set[tuple[str, int]] = set()
         super().__init__(path, run_id, capacity=capacity, source=source)
@@ -68,7 +87,7 @@ class StageStepCollector(_TraceWriter):
             self._invalid.add((sid, stage))
             raise ValueError("expected consecutive stage records from zero")
         self._last[sid, stage] = seq
-        self._offer("stage_step", _StepId(sid, stage, seq))
+        self._offer("stage_step", step if self._include_payload else _StepId(sid, stage, seq))
 
     @contextmanager
     def observe(self, runner: Any) -> Iterator[None]:
@@ -113,6 +132,11 @@ class StageStepCollector(_TraceWriter):
                     or not 0 <= seq <= self._last.get((sid, stage), -1)
                 ):
                     raise ValueError("invalid stage identity")
+                if self._include_payload:
+                    msgspec.convert(row.get("token_ids"), type=tuple[int, ...])
+                    spans = msgspec.convert(row.get("spans"), type=tuple[tuple[int, int, int, int], ...])
+                    if not spans or any(duration < 0 for _, _, _, duration in spans):
+                        raise ValueError("invalid stage spans")
                 sequences[sid, stage][seq] += 1
         result: dict[tuple[str, int], StageCoverage | None] = dict.fromkeys(self._invalid)
         for key, counts in sequences.items():

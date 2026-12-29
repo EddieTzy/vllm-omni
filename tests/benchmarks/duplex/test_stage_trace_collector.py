@@ -125,3 +125,56 @@ def test_invalid_file_identity(tmp_path, key, value):
     c.path.write_text(json.dumps(row) + "\n")
     with pytest.raises(ValueError):
         c.coverage()
+
+
+def test_payload_is_per_collector_and_keeps_step_boundaries(tmp_path):
+    full = StageStepCollector(tmp_path / "raw", "r", include_payload=True)
+    ids = StageStepCollector(tmp_path / "ids", "r")
+    a, b = SimpleNamespace(on_stage_step=None), SimpleNamespace(on_stage_step=None)
+    prefill = step(0)
+    prefill.token_ids = ()
+    prefill.spans = ((1, 5, 100, 5),)
+    decode = step(1)
+    decode.token_ids = (0, 42)
+    decode.spans = ((1, 5, 102, 6), (1, -2, 110, 7))
+    decode.private = "secret"
+    try:
+        with full.observe(a), ids.observe(b):
+            for row in (prefill, decode):
+                a.on_stage_step(row)
+                b.on_stage_step(row)
+    finally:
+        full.close()
+        ids.close()
+    raw = [json.loads(line) for line in full.path.read_bytes().splitlines()]
+    compact = [json.loads(line) for line in ids.path.read_bytes().splitlines()]
+    assert raw == [
+        {**compact[0], "token_ids": [], "spans": [[1, 5, 100, 5]]},
+        {**compact[1], "token_ids": [0, 42], "spans": [[1, 5, 102, 6], [1, -2, 110, 7]]},
+    ]
+    assert all("token_ids" not in row and "spans" not in row for row in compact)
+    assert full.coverage() == ids.coverage() == {("a", 0): StageCoverage(1, 1, 0, 0, 0)}
+    full.path.write_bytes(b"".join(full.path.read_bytes().splitlines(keepends=True)[:1]))
+    assert full.coverage()["a", 0] == StageCoverage(1, 0, 1, 0, 0)
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [("token_ids", None), ("token_ids", [True]), ("spans", []), ("spans", [[1, 2, 3]]), ("spans", [[1, 1, 10, -1]])],
+)
+def test_corrupt_payload_is_not_usable(tmp_path, key, value):
+    c = StageStepCollector(tmp_path / "bad", "r", include_payload=True)
+    r = SimpleNamespace(on_stage_step=None)
+    x = step(0)
+    x.spans = ((1, 2, 3, 4),)
+    setattr(x, key, value)
+    with c.observe(r):
+        r.on_stage_step(x)
+    c.close()
+    with pytest.raises(ValueError):
+        c.coverage()
+
+
+def test_payload_rejects_truthy_strings(tmp_path):
+    with pytest.raises(TypeError):
+        StageStepCollector(tmp_path / "bad", "r", include_payload="false")
